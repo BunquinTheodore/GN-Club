@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties } from "react";
+import { useState } from "react";
 import dynamic from "next/dynamic";
 import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -64,7 +64,7 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
   const activeItem = selected !== null ? items[selected] : null;
 
   // Filter client-side but keep each card's original index (for stagger
-  // delay, shine delay, and the dialog lookup) so filtering never desyncs the
+  // delay and the dialog lookup) so filtering never desyncs the
   // "View full case study" link. Row spans only apply to the unfiltered list:
   // a filtered subset would pick up arbitrary spans and leave holes, so it
   // falls back to a uniform grid instead.
@@ -115,9 +115,7 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
             whileInView={i < priorityCount ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-10% 0px" }}
             transition={{ duration: 0.6, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -4 }}
-            whileTap={{ scale: 0.98 }}
-            className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-glass-border transition-[border-color,box-shadow] duration-300 hover:border-lime/40 hover:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)] md:rounded-2xl lg:aspect-auto lg:h-full ${activeTag ? "" : itemSpans[i]} ${i < priorityCount ? "gn-tile-in" : ""}`}
+            className={`group relative aspect-[4/3] overflow-hidden rounded-xl border border-glass-border transition-colors duration-200 hover:border-lime/40 md:rounded-2xl lg:aspect-auto lg:h-full ${activeTag ? "" : itemSpans[i]} ${i < priorityCount ? "gn-tile-in" : ""}`}
           >
             <button
               type="button"
@@ -133,7 +131,7 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
               <span className="sr-only">{item.title}</span>
             </button>
             {/* Scaled independently of the tile so the border/radius stays crisp */}
-            <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+            <div className="absolute inset-0 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]">
               {item.slot ? (
                 <DuotoneImage
                   src={getMedia(item.slot)}
@@ -152,10 +150,10 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
             <div
               className={`pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t transition-opacity duration-300 ${
                 // Lighter scrim over the placeholder so its glow still reads; the text already sits on ink.
-                item.slot ? "h-3/4 from-ink via-ink/80 to-transparent" : "h-1/2 from-ink/90 via-ink/50 to-transparent"
+                item.slot ? "h-3/5 from-ink/95 via-ink/60 to-transparent" : "h-1/2 from-ink/90 via-ink/50 to-transparent"
               }`}
             />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 transition-transform duration-300 group-hover:-translate-y-1 md:p-4">
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 p-3 md:p-4">
               <p className="flex flex-wrap items-baseline gap-x-1.5 text-[10px] [text-shadow:0_1px_6px_rgb(0_0_0/0.7)] md:text-xs">
                 <span className="text-lime opacity-90 transition-opacity duration-300 group-hover:opacity-100">{item.tag}</span>
                 {item.abroad && (
@@ -166,16 +164,11 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
                 )}
               </p>
               <p className="font-display text-sm tracking-tight text-fog [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] md:text-base">{item.title}</p>
-              <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-full border border-lime/40 bg-ink/50 px-2.5 py-1 text-[10px] font-medium text-lime backdrop-blur-sm transition-colors duration-300 ease-out group-hover:bg-lime group-hover:text-ink">
+              <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-full border border-lime/40 bg-ink/85 px-2.5 py-1 text-[10px] font-medium text-lime transition-colors duration-300 ease-out group-hover:bg-lime group-hover:text-ink">
                 View event
                 <ArrowRight className="h-3 w-3 transition-transform duration-300 ease-out group-hover:translate-x-0.5" strokeWidth={2} />
               </span>
             </div>
-            <span
-              aria-hidden="true"
-              className="card-shine"
-              style={{ "--shine-delay": `${(i % 5) * 0.6}s` } as CSSProperties}
-            />
           </m.div>
         ))}
       </div>

@@ -112,32 +112,22 @@
 }
 
 html {
-  /* Canvas colour; the body is transparent so the fixed constellation layer
-     (z-index -1) shows between this and the page content. */
+  /* Canvas colour; the body itself is transparent. */
   background: var(--ink);
-  scroll-behavior: smooth;
+}
+
+/* Anchor targets and focus jumps clear the fixed mobile top bar. Eased scrolling is Lenis
+   (components/SmoothScroll.tsx), so there is no CSS scroll-behavior to fight it. */
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 5rem;
+  }
 }
 
 body {
   background: transparent;
   color: var(--fog);
   font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
-}
-
-/* Custom site-wide cursor: the GN mascot mid-point, hotspot set at its fingertip (top-right of the
-   44px art) so clicks register where the finger actually is, not the image's top-left corner.
-   Only on devices with a real pointer: touch screens never draw a cursor, so phones skip the
-   PNG request (12 KB at 2x) that competed with the first paint. */
-@media (hover: hover) and (pointer: fine) {
-  body {
-    cursor: url("/cursor/gn-mascot-cursor.png") 36 6, auto;
-    cursor: image-set(
-          url("/cursor/gn-mascot-cursor.png") 1x,
-          url("/cursor/gn-mascot-cursor@2x.png") 2x
-        )
-        36 6,
-      auto;
-  }
 }
 
 ::selection {
@@ -209,43 +199,9 @@ body {
   }
 }
 
-/* signature cyan -> lime -> amber sweep, used sparingly */
-.gradient-ring-text {
-  background: linear-gradient(100deg, var(--cyan), var(--lime) 55%, var(--amber));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.gradient-ring-border {
-  position: relative;
-}
-
-.gradient-ring-border::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(120deg, var(--cyan), var(--lime) 50%, var(--amber));
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-}
-
-.gradient-ring-border:hover::before,
-.gradient-ring-border:focus-within::before {
-  opacity: 1;
-}
-
 .glass-panel {
-  background: var(--glass);
+  background: var(--ink-raised);
   border: 1px solid var(--glass-border);
-  backdrop-filter: blur(20px) saturate(140%);
-  -webkit-backdrop-filter: blur(20px) saturate(140%);
 }
 
 /* Continuous left-to-right marquee track — the track's own content is
@@ -266,65 +222,6 @@ body {
 .animate-marquee-x:hover,
 .animate-marquee-x:focus-within {
   animation-play-state: paused;
-}
-
-/* Continuous "shining" card treatment — a soft diagonal light band that
-   sweeps across a card on a loop, tuned to read as "occasionally catches
-   the light" rather than a strobe: the visible sweep occupies the first
-   ~35% of an 8s timeline (a slow, leisurely glide, not a quick flash),
-   then the band parks off-screen (to the
-   right) for the remainder of the duration before the animation restarts
-   invisibly off-screen (to the left). Cards apply this via `.card-shine`
-   on an absolutely-positioned overlay span, alongside — not instead of —
-   their existing hover treatment (lift/border/shadow). Per-card stagger is
-   set with the `--shine-delay` custom property so cards in the same grid
-   don't sweep in unison. This is a real CSS `animation`, so it is already
-   caught by the prefers-reduced-motion override below (forced to a ~0
-   duration, single iteration).
-*/
-@keyframes card-shine-sweep {
-  0% {
-    transform: translateX(-160%) skewX(-20deg);
-  }
-  35% {
-    transform: translateX(220%) skewX(-20deg);
-  }
-  100% {
-    transform: translateX(220%) skewX(-20deg);
-  }
-}
-
-.card-shine {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  pointer-events: none;
-  /* Skip paint/animation ticking for shine layers scrolled out of view —
-     a 9-card grid or multi-tile bento would otherwise keep every ::before
-     compositing and its will-change layer promoted indefinitely. */
-  content-visibility: auto;
-  contain-intrinsic-size: 1px 1px;
-}
-
-.card-shine::before {
-  content: "";
-  position: absolute;
-  top: -60%;
-  bottom: -60%;
-  left: -30%;
-  width: 55%;
-  background: linear-gradient(
-    75deg,
-    transparent,
-    rgba(255, 255, 255, 0.1) 45%,
-    rgba(198, 242, 78, 0.1) 55%,
-    transparent
-  );
-  transform: translateX(-160%) skewX(-20deg);
-  animation: card-shine-sweep 8s ease-in-out infinite;
-  animation-delay: var(--shine-delay, 0s);
-  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -492,7 +389,7 @@ a[class*="rounded-full"],
 @keyframes gn-reveal-in {
   from {
     opacity: 0;
-    transform: translate(var(--gn-x, 0), var(--gn-y, 40px)) scale(0.97);
+    transform: translate(var(--gn-x, 0), var(--gn-y, 16px));
   }
   to {
     opacity: 1;
@@ -501,7 +398,7 @@ a[class*="rounded-full"],
 }
 
 .gn-reveal-in {
-  animation: gn-reveal-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
+  animation: gn-reveal-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -566,91 +463,13 @@ a[class*="rounded-full"],
   }
 }
 
-@keyframes gn-word-rise {
-  from {
-    opacity: 0;
-    transform: translateY(14px) rotateX(-25deg);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 .gn-rise {
   animation: gn-rise var(--gn-rise-d, 0.5s) cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
 }
 
-.gn-word {
-  transform-origin: 50% 100%;
-  animation: gn-word-rise 0.45s cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .gn-rise,
-  .gn-word {
+  .gn-rise {
     animation: none;
   }
 }
 
-/* Hero photo: slow zoom, 1.05 -> 1 -> 1.09 and back, on the compositor. Same motion the old
-   framer-motion loop produced, without keeping the main thread awake. */
-@keyframes gn-hero-drift {
-  0% {
-    transform: scale(1.05);
-    animation-timing-function: ease-out;
-  }
-  4.5% {
-    transform: scale(1);
-    animation-timing-function: ease-in-out;
-  }
-  100% {
-    transform: scale(1.09);
-  }
-}
-
-.gn-hero-drift {
-  transform: scale(1.05);
-  animation: gn-hero-drift 26s infinite alternate;
-  will-change: transform;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gn-hero-drift {
-    animation: none;
-    transform: none;
-    will-change: auto;
-  }
-}
-
-/* Constellation poster: fixed, behind all content, never intercepts input. This gradient is the
-   finished no-JS and no-input look; the live canvas fades in above the page on first input. */
-.gn-constellation {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background:
-    radial-gradient(60% 50% at 82% 8%, color-mix(in srgb, var(--cyan) 11%, transparent), transparent 70%),
-    radial-gradient(55% 45% at 12% 92%, color-mix(in srgb, var(--lime) 8%, transparent), transparent 70%),
-    var(--ink);
-}
-
-/* Live three.js layer: above the page content so it shows over the hero photo and the
-   sidebar blur, below the sidebar (z-50) and the splash (z-100). It composites normally (no CSS
-   mix-blend-mode, which would re-blend the whole viewport every frame); the additive,
-   light-only look is done inside three.js. Never intercepts input. */
-.gn-constellation-live {
-  position: fixed;
-  inset: 0;
-  z-index: 40;
-  pointer-events: none;
-}
-
-.gn-constellation-live canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-}

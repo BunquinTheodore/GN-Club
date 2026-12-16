@@ -4,7 +4,7 @@ import "./globals.css";
 import dynamic from "next/dynamic";
 import { DynamicToaster as Toaster } from "@/components/DynamicToaster";
 import { ClickSoundProvider } from "@/components/ClickSoundProvider";
-import { ConstellationBackground } from "@/components/background/ConstellationBackground";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { SplashScreen } from "@/components/SplashScreen";
 import { cn } from "@/lib/utils";
@@ -53,11 +53,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full md:pl-[260px]">
         <SplashScreen />
-        <ConstellationBackground />
+        <SmoothScroll />
+        <a
+          href="#main"
+          className="sr-only z-[60] rounded-full bg-lime px-4 py-2 text-sm font-medium text-ink focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Skip to content
+        </a>
         <MotionProvider>
           <Sidebar />
           <div className="flex min-h-full flex-col">
-            <main className="flex-1">{children}</main>
+            <main id="main" className="flex-1">{children}</main>
             <Footer />
           </div>
         </MotionProvider>

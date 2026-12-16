@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { animate, m, useReducedMotion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
@@ -150,13 +150,11 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
                     viewport={{ once: true, margin: "0px" }}
                     transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    whileHover={{ y: -3 }}
                   >
                     <GlassPanel
-                      shineDelay={(i % 5) * 0.6}
-                      className="p-6 text-center transition-[border-color,box-shadow] duration-300 hover:border-lime/30 hover:shadow-[0_16px_40px_-16px_rgba(198,242,78,0.35)]"
+                      className="p-6 text-center transition-[border-color,box-shadow] duration-300 hover:border-lime/30"
                     >
-                      <StatValue value={result.value} className="gradient-ring-text font-display text-3xl tabular-nums" />
+                      <StatValue value={result.value} className="text-lime font-display text-3xl tabular-nums" />
                       <p className="mt-1 text-sm text-fog-dim">{result.label}</p>
                     </GlassPanel>
                   </m.div>
@@ -255,18 +253,13 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
                           : "group relative aspect-[4/3] overflow-hidden rounded-2xl border border-glass-border transition-colors duration-300 hover:border-lime/40"
                       }
                     >
-                      <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+                      <div className="absolute inset-0 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]">
                         <DuotoneImage
                           src={getMedia(slot)}
                           alt={`${caseStudy.title} photo ${globalIndex + 1}`}
                           position={positions[slot]}
                         />
                       </div>
-                      <span
-                        aria-hidden="true"
-                        className="card-shine"
-                        style={{ "--shine-delay": `${(globalIndex % 5) * 0.6}s` } as CSSProperties}
-                      />
                     </div>
                   );
                 })}

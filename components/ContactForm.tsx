@@ -24,11 +24,9 @@ const fieldClassName =
   "h-auto rounded-xl border-glass-border bg-ink-raised/70 px-4 py-3 text-sm text-fog placeholder:text-fog-dim/60 transition-colors focus-visible:border-lime/60 focus-visible:ring-2 focus-visible:ring-lime/25";
 
 // Wraps each field to give it a subtle scale + lift on focus, using the same
-// accent as the existing focus ring. The shadow carries a real vertical
-// offset + blur (not a zero-offset halo) so focus reads as elevation, not
-// just a glow — consistent with how the submit button elevates below.
+// accent as the existing focus ring.
 const fieldWrapClassName =
-  "rounded-xl transition-[transform,box-shadow] duration-300 ease-out focus-within:scale-[1.015] focus-within:shadow-[0_0_0_1px_rgba(198,242,78,0.35),0_10px_24px_-12px_rgba(198,242,78,0.45)]";
+  "rounded-xl transition-shadow duration-200 focus-within:shadow-[0_0_0_1px_rgba(198,242,78,0.45)]";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
@@ -132,7 +130,7 @@ export function ContactForm() {
         type="submit"
         disabled={submitting || status === "success"}
         aria-busy={submitting}
-        className={`relative h-auto w-full overflow-hidden rounded-xl bg-lime px-6 py-3 text-sm font-medium text-ink transition-[filter,box-shadow,transform] hover:scale-[1.01] hover:bg-lime hover:brightness-110 hover:shadow-[0_14px_32px_-10px_rgba(198,242,78,0.5)] active:scale-[0.98] active:shadow-none disabled:cursor-not-allowed disabled:hover:scale-100 disabled:hover:shadow-none sm:w-auto ${
+        className={`relative h-auto w-full overflow-hidden rounded-xl bg-lime px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-[#d7ff66] disabled:cursor-not-allowed sm:w-auto ${
           submitting ? "opacity-70" : "disabled:opacity-90"
         }`}
       >

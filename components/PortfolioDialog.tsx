@@ -68,7 +68,7 @@ export default function PortfolioDialog({ activeItem, onClose }: PortfolioDialog
                 </DialogHeader>
                 <Button
                   render={<Link href={`/work/${activeItem.slug}`} />}
-                  className="mt-2 w-full bg-lime text-ink transition-transform duration-200 hover:scale-[1.02] hover:bg-lime sm:w-auto"
+                  className="mt-2 w-full bg-lime text-ink transition-colors duration-200 hover:bg-[#d7ff66] sm:w-auto"
                 >
                   View full case study
                 </Button>

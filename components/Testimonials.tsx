@@ -13,11 +13,10 @@ const MobileTestimonialCarousel = dynamic(
   { ssr: false, loading: () => <div className="h-64 w-full" aria-hidden /> },
 );
 
-export function QuoteCard({ t, index = 0 }: { t: (typeof testimonials)[number]; index?: number }) {
+export function QuoteCard({ t }: { t: (typeof testimonials)[number] }) {
   return (
     <GlassPanel
-      shineDelay={(index % 5) * 0.6}
-      className="flex h-full flex-col p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)]"
+      className="flex h-full flex-col p-6"
     >
       <p className="max-w-[60ch] text-sm leading-relaxed text-fog">&ldquo;{t.quote}&rdquo;</p>
       <div className="mt-6">
@@ -46,7 +45,7 @@ export function Testimonials() {
           <div className="flex w-max animate-marquee-x gap-6">
             {[...testimonials, ...testimonials].map((t, i) => (
               <div key={`${t.name}-${i}`} className="w-[380px] flex-shrink-0">
-                <QuoteCard t={t} index={i} />
+                <QuoteCard t={t} />
               </div>
             ))}
           </div>

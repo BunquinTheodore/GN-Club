@@ -1,7 +1,7 @@
 "use client";
 
 import { m } from "framer-motion";
-import { MagneticButton } from "./MagneticButton";
+import { ButtonLink } from "./ButtonLink";
 import { DuotoneImage } from "./DuotoneImage";
 import { getMedia } from "@/lib/media";
 
@@ -29,7 +29,7 @@ export function CTASection() {
             Tell us the brief. We&apos;ll tell you what it takes to pull it off.
           </p>
         </div>
-        <MagneticButton href="/contact">Start a project</MagneticButton>
+        <ButtonLink href="/contact">Start a project</ButtonLink>
       </m.div>
     </section>
   );
