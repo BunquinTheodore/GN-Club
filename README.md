@@ -124,3 +124,14 @@ Every background-image and background-color/gradient treatment on the site was r
 - **Aspect/crop handling** is uniform site-wide: every backdrop and every card photo is `fill` + `object-cover` inside an explicitly-sized `relative` ancestor, with a documented, opt-in `position` prop (`DuotoneImage.tsx:9-11`) used only where a specific photo's subject needs art-direction (e.g. `pickleball.1`, `work.1`) — no page uses `object-contain`/letterboxing or a different fit strategy.
 
 **Actionable summary for a developer**: to make backgrounds fully consistent, (a) decide whether the Home hero photo should also go through `DuotoneImage`'s duotone treatment or whether Home is meant to be the deliberate full-color exception; (b) decide whether Home's three flat mid-page sections should get a photo wash like every other page's sections, or whether that's Home's deliberate "breathing room" contrast; (c) refactor About's and Contact's hero panels to use `PersistentPanelBackground` via the `background` prop (matching `CaseStudyPanels`/`ServiceDetailPanels`) instead of an inline `DuotoneImage` call, and drop About's extra third overlay div to match the other three pages' single-scrim pattern; (d) either document a fixed opacity scale for `DuotoneImage` backdrops (e.g. "0.30 for hero panels, 0.40 for CTA bands") in a code comment, or standardize on one value; (e) move `CTASection`'s "am I nested inside another persistent background" scrim logic into a prop on `CTASection` itself (e.g. `dimmed?: boolean`) instead of an ad hoc wrapper div duplicated at two call sites.
+
+## Changelog
+
+### 2026-12-17: Design overhaul ([PR #1](https://github.com/BunquinTheodore/GN-Club/pull/1))
+
+- New hero that fits the viewport, with client logos in their own strip.
+- Glass, shine and glow effects replaced with solid fills and hairline borders.
+- Removed the mascot cursor, magnetic buttons and the three.js background. Added Lenis smooth scroll.
+- Mobile menu closes on Escape, plus a skip-to-content link.
+- Open: stats in `lib/stats.ts` and quotes in `lib/testimonials.ts` are placeholders and are live on the site.
+- Open: `components/SmoothScroll.tsx` compares only the pathname on same-page links, so a future link that changes only the query string would not navigate. No current link is affected.
