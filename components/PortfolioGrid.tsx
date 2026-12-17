@@ -17,6 +17,9 @@ const PortfolioDialog = dynamic(loadDialog);
 
 const allItems = portfolio;
 const featuredItems = portfolio.filter((item) => item.featured);
+// Client request: Join Mazal sits in the lower-right tile of the homepage grid. With the span
+// rhythm below, that is the 7th tile at lg (the tall slot that fills column 3, rows 3-4).
+featuredItems.splice(6, 0, ...featuredItems.splice(featuredItems.findIndex((item) => item.slug === "join-mazal-activation"), 1));
 
 // Curated row-span rhythm, stepped through by photo tiles only: a tall slot on
 // a `slot: null` tile would just be a taller empty placeholder. The 9-tile
