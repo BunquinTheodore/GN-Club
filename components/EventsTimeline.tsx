@@ -63,7 +63,7 @@ function GroupSection({ group }: { group: EventGroup }) {
     <section aria-labelledby={headingId}>
       <Reveal>
         <div className="flex items-center gap-4">
-          <h3 id={headingId} className="gradient-ring-text font-display text-xl tracking-tight sm:text-2xl">
+          <h3 id={headingId} className="text-lime font-display text-xl tracking-tight sm:text-2xl">
             {group.label}
           </h3>
           <span className="text-xs font-medium uppercase tracking-[0.12em] text-fog-dim">
@@ -77,7 +77,7 @@ function GroupSection({ group }: { group: EventGroup }) {
         {group.items.map((event, i) => (
           // Delay cycles across the two columns so it never grows with index.
           <Reveal key={event.slug ?? event.title} delay={(i % 2) * 0.06} className="h-full">
-            <TimelineCard event={event} shineDelay={(i % 5) * 0.6} />
+            <TimelineCard event={event} />
           </Reveal>
         ))}
       </div>
@@ -85,14 +85,13 @@ function GroupSection({ group }: { group: EventGroup }) {
   );
 }
 
-function TimelineCard({ event, shineDelay }: { event: TimelineEvent; shineDelay: number }) {
+function TimelineCard({ event }: { event: TimelineEvent }) {
   const hasCaseStudy = event.status === "confirmed" && event.slug;
 
   const card = (
     <GlassPanel
-      shineDelay={shineDelay}
       className={`flex h-full flex-col gap-4 p-4 transition-[border-color,box-shadow] duration-300 sm:flex-row sm:items-start sm:gap-5 sm:p-5 ${
-        hasCaseStudy ? "hover:border-lime/30 hover:shadow-[0_16px_40px_-16px_rgba(198,242,78,0.35)]" : ""
+        hasCaseStudy ? "hover:border-lime/30" : ""
       }`}
     >
       {/* Below sm the frame is full width, so a photo-less event would open with a large empty

@@ -18,7 +18,6 @@ export function FAQSection() {
           Questions we hear a lot.
         </h2>
         <div className="glass-panel relative mt-8 overflow-hidden rounded-2xl border border-glass-border px-5 sm:px-8">
-          <span aria-hidden="true" className="card-shine" />
           <Accordion>
             {faq.map((item, i) => (
               <AccordionItem

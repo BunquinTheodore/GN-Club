@@ -51,7 +51,6 @@ export function DuotoneImage({ src, alt, className = "", priority, sizes, positi
     <div className={`absolute inset-0 overflow-hidden bg-ink ${className}`}>
       {/* Priority images load straight away; everything else waits until it is near the viewport. */}
       {priority ? photo : <NearViewport>{photo}</NearViewport>}
-      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
     </div>
   );
 }

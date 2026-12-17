@@ -16,9 +16,9 @@ export function TestimonialCarousel({ testimonials: items }: { testimonials: typ
   return (
     <Carousel opts={{ align: "start", loop: true }} className="w-full">
       <CarouselContent>
-        {items.map((t, i) => (
+        {items.map((t) => (
           <CarouselItem key={t.name} className="basis-[88%]">
-            <QuoteCard t={t} index={i} />
+            <QuoteCard t={t} />
           </CarouselItem>
         ))}
       </CarouselContent>

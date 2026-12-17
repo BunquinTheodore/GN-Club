@@ -54,7 +54,7 @@ export function EventPhotoPlaceholder({
         {tag && (
           <span className={`font-medium tracking-[0.12em] text-fog-dim uppercase ${s.tag}`}>{tag}</span>
         )}
-        <span className={`gradient-ring-text text-balance font-display font-semibold uppercase ${s.label}`}>
+        <span className={`text-lime text-balance font-display font-semibold uppercase ${s.label}`}>
           {label}
         </span>
         <span className={`text-fog-dim ${s.note}`}>No confirmed imagery yet</span>

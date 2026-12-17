@@ -45,11 +45,11 @@ export function TeamGrid() {
               render={
                 <button
                   type="button"
-                  className="group flex w-full flex-col items-center rounded-xl text-center transition-transform duration-300 hover:-translate-y-1 focus-visible:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:items-start sm:text-left"
+                  className="group flex w-full flex-col items-center rounded-xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:items-start sm:text-left"
                 />
               }
             >
-              <Avatar className="gradient-ring-border size-16 bg-ink-raised transition-transform duration-300 after:hidden group-hover:scale-105 group-focus-visible:scale-105">
+              <Avatar className="size-16 border border-glass-border bg-ink-raised transition-colors duration-200 after:hidden group-hover:border-lime/50 group-focus-visible:border-lime/50">
                 <AvatarFallback className="font-display text-lg text-lime">
                   {member.initials}
                 </AvatarFallback>
@@ -58,7 +58,7 @@ export function TeamGrid() {
               <p className="text-xs text-fog-dim">{member.role}</p>
             </HoverCardTrigger>
             <HoverCardContent
-              className="glass-panel w-64 rounded-2xl border border-glass-border bg-ink-raised/90 p-4 text-fog ring-0 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)]"
+              className="glass-panel w-64 rounded-2xl p-4 text-fog ring-0 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)]"
               sideOffset={10}
             >
               <p className="font-display text-sm tracking-tight text-fog">{member.name}</p>

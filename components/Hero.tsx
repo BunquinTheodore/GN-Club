@@ -1,124 +1,74 @@
 import Image from "next/image";
 import type { CSSProperties } from "react";
-import { MagneticButton } from "./MagneticButton";
+import { ButtonLink } from "./ButtonLink";
 import { ClientLogos } from "./ClientLogos";
 import { CountUpValue } from "./CountUpValue";
 import { site } from "@/lib/site";
 import { stats } from "@/lib/stats";
 
-const HEADLINE = "We Build the Events Tech and Web3 Brands Are Remembered For.";
-
-/** Entrance timing as CSS custom properties; the keyframes live in globals.css (.gn-rise, .gn-word).
- * CSS keeps the text visible from the first paint instead of waiting on JS hydration. */
-function riseStyle(delay: number, distance: number, duration = 0.5): CSSProperties {
-  return {
-    "--gn-delay": `${delay}s`,
-    "--gn-rise-y": `${distance}px`,
-    "--gn-rise-d": `${duration}s`,
-  } as CSSProperties;
+/** Entrance delay; the keyframes live in globals.css (.gn-rise) and run from first paint, without JS. */
+function rise(delay: number) {
+  return { "--gn-delay": `${delay}s` } as CSSProperties;
 }
-
-const WORD_STAGGER_S = 0.02;
-const WORD_DELAY_S = 0.1;
 
 export function Hero() {
   return (
-    <section className="relative pt-16 md:pt-0">
-      {/* Mobile keeps a small top clearance (pt-16) so the photo starts below
-          the fixed, opaque mobile top bar instead of hiding under it. Desktop
-          now has a persistent left sidebar instead of a floating transparent
-          header, so the photo goes fully edge-to-edge from the top of the
-          content column (md:pt-0) — that reads as intentional since nothing
-          used to occupy that space, rather than a header-bleed trick.
-
-          GN Club logo is baked into the source image already centered
-          (~50% horizontally); "center" keeps it centered in the crop
-          regardless of viewport width. Sized generously but well short of a
-          full-viewport hero — the page is meant to scroll, not be crammed
-          into one screen. */}
-      <div className="relative h-[46vh] min-h-[320px] w-full overflow-hidden sm:h-[52vh] md:h-[58vh] lg:h-[62vh] lg:max-h-[640px]">
-        {/* Slow zoom drift runs as a CSS animation on the compositor (see .gn-hero-drift) instead of an
-            infinite JS-driven framer-motion loop, which kept the main thread busy for the whole visit. */}
-        <div className="gn-hero-drift absolute inset-0">
+    <>
+      {/* Fits the window: the cover photo takes whatever height the copy leaves, within its limits. */}
+      <section className="flex flex-col pt-[4.5rem] md:min-h-svh md:pt-0">
+        {/* The cover is a 1640x518 group shot with the logo baked into its centre. From md up it is
+            shown close to its native ratio so the whole team stays in frame; phones crop to the centre. */}
+        <div className="relative aspect-[4/3] max-h-[42svh] w-full overflow-hidden sm:aspect-[2/1] md:aspect-auto md:max-h-[min(max(31.6vw,22rem),56svh)] md:min-h-[220px] md:flex-[999]">
           <Image
             src="/hero-cover.jpg"
-            alt="GN Club team at an activation, GN Club logo centered"
+            alt="GN Club team and attendees at an event, with the GN Club logo"
             fill
             priority
             fetchPriority="high"
-            sizes="(min-width: 768px) calc(100vw - 260px), 100vw"
+            sizes="(min-width: 768px) calc(100vw - 260px), (min-width: 640px) 160vw, 240vw"
             className="object-cover"
-            style={{ objectPosition: "center" }}
           />
         </div>
-        {/* Thin bottom fade only, so the photo reads edge-to-edge and clean —
-            just enough to settle the seam into the section below. */}
-        <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink to-transparent" />
-      </div>
 
-      <div className="mx-auto w-full max-w-7xl px-6 pt-4 pb-16 text-center lg:px-10 md:pt-6 md:pb-20">
-        <div className="mx-auto max-w-4xl">
-          <p className="gn-rise text-sm font-medium text-fog-dim" style={riseStyle(0, 8)}>
-            {site.tagline}
-          </p>
-
-          <h1
-            style={{ perspective: 600 }}
-            className="mt-4 font-display text-3xl leading-[1.08] tracking-tight text-balance text-fog sm:text-4xl md:text-5xl"
-          >
-            {/* Same 11 words, same copy. The wrap is left to the browser with
-                text-balance: the Josefin caps are wide, so a forced break after
-                "Web3" left that word alone on a line at desktop widths. */}
-            {HEADLINE.split(" ").map((word, i) => (
-              <span key={`${word}-${i}`}>
-                <span
-                  className="gn-word mr-[0.28em] inline-block"
-                  style={{ "--gn-delay": `${WORD_DELAY_S + i * WORD_STAGGER_S}s` } as CSSProperties}
-                >
-                  {word}
-                </span>
-              </span>
-            ))}
-          </h1>
-
-          <p
-            className="gn-rise mx-auto mt-5 max-w-xl text-sm text-fog-dim sm:whitespace-nowrap sm:text-base"
-            style={riseStyle(0.35, 10)}
-          >
-            {site.bioShort}
-          </p>
-
-          <div
-            className="gn-rise mt-8 flex flex-wrap items-center justify-center gap-4"
-            style={riseStyle(0.45, 10)}
-          >
-            <MagneticButton href="/contact">Start a project</MagneticButton>
-            <MagneticButton href="/work" variant="outline">
-              See our work
-            </MagneticButton>
-          </div>
-        </div>
-
-        <div
-          className="gn-rise mx-auto mt-12 flex w-full max-w-4xl flex-col items-center gap-14 border-t border-glass-border/60 pt-8"
-          style={riseStyle(0.55, 12, 0.6)}
-        >
-          <div className="flex w-full items-baseline justify-between gap-x-4">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <CountUpValue
-                  value={stat.value}
-                  className="font-display text-3xl tabular-nums text-fog sm:text-4xl md:text-5xl"
-                />
-                <p className="mt-1 text-xs text-fog-dim">{stat.label}</p>
+        <div className="flex flex-1 flex-col justify-center border-t border-glass-border px-6 py-10 md:py-[min(2.5rem,3.5svh)] lg:px-10">
+          <div className="mx-auto w-full max-w-7xl">
+            <div className="grid gap-6 md:gap-[min(1.5rem,2.5svh)]">
+              <div className="gn-rise min-w-0">
+                <p className="text-sm font-medium text-lime">{site.tagline}</p>
+                <h1 className="mt-3 max-w-4xl text-balance text-[clamp(1.875rem,1.1rem+2.6vw,3.25rem)] text-fog md:text-[length:min(clamp(1.875rem,1.1rem+2.3vw,3.25rem),6.6svh)]">
+                  We Build the Events Tech and Web3 Brands Are Remembered For.
+                </h1>
               </div>
-            ))}
-          </div>
-          <div className="w-full">
-            <ClientLogos />
+
+              <div className="gn-rise flex flex-col gap-6 xl:flex-row xl:items-center xl:justify-between xl:gap-10" style={rise(0.1)}>
+                <p className="max-w-md text-base leading-relaxed text-fog-dim lg:text-lg">{site.bioShort}</p>
+                <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap xl:shrink-0">
+                  <ButtonLink href="/contact">Start a project</ButtonLink>
+                  <ButtonLink href="/work" variant="outline">
+                    See our work
+                  </ButtonLink>
+                </div>
+              </div>
+            </div>
+
+            <dl
+              className="gn-rise mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-glass-border pt-6 sm:grid-cols-4 md:mt-[min(2rem,3svh)] md:pt-[min(1.5rem,2.5svh)]"
+              style={rise(0.2)}
+            >
+              {stats.map((stat) => (
+                <div key={stat.label} className="flex flex-col">
+                  <dt className="order-2 mt-1 text-xs text-fog-dim">{stat.label}</dt>
+                  <dd>
+                    <CountUpValue value={stat.value} className="font-ui text-2xl font-medium text-fog lg:text-3xl" />
+                  </dd>
+                </div>
+              ))}
+            </dl>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+
+      <ClientLogos />
+    </>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import type { CSSProperties } from "react";
 import { ArrowLeft } from "lucide-react";
 import { services } from "@/lib/services";
 import { getMedia } from "@/lib/media";
@@ -39,7 +38,7 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
                 Back to services
               </Link>
               <div className="mt-3 flex items-center gap-2">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-ink/50 backdrop-blur-sm">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-ink/85">
                   <Icon className="h-[46%] w-[46%] text-lime" strokeWidth={1.5} />
                 </span>
               </div>
@@ -71,7 +70,7 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
           <div className="relative mx-auto grid w-full max-w-7xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16">
             <PanelReveal>
               <div className="relative h-40 overflow-hidden rounded-2xl md:h-56">
-                <DuotoneImage src={getMedia(service.media)} alt="" className="opacity-70" />
+                <DuotoneImage src={getMedia(service.media)} alt="" />
               </div>
               <h2 className="mt-6 font-display text-2xl tracking-tight text-fog sm:text-3xl">
                 What&apos;s included
@@ -80,10 +79,9 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
             </PanelReveal>
             <PanelReveal delay={0.08}>
               <div className="grid gap-3 sm:grid-cols-2">
-                {service.items.map((item, i) => (
+                {service.items.map((item) => (
                   <GlassPanel
                     key={item}
-                    shineDelay={(i % 5) * 0.6}
                     className="flex items-center gap-3 px-5 py-3.5"
                   >
                     <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-lime" />
@@ -148,11 +146,6 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
                     <p className="font-display text-sm text-lime">{String(i + 1).padStart(2, "0")}</p>
                     <p className="mt-3 font-display text-base text-fog">{step.title}</p>
                     <p className="mt-2 text-sm leading-relaxed text-fog-dim">{step.description}</p>
-                    <span
-                      aria-hidden="true"
-                      className="card-shine"
-                      style={{ "--shine-delay": `${(i % 5) * 0.6}s` } as CSSProperties}
-                    />
                   </div>
                 </PanelReveal>
               ))}
@@ -180,14 +173,9 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
                   key={`${slot}-${i}`}
                   className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-glass-border transition-colors duration-300 hover:border-lime/40 md:aspect-auto"
                 >
-                  <div className="absolute inset-0 transition-transform duration-700 ease-out group-hover:scale-[1.08]">
+                  <div className="absolute inset-0 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]">
                     <DuotoneImage src={getMedia(slot)} alt={`${service.title} photo ${i + 1}`} />
                   </div>
-                  <span
-                    aria-hidden="true"
-                    className="card-shine"
-                    style={{ "--shine-delay": `${(i % 5) * 0.6}s` } as CSSProperties}
-                  />
                 </div>
               ))}
             </div>

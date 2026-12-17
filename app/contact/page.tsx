@@ -1,5 +1,4 @@
 import { Metadata } from "next";
-import type { CSSProperties } from "react";
 import { ContactForm } from "@/components/ContactForm";
 import { DuotoneImage } from "@/components/DuotoneImage";
 import { GlassPanel } from "@/components/GlassPanel";
@@ -24,7 +23,7 @@ export default function ContactPage() {
     {
       label: "Contact",
       content: (
-        <section className="relative flex h-full flex-col justify-center overflow-hidden px-6 pb-14 pt-24 sm:pb-16 sm:pt-16 md:pt-16 lg:px-10">
+        <section className="relative flex h-full flex-col justify-center overflow-hidden px-6 pb-14 pt-24 sm:pb-16 sm:pt-16 md:min-h-svh md:pt-16 lg:px-10">
           <DuotoneImage
             src={getMedia("contact.backdrop")}
             alt=""
@@ -67,7 +66,7 @@ export default function ContactPage() {
                   </div>
 
                   <div className="mt-10 hidden gap-3 md:grid">
-                    {steps.map((s, i) => (
+                    {steps.map((s) => (
                       <div
                         key={s.step}
                         className="glass-panel relative flex items-center gap-3 overflow-hidden rounded-lg px-4 py-3"
@@ -75,11 +74,6 @@ export default function ContactPage() {
                         <p className="font-display text-xs text-lime">{s.step}</p>
                         <p className="font-display text-xs text-fog">{s.label}</p>
                         <p className="text-xs text-fog-dim">{s.detail}</p>
-                        <span
-                          aria-hidden="true"
-                          className="card-shine"
-                          style={{ "--shine-delay": `${(i % 5) * 0.6}s` } as CSSProperties}
-                        />
                       </div>
                     ))}
                   </div>
@@ -90,16 +84,11 @@ export default function ContactPage() {
                 </GlassPanel>
 
                 <div className="grid gap-4 sm:grid-cols-3 md:hidden">
-                  {steps.map((s, i) => (
+                  {steps.map((s) => (
                     <div key={s.step} className="glass-panel relative overflow-hidden rounded-xl p-5">
                       <p className="font-display text-sm text-lime">{s.step}</p>
                       <p className="mt-2 font-display text-base text-fog">{s.label}</p>
                       <p className="mt-1 text-sm text-fog-dim">{s.detail}</p>
-                      <span
-                        aria-hidden="true"
-                        className="card-shine"
-                        style={{ "--shine-delay": `${(i % 5) * 0.6}s` } as CSSProperties}
-                      />
                     </div>
                   ))}
                 </div>

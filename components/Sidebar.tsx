@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Mail } from "lucide-react";
 import { site } from "@/lib/site";
@@ -32,45 +32,18 @@ export function Sidebar() {
       {/* Desktop: fixed left column */}
       <aside
         style={{ width: SIDEBAR_WIDTH }}
-        className="fixed inset-y-0 left-0 z-50 hidden flex-col overflow-hidden border-r border-glass-border bg-ink-deep/60 shadow-[12px_0_48px_-28px_rgba(0,0,0,0.75)] backdrop-blur-md md:flex"
+        className="fixed inset-y-0 left-0 z-50 hidden flex-col overflow-hidden border-r border-glass-border bg-ink-deep md:flex"
       >
-        {/* Surface wash: a faint top-down glow in the brand sweep so the
-            panel reads as a lit surface (like a card catching light) rather
-            than a flat color stopping at a border. Kept very low-opacity and
-            fixed (no animation) so it never competes with the nav text. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-0"
-          style={{
-            background:
-              "radial-gradient(120% 60% at 0% 0%, rgba(51,199,224,0.10), transparent 55%), radial-gradient(90% 50% at 100% 0%, rgba(198,242,78,0.08), transparent 60%), linear-gradient(180deg, rgba(255,255,255,0.03), transparent 30%)",
-          }}
-        />
-        {/* Right-edge hairline: the same cyan -> lime -> amber sweep used for
-            the active-nav accent bar, stretched the full height so the
-            sidebar's edge reads as a deliberate seam, not a CSS border. */}
-        <div
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-px bg-gradient-to-b from-cyan/40 via-lime/25 to-amber/40"
-        />
-
         <div className="relative flex h-full flex-col overflow-y-auto px-6 py-8">
           <Link href="/" className="flex items-center">
-            <m.div
-              whileHover={{ scale: 1.06, rotate: -1.5 }}
-              whileTap={{ scale: 0.96 }}
-              transition={{ type: "spring", stiffness: 300, damping: 15 }}
-              className="group flex h-14 w-14 items-center justify-center rounded-xl border border-glass-border bg-glass backdrop-blur-sm transition-[border-color,box-shadow] duration-300 ease-out hover:border-lime/40 hover:shadow-[0_0_20px_rgba(198,242,78,0.2)]"
-            >
-              <Image src="/logo.jpg" alt="GN Club" width={40} height={40} className="h-10 w-10 rounded-md" />
-            </m.div>
+            <Image src="/logo.jpg" alt="GN Club" width={56} height={56} className="h-14 w-14 rounded-xl" />
           </Link>
 
           <SidebarNav pathname={pathname} />
 
           <Link
             href="/contact"
-            className="mt-8 inline-block rounded-full bg-lime px-5 py-2 text-center text-sm font-medium text-ink shadow-[0_10px_28px_-14px_rgba(198,242,78,0.55)] outline-none transition-[transform,box-shadow] duration-300 hover:scale-105 hover:shadow-[0_10px_24px_-8px_rgba(198,242,78,0.5)] focus-visible:scale-105 focus-visible:shadow-[0_10px_24px_-8px_rgba(198,242,78,0.5)] focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-95"
+            className="mt-8 inline-block rounded-full bg-lime px-5 py-2 text-center text-sm font-medium text-ink outline-none transition-colors duration-200 hover:bg-[#d7ff66] focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             Start a project
           </Link>
@@ -149,10 +122,10 @@ function SidebarNav({ pathname }: { pathname: string }) {
               <Link
                 href={item.href}
                 aria-expanded={subItems ? isOpen : undefined}
-                className="flex flex-1 items-center py-2.5 pl-4 text-[13px] font-medium uppercase tracking-[0.1em] text-fog-dim transition-[color,letter-spacing] duration-300 hover:text-fog hover:tracking-[0.13em]"
+                className="flex flex-1 items-center py-2.5 pl-4 text-[13px] font-medium uppercase tracking-[0.1em] text-fog-dim transition-colors duration-200 hover:text-fog"
               >
                 <span
-                  className={`absolute left-0 top-1/2 h-4 w-px -translate-y-1/2 origin-center bg-gradient-to-b from-cyan via-lime to-amber transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                  className={`absolute left-0 top-1/2 h-4 w-px -translate-y-1/2 origin-center bg-lime transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
                     sectionActive ? "scale-y-100" : "scale-y-0 group-hover:scale-y-100"
                   }`}
                 />
@@ -204,17 +177,23 @@ function SidebarNav({ pathname }: { pathname: string }) {
 function MobileTopBar({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-glass-border bg-ink/80 backdrop-blur-md md:hidden">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-glass-border bg-ink md:hidden">
       <div className="flex items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
-          <m.div whileHover={{ scale: 1.06, rotate: -1.5 }} whileTap={{ scale: 0.96 }} transition={{ type: "spring", stiffness: 300, damping: 15 }}>
-            <Image src="/logo.jpg" alt="GN Club" width={40} height={40} className="h-10 w-10 rounded-md" />
-          </m.div>
+          <Image src="/logo.jpg" alt="GN Club" width={40} height={40} className="h-10 w-10 rounded-md" />
         </Link>
 
         <button
           aria-label="Toggle menu"
+          aria-expanded={open}
           onClick={() => setOpen((v) => !v)}
           className="flex h-10 w-10 flex-col items-center justify-center gap-1.5"
         >
@@ -231,7 +210,7 @@ function MobileTopBar({ pathname }: { pathname: string }) {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="origin-top overflow-hidden border-b border-glass-border bg-ink/95 backdrop-blur-md"
+            className="origin-top overflow-hidden border-b border-glass-border bg-ink"
           >
             <nav className="flex flex-col gap-1 px-6 py-4">
               {site.nav.map((item, i) => (

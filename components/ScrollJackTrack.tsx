@@ -64,8 +64,7 @@ function useIsMounted(): boolean {
  * hasn't actually scrolled/panned themselves in the meantime, that drift can
  * only be the stray restore landing late — snap it back. A visitor who
  * genuinely scrolled is left alone. The reset is an instant `scrollTop`
- * assignment rather than `scrollTo`, since this site sets a global
- * `scroll-behavior: smooth` on <html> — animating "back" to the top a beat
+ * assignment rather than an eased scroll: animating "back" to the top a beat
  * after landing mid-page would look worse than the bug it's fixing.
  */
 function useLandOnTop() {
@@ -287,7 +286,6 @@ function Track({
             style={{
               width: i === activeIndex ? "1.5rem" : "0.375rem",
               background: i === activeIndex ? PAGINATION_DOT_COLOR_ACTIVE : "rgba(255,255,255,0.25)",
-              boxShadow: i === activeIndex ? "0 0 12px var(--lime)" : "none",
             }}
           />
         ))}
