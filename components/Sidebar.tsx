@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { MetalRing } from "@/components/ui/MetalRing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -41,12 +42,14 @@ export function Sidebar() {
 
           <SidebarNav pathname={pathname} />
 
-          <Link
+          <MetalRing className="mt-8">
+<Link
             href="/contact"
-            className="mt-8 inline-block rounded-full bg-lime px-5 py-2 text-center text-sm font-medium text-ink outline-none transition-colors duration-200 hover:bg-[#d7ff66] focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
+            className="inline-block rounded-full bg-lime px-5 py-2 text-center text-sm font-medium text-ink outline-none transition-colors duration-200 hover:bg-[#d7ff66] focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink"
           >
             Start a project
           </Link>
+</MetalRing>
 
           <div className="flex-1" />
 
@@ -236,13 +239,15 @@ function MobileTopBar({ pathname }: { pathname: string }) {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: 0.05 + site.nav.length * 0.04, ease: [0.16, 1, 0.3, 1] }}
               >
-                <Link
+                <MetalRing className="mt-2">
+<Link
                   href="/contact"
                   onClick={() => setOpen(false)}
-                  className="mt-2 inline-block rounded-full bg-lime px-5 py-2 text-center text-sm font-medium text-ink outline-none transition-[transform,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-95"
+                  className="inline-block rounded-full bg-lime px-5 py-2 text-center text-sm font-medium text-ink outline-none transition-[transform,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-95"
                 >
                   Start a project
                 </Link>
+</MetalRing>
               </m.div>
             </nav>
           </m.div>

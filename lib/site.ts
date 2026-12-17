@@ -5,10 +5,10 @@ export const site = {
   bioShort: "High impact event activations for tech and Web3 brands.",
   handle: "@GNClubOfficial",
   nav: [
+    { href: "/contact", label: "Contact" },
     { href: "/services", label: "Services" },
     { href: "/work", label: "Work" },
     { href: "/about", label: "About" },
-    { href: "/contact", label: "Contact" },
   ],
   socials: [
     { label: "Facebook", href: "https://facebook.com/gnclubofficial" },

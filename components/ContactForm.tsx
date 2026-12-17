@@ -15,6 +15,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { MetalRing } from "@/components/ui/MetalRing";
 import { Button } from "@/components/ui/button";
 
 // Single-accent focus treatment (lime), used consistently across every
@@ -126,11 +127,12 @@ export function ContactForm() {
         />
       </div>
 
+      <MetalRing paused={submitting || status === "success"} className="w-full sm:w-auto sm:self-start">
       <Button
         type="submit"
         disabled={submitting || status === "success"}
         aria-busy={submitting}
-        className={`relative h-auto w-full overflow-hidden rounded-xl bg-lime px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-[#d7ff66] disabled:cursor-not-allowed sm:w-auto ${
+        className={`relative h-auto w-full overflow-hidden rounded-full bg-lime px-6 py-3 text-sm font-medium text-ink transition-colors hover:bg-[#d7ff66] disabled:cursor-not-allowed sm:w-auto ${
           submitting ? "opacity-70" : "disabled:opacity-90"
         }`}
       >
@@ -185,6 +187,7 @@ export function ContactForm() {
           )}
         </AnimatePresence>
       </Button>
+      </MetalRing>
 
       <p className="text-center text-xs text-fog-dim sm:text-left">
         We read every inquiry personally. Expect a reply within one business day.

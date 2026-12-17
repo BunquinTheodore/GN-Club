@@ -15,6 +15,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { Badge } from "@/components/ui/badge";
+import { MetalRing } from "@/components/ui/MetalRing";
 import { Button } from "@/components/ui/button";
 
 type PortfolioItem = (typeof portfolio)[number];
@@ -66,12 +67,14 @@ export default function PortfolioDialog({ activeItem, onClose }: PortfolioDialog
                   <DialogTitle>{activeItem.title}</DialogTitle>
                   <DialogDescription>{activeItem.description}</DialogDescription>
                 </DialogHeader>
+                <MetalRing className="mt-2 w-full sm:w-auto">
                 <Button
                   render={<Link href={`/work/${activeItem.slug}`} />}
-                  className="mt-2 w-full bg-lime text-ink transition-colors duration-200 hover:bg-[#d7ff66] sm:w-auto"
+                  className="w-full rounded-full bg-lime text-ink transition-colors duration-200 hover:bg-[#d7ff66] sm:w-auto"
                 >
                   View full case study
                 </Button>
+                </MetalRing>
               </m.div>
             )}
           </AnimatePresence>

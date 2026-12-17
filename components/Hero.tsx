@@ -33,10 +33,13 @@ export function Hero() {
         <div className="flex flex-1 flex-col justify-center border-t border-glass-border px-6 py-10 md:py-[min(2.5rem,3.5svh)] lg:px-10">
           <div className="mx-auto w-full max-w-7xl">
             <div className="grid gap-6 md:gap-[min(1.5rem,2.5svh)]">
-              <div className="gn-rise min-w-0">
+              <div className="gn-rise min-w-0 [container-type:inline-size]">
                 <p className="text-sm font-medium text-lime">{site.tagline}</p>
-                <h1 className="mt-3 max-w-4xl text-balance text-[clamp(1.875rem,1.1rem+2.6vw,3.25rem)] text-fog md:text-[length:min(clamp(1.875rem,1.1rem+2.3vw,3.25rem),6.6svh)]">
-                  We Build the Events Tech and Web3 Brands Are Remembered For.
+                <h1 className="mt-3 max-w-4xl text-balance text-[clamp(1.875rem,1.1rem+2.6vw,3.25rem)] text-fog md:text-[length:min(clamp(1.875rem,1.1rem+2.3vw,3.25rem),6.6svh)] xl:max-w-none xl:text-[length:min(3.25rem,4.1cqi,6.6svh)]">
+                  <span className="xl:block xl:whitespace-nowrap">We Build the Events Tech and Web3</span>{" "}
+                  <span className="xl:block xl:whitespace-nowrap">
+                    Brands Are <strong className="font-bold">Remembered</strong> For.
+                  </span>
                 </h1>
               </div>
 

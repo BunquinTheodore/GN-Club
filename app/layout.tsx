@@ -17,7 +17,7 @@ const Footer = dynamic(() => import("@/components/Footer").then((mod) => mod.Foo
 const josefin = Josefin_Sans({
   variable: "--font-josefin",
   subsets: ["latin"],
-  weight: ["300"],
+  weight: ["300", "700"],
   display: "swap",
 });
 

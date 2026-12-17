@@ -487,3 +487,46 @@ a[class*="rounded-full"],
   }
 }
 
+
+/* Liquid metal overlay (components/ui/MetalRing.tsx): only the ring is wanted,
+   the button underneath supplies the face and takes the clicks. */
+.metal-ring .metal-fx-root {
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+}
+
+.metal-ring .metal-fx-root .metal-fx-content,
+.metal-ring .metal-fx-root .metal-fx-content > * {
+  width: 100%;
+  height: 100%;
+}
+
+.metal-ring .metal-fx-root,
+.metal-ring .metal-fx-root * {
+  pointer-events: none !important;
+}
+
+/* Lime buttons get a green liquid metal: tinted ring plus a brushed face.
+   Outline buttons keep the silver ring. */
+.metal-ring:has(> .bg-lime) .metal-fx-root {
+  filter: sepia(1) saturate(4.5) hue-rotate(32deg);
+}
+
+.metal-ring > .bg-lime {
+  border-color: transparent;
+  background-image: linear-gradient(
+    175deg,
+    #efffb0 0%,
+    #cdf556 32%,
+    #a5d62c 52%,
+    #c8f04b 72%,
+    #e6ff94 100%
+  );
+  background-origin: border-box;
+  transition: filter 200ms;
+}
+
+.metal-ring > .bg-lime:hover {
+  filter: brightness(1.07);
+}
