@@ -1,15 +1,16 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronRight } from "lucide-react";
 import { services } from "@/lib/services";
 import { getMedia } from "@/lib/media";
 import { DuotoneImage } from "@/components/DuotoneImage";
 import { PersistentPanelBackground } from "@/components/PersistentPanelBackground";
-import { GlassPanel } from "@/components/GlassPanel";
 import { ScrollJackTrack, type ScrollJackPanel } from "@/components/ScrollJackTrack";
 import { PanelReveal } from "@/components/PanelReveal";
 import { CTASection } from "@/components/CTASection";
+import { MetalRing } from "@/components/ui/MetalRing";
 
 type ServiceDetailPanelsProps = {
   slug: string;
@@ -19,7 +20,6 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
   const service = services.find((s) => s.slug === slug);
   if (!service) return null;
 
-  const Icon = service.icon;
   const gallery = service.gallery ?? [service.media];
 
   const panels: ScrollJackPanel[] = [
@@ -28,7 +28,7 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
       content: (
         <section className="relative flex h-full flex-col justify-center px-6 pb-14 pt-24 sm:pb-16 sm:pt-16 md:pt-16 lg:px-10">
           <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink" />
-          <div className="relative mx-auto w-full max-w-6xl">
+          <div className="relative mx-auto w-full max-w-6xl [container-type:inline-size]">
             <PanelReveal>
               <Link
                 href="/services"
@@ -37,16 +37,11 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Back to services
               </Link>
-              <div className="mt-3 flex items-center gap-2">
-                <span className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/10 bg-ink/85">
-                  <Icon className="h-[46%] w-[46%] text-lime" strokeWidth={1.5} />
-                </span>
-              </div>
-              <h1 className="mt-3 text-balance font-display text-4xl leading-[1.05] tracking-tight text-fog sm:text-6xl">
+              <h1 className="mt-5 text-balance font-display text-4xl leading-[1.05] tracking-tight text-fog sm:text-6xl">
                 {service.title}
               </h1>
               {service.tagline && (
-                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-fog-dim">{service.tagline}</p>
+                <p className="mt-5 max-w-2xl text-lg leading-relaxed text-fog-dim xl:max-w-none xl:whitespace-nowrap xl:text-[length:min(1.125rem,1.75cqi)]">{service.tagline}</p>
               )}
             </PanelReveal>
           </div>
@@ -54,43 +49,33 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
       ),
     },
     {
-      // Left column carries the "why" (a short framing line + the service
-      // photo, reused from the hero at lower opacity for continuity); the
-      // catalog grid gets the wider right column instead of competing for
-      // space in a single centered text block. Full-width use of a 100vw
-      // panel this way reads as a designed slide rather than a vertical
-      // section that happens to be alone on screen.
+      // One surface for the whole slide: photo flush on the left, and the
+      // heading, framing line and every item grouped on the right, so the
+      // list reads as a single set instead of loose text.
       label: "What's included",
       content: (
         <section className="relative flex h-full flex-col justify-center px-6 pb-14 pt-24 sm:pb-16 sm:pt-16 md:pt-16 lg:px-10">
-          {/* Scrim for the shared persistent background — this panel is
-              text-heavy (heading + blurb) like Details/Process, so it needs
-              the same contrast protection they have. */}
           <div className="absolute inset-0 bg-ink/50" />
-          <div className="relative mx-auto grid w-full max-w-7xl gap-10 md:grid-cols-[0.8fr_1.2fr] md:items-center md:gap-16">
-            <PanelReveal>
-              <div className="relative h-40 overflow-hidden rounded-2xl md:h-56">
-                <DuotoneImage src={getMedia(service.media)} alt="" />
+          <PanelReveal className="relative mx-auto w-full max-w-6xl">
+            <div className="grid overflow-hidden rounded-3xl border border-glass-border bg-ink-raised xl:grid-cols-[0.85fr_1.15fr]">
+              <div className="relative h-44 md:hidden xl:block xl:h-auto xl:min-h-[24rem]">
+                <DuotoneImage src={getMedia(service.card ?? service.media)} alt="" sizes="(min-width: 768px) 500px, 100vw" />
               </div>
-              <h2 className="mt-6 font-display text-2xl tracking-tight text-fog sm:text-3xl">
-                What&apos;s included
-              </h2>
-              <p className="mt-3 max-w-sm text-sm leading-relaxed text-fog-dim">{service.blurb}</p>
-            </PanelReveal>
-            <PanelReveal delay={0.08}>
-              <div className="grid gap-3 sm:grid-cols-2">
-                {service.items.map((item) => (
-                  <GlassPanel
-                    key={item}
-                    className="flex items-center gap-3 px-5 py-3.5"
-                  >
-                    <span className="h-1.5 w-1.5 flex-shrink-0 rounded-full bg-lime" />
-                    <span className="text-sm text-fog">{item}</span>
-                  </GlassPanel>
-                ))}
+              <div className="flex flex-col justify-center p-7 sm:p-10 xl:p-14">
+                <h2 className="font-display text-2xl tracking-tight text-fog sm:text-3xl">
+                  What&apos;s included
+                </h2>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-fog-dim sm:text-base">{service.blurb}</p>
+                <ul className="mt-7 grid gap-x-10 gap-y-3 sm:grid-cols-2 md:mt-9 md:gap-y-4">
+                  {service.items.map((item) => (
+                    <li key={item} className="text-base leading-snug text-fog xl:text-lg">
+                      {item}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </PanelReveal>
-          </div>
+            </div>
+          </PanelReveal>
         </section>
       ),
     },
@@ -139,17 +124,57 @@ export function ServiceDetailPanels({ slug }: ServiceDetailPanelsProps) {
             <PanelReveal>
               <h2 className="font-display text-2xl tracking-tight text-fog sm:text-3xl">How it runs</h2>
             </PanelReveal>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-              {service.process!.map((step, i) => (
-                <PanelReveal key={step.title} delay={0.05 + i * 0.05}>
-                  <div className="glass-panel relative h-full overflow-hidden rounded-xl px-5 py-5">
-                    <p className="font-display text-sm text-lime">{String(i + 1).padStart(2, "0")}</p>
-                    <p className="mt-3 font-display text-base text-fog">{step.title}</p>
-                    <p className="mt-2 text-sm leading-relaxed text-fog-dim">{step.description}</p>
-                  </div>
-                </PanelReveal>
-              ))}
-            </div>
+            <ol className="mt-8 grid gap-y-8 sm:grid-cols-2 sm:gap-y-12 lg:mt-12 lg:grid-cols-4">
+              {service.process!.map((step, i, steps) => {
+                const isLast = i === steps.length - 1;
+                return (
+                  <li key={step.title} style={{ "--step": i } as CSSProperties}>
+                    <PanelReveal delay={0.05 + i * 0.05}>
+                      <div className="flex items-center">
+                        <MetalRing className="shrink-0 rounded-full">
+                          <span className="gn-step-node flex size-16 items-center justify-center rounded-full font-display text-xl tabular-nums lg:size-20 lg:text-2xl">
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                        </MetalRing>
+                        {!isLast && (
+                          <span
+                            aria-hidden="true"
+                            className={`hidden flex-1 items-center justify-evenly px-2 text-lime ${
+                              i % 2 === 0 ? "sm:flex" : "lg:flex"
+                            }`}
+                          >
+                            {[0, 1, 2].map((k) => (
+                              <ChevronRight
+                                key={k}
+                                className="gn-step-arrow size-6 lg:size-7"
+                                style={{ "--k": k } as CSSProperties}
+                                strokeWidth={1.75}
+                              />
+                            ))}
+                          </span>
+                        )}
+                      </div>
+                      <div className="sm:pr-8">
+                        <h3 className="mt-4 font-display text-base text-fog lg:mt-5">{step.title}</h3>
+                        <p className="mt-2 text-sm leading-relaxed text-fog-dim">{step.description}</p>
+                      </div>
+                      {!isLast && (
+                        <span aria-hidden="true" className="mt-6 flex w-16 flex-col items-center text-lime sm:hidden">
+                          {[0, 1, 2].map((k) => (
+                            <ChevronDown
+                              key={k}
+                              className="gn-step-arrow -my-1 size-6"
+                              style={{ "--k": k } as CSSProperties}
+                              strokeWidth={1.75}
+                            />
+                          ))}
+                        </span>
+                      )}
+                    </PanelReveal>
+                  </li>
+                );
+              })}
+            </ol>
           </div>
         </section>
       ),

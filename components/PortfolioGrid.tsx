@@ -76,14 +76,13 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
     <>
       {/* One swipeable strip on phones (15+ tags would wrap into a tall wall), wrapping from md up.
           The small padding keeps the chips' focus rings from being clipped by the scroll container. */}
-      <div className="no-scrollbar mb-2 flex flex-nowrap gap-1.5 overflow-x-auto px-0.5 py-1 md:mb-2.5 md:flex-wrap md:overflow-visible md:p-0">
+      <div className="no-scrollbar mb-2 flex flex-nowrap gap-x-6 gap-y-1 overflow-x-auto px-0.5 py-1 md:mb-2.5 md:flex-wrap md:overflow-visible md:p-0">
         <button
           type="button"
+          aria-pressed={activeTag === null}
           onClick={() => setActiveTag(null)}
-          className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[11px] font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-lime md:py-1 md:text-xs ${
-            activeTag === null
-              ? "border-lime/50 bg-lime/10 text-lime"
-              : "border-glass-border text-fog-dim hover:border-lime/30 hover:text-fog"
+          className={`shrink-0 whitespace-nowrap rounded-sm py-2 text-xs font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-lime md:py-1 md:text-sm ${
+            activeTag === null ? "font-semibold text-lime" : "text-fog-dim hover:text-fog"
           }`}
         >
           All work
@@ -92,11 +91,10 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
           <button
             key={tag}
             type="button"
+            aria-pressed={activeTag === tag}
             onClick={() => setActiveTag(tag)}
-            className={`shrink-0 whitespace-nowrap rounded-full border px-3 py-2 text-[11px] font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-lime md:py-1 md:text-xs ${
-              activeTag === tag
-                ? "border-lime/50 bg-lime/10 text-lime"
-                : "border-glass-border text-fog-dim hover:border-lime/30 hover:text-fog"
+            className={`shrink-0 whitespace-nowrap rounded-sm py-2 text-xs font-medium transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-lime md:py-1 md:text-sm ${
+              activeTag === tag ? "font-semibold text-lime" : "text-fog-dim hover:text-fog"
             }`}
           >
             {tag}
@@ -164,7 +162,7 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
                 )}
               </p>
               <p className="font-display text-sm tracking-tight text-fog [text-shadow:0_1px_8px_rgb(0_0_0/0.7)] md:text-base">{item.title}</p>
-              <span className="mt-2 inline-flex w-fit items-center gap-1 rounded-full border border-lime/40 bg-ink/85 px-2.5 py-1 text-[10px] font-medium text-lime transition-colors duration-300 ease-out group-hover:bg-lime group-hover:text-ink">
+              <span className="mt-2 inline-flex w-fit items-center gap-1 text-xs font-medium text-lime">
                 View event
                 <ArrowRight className="h-3 w-3 transition-transform duration-300 ease-out group-hover:translate-x-0.5" strokeWidth={2} />
               </span>

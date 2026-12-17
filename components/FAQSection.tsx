@@ -17,7 +17,7 @@ export function FAQSection() {
         <h2 className="mt-2 max-w-xl text-balance font-display text-3xl leading-[1.05] tracking-tight text-fog sm:text-4xl">
           Questions we hear a lot.
         </h2>
-        <div className="glass-panel relative mt-8 overflow-hidden rounded-2xl border border-glass-border px-5 sm:px-8">
+        <div className="mt-8">
           <Accordion>
             {faq.map((item, i) => (
               <AccordionItem

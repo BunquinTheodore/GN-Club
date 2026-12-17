@@ -6,9 +6,9 @@ export const site = {
   handle: "@GNClubOfficial",
   nav: [
     { href: "/contact", label: "Contact" },
+    { href: "/about", label: "About" },
     { href: "/services", label: "Services" },
     { href: "/work", label: "Work" },
-    { href: "/about", label: "About" },
   ],
   socials: [
     { label: "Facebook", href: "https://facebook.com/gnclubofficial" },

@@ -39,11 +39,12 @@ export default function AboutPage() {
             sizes="100vw"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/30 to-ink" />
-          <div className="relative mx-auto w-full max-w-7xl">
+          <div className="relative mx-auto w-full max-w-7xl [container-type:inline-size]">
             <PanelReveal>
               <p className="text-sm font-medium text-fog-dim">About GN Club</p>
-              <h1 className="mt-2 max-w-3xl text-balance font-display text-4xl leading-[1.05] tracking-tight text-fog sm:text-6xl">
-                From concept to full production and execution.
+              <h1 className="mt-2 max-w-3xl text-balance font-display text-4xl leading-[1.05] tracking-tight text-fog sm:text-6xl xl:max-w-none xl:text-[length:min(5rem,5.3cqi)]">
+                <span className="xl:block xl:whitespace-nowrap">From concept to full</span>{" "}
+                <span className="xl:block xl:whitespace-nowrap">production and execution.</span>
               </h1>
               <p className="mt-6 max-w-prose text-lg leading-relaxed text-fog-dim">
                 GN Club creates high impact event activations, from 350 person conferences to
@@ -107,12 +108,12 @@ export default function AboutPage() {
 
   const closingPanels: ScrollJackPanel[] = [
     {
-      label: "The team",
+      label: "The Team",
       content: (
         <section className="flex h-full flex-col justify-center px-6 py-14 sm:py-16 lg:px-10">
           <div className="mx-auto w-full max-w-7xl">
             <PanelReveal className="mb-10 max-w-xl">
-              <p className="text-sm font-medium text-fog-dim">The team</p>
+              <p className="text-sm font-medium text-fog-dim">The Team</p>
               <h2 className="mt-2 text-balance font-display text-3xl tracking-tight text-fog sm:text-4xl">
                 The people who show up on site.
               </h2>

@@ -2,7 +2,7 @@
 
 import { m, useReducedMotion } from "framer-motion";
 import { team } from "@/lib/team";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
   HoverCard,
   HoverCardContent,
@@ -50,6 +50,7 @@ export function TeamGrid() {
               }
             >
               <Avatar className="size-16 border border-glass-border bg-ink-raised transition-colors duration-200 after:hidden group-hover:border-lime/50 group-focus-visible:border-lime/50">
+                {member.photo && <AvatarImage src={member.photo} alt="" />}
                 <AvatarFallback className="font-display text-lg text-lime">
                   {member.initials}
                 </AvatarFallback>

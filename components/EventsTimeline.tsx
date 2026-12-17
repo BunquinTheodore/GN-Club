@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import { GlassPanel } from "@/components/GlassPanel";
 import { DuotoneImage } from "@/components/DuotoneImage";
 import { EventPhotoPlaceholder } from "@/components/EventPhotoPlaceholder";
-import { Badge } from "@/components/ui/badge";
 import { Reveal } from "@/components/Reveal";
 import { events, type TimelineEvent } from "@/lib/events";
 import { getMedia } from "@/lib/media";
@@ -69,7 +67,6 @@ function GroupSection({ group }: { group: EventGroup }) {
           <span className="text-xs font-medium uppercase tracking-[0.12em] text-fog-dim">
             {count} {count === 1 ? "event" : "events"}
           </span>
-          <span aria-hidden="true" className="h-px flex-1 bg-glass-border" />
         </div>
       </Reveal>
 
@@ -89,11 +86,7 @@ function TimelineCard({ event }: { event: TimelineEvent }) {
   const hasCaseStudy = event.status === "confirmed" && event.slug;
 
   const card = (
-    <GlassPanel
-      className={`flex h-full flex-col gap-4 p-4 transition-[border-color,box-shadow] duration-300 sm:flex-row sm:items-start sm:gap-5 sm:p-5 ${
-        hasCaseStudy ? "hover:border-lime/30" : ""
-      }`}
-    >
+    <div className="flex h-full flex-col gap-4 py-3 sm:flex-row sm:items-start sm:gap-5">
       {/* Below sm the frame is full width, so a photo-less event would open with a large empty
           placeholder; it is hidden there and the tag/date badge row leads the card instead. */}
       <div
@@ -121,9 +114,9 @@ function TimelineCard({ event }: { event: TimelineEvent }) {
 
       <div className="min-w-0 flex-1">
         <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="outline">{event.tag}</Badge>
+          <span className="text-xs font-medium text-fog-dim">{event.tag}</span>
           {event.status === "todo" && (
-            <Badge className="border-amber/40 bg-amber/10 text-amber">Write up pending</Badge>
+            <span className="text-xs text-amber">Write up pending</span>
           )}
         </div>
         <h4 className="mt-2 font-display text-lg tracking-tight text-fog sm:text-xl">{event.title}</h4>
@@ -136,7 +129,7 @@ function TimelineCard({ event }: { event: TimelineEvent }) {
           </span>
         )}
       </div>
-    </GlassPanel>
+    </div>
   );
 
   if (!hasCaseStudy) return card;

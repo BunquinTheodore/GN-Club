@@ -36,7 +36,10 @@ export function DuotoneImage({ src, alt, className = "", priority, sizes, positi
       alt={alt}
       fill
       priority={priority}
-      fetchPriority={priority ? "high" : undefined}
+      // NearViewport decides when a non-priority photo mounts. Native lazy loading on top of that
+      // would hold it back again while it sits clipped in a later scroll panel.
+      loading={priority ? undefined : "eager"}
+      fetchPriority={priority ? "high" : "low"}
       sizes={sizes ?? "(min-width: 768px) 50vw, 100vw"}
       style={position ? { objectPosition: position } : undefined}
       // Remote stock photos already carry Unsplash's own resize/format params

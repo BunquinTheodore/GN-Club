@@ -24,14 +24,6 @@ const titleClasses: Record<string, string> = {
   sm: "text-lg",
 };
 
-// Icon chip size follows tile size too — small tiles get a slightly
-// smaller mark so it doesn't crowd a two-line title.
-const iconChipClasses: Record<string, string> = {
-  lg: "h-11 w-11",
-  md: "h-10 w-10",
-  sm: "h-9 w-9",
-};
-
 export function ServiceBento({ full = false }: { full?: boolean }) {
   return (
     <div
@@ -40,7 +32,6 @@ export function ServiceBento({ full = false }: { full?: boolean }) {
       }`}
     >
       {services.map((service, i) => {
-        const Icon = service.icon;
         return (
           <m.div
             key={service.slug}
@@ -68,14 +59,6 @@ export function ServiceBento({ full = false }: { full?: boolean }) {
                 service.span === "lg" ? "p-7" : "p-5"
               }`}
             >
-              <span
-                className={`mb-3 inline-flex items-center justify-center rounded-lg border border-white/10 bg-ink/80 ${iconChipClasses[service.span]}`}
-              >
-                <Icon
-                  className="h-[46%] w-[46%] text-lime"
-                  strokeWidth={1.5}
-                />
-              </span>
               <h3 className={`font-display leading-tight tracking-tight text-fog ${titleClasses[service.span]}`}>
                 {service.title}
               </h3>
@@ -83,7 +66,7 @@ export function ServiceBento({ full = false }: { full?: boolean }) {
                 {service.blurb}
               </p>
 
-              <span className="mt-4 inline-flex w-fit items-center gap-1.5 self-start rounded-full border border-lime/40 bg-ink/85 px-3.5 py-1.5 text-xs font-medium text-lime transition-colors duration-300 ease-out group-hover:bg-lime group-hover:text-ink">
+              <span className="mt-4 inline-flex w-fit items-center gap-1.5 self-start text-sm font-medium text-lime">
                 Explore more
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5" strokeWidth={2} />
               </span>

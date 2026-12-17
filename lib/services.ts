@@ -24,6 +24,8 @@ export type Service = {
   /** relative sizing hint for the bento grid */
   span: "lg" | "md" | "sm";
   media: string;
+  /** Photo on the "What's included" card. Must differ from `media` and every gallery photo. */
+  card?: string;
   /** Short line shown under the title on the /services/[slug] detail page. */
   tagline?: string;
   /** Longer-form descriptive paragraphs for the detail page. */
@@ -59,8 +61,8 @@ export const services: Service[] = [
     tagline:
       "Product reveals, conventions, roadshows, and everything in between: planned, built, staffed, and run in house.",
     overview: [
-      "Activations and Events is the widest service GN Club runs, and the one most tech and Web3 brands come to us for first. It covers a flagship convention booth, a single night product launch, a trading competition floor, a press and influencer event, a multi city roadshow, or a full scale concert or consumer trade show. Whatever the format, the work is the same: a site or venue turned into a branded environment that a crowd actually moves through, on a schedule that holds.",
-      "Because we plan, build, staff, and run every activation ourselves, there's one team accountable from the layout sketch to the last teardown truck, not a chain of vendors handing off risk to each other. That's what lets us take on the events other production houses turn down: a conference hall that needs full fit out overnight, a roadshow that hits three cities in a week, or a launch where the run of show has to survive last minute changes from the client's side.",
+      "From convention booths and product launches to roadshows, concerts, and trade shows, we turn any venue into a branded experience for tech and Web3 audiences.",
+      "We plan, build, staff, and run everything in house, so one team is accountable from the first layout sketch to the final teardown.",
     ],
     process: [
       {
@@ -84,7 +86,8 @@ export const services: Service[] = [
           "Our own staff run the floor for the duration of the event, then strike and clear the venue on the agreed schedule.",
       },
     ],
-    gallery: ["services.activations", "services.activations.gallery.2", "services.activations.gallery.3"],
+    card: "services.activations.card",
+    gallery: ["services.activations.gallery.1", "services.activations.gallery.2", "services.activations.gallery.3"],
   },
   {
     slug: "online-events",
@@ -96,8 +99,8 @@ export const services: Service[] = [
     media: "services.online",
     tagline: "A studio and a control room behind every livestream, hybrid session, and virtual set.",
     overview: [
-      "Online Events covers the productions where the audience is watching through a screen instead of standing in a room: a livestream, a prerecorded broadcast cut and released on schedule, a hybrid event running a stage and a stream in parallel, or a session built entirely in a 3D virtual set. For Web3 and tech clients whose communities are spread across time zones and platforms, this is often the primary format, not a backup for when travel isn't possible.",
-      "We run this the same way we run a physical activation: in house, from virtual set design and 3D production management through the live switch and stream delivery. A hybrid event gets a single production team managing both the in room stage and the remote feed, so the two don't drift out of sync. The stream sees what the room sees, cued off the same run of show.",
+      "Livestreams, prerecorded broadcasts, hybrid events, and 3D virtual sets for tech and Web3 audiences wherever they watch.",
+      "We handle it in house, from set design to stream delivery, with one team keeping the room and the stream in sync.",
     ],
     process: [
       {
@@ -117,7 +120,8 @@ export const services: Service[] = [
         description: "Recordings get pulled, edited, and handed back on the agreed turnaround for reuse or archiving.",
       },
     ],
-    gallery: ["services.online", "services.online.gallery.2", "services.online.gallery.3"],
+    card: "services.online.card",
+    gallery: ["services.online.gallery.1", "services.online.gallery.2", "services.online.gallery.3"],
   },
   {
     slug: "digital",
@@ -129,8 +133,8 @@ export const services: Service[] = [
     media: "services.digital",
     tagline: "The website, app, and marketing work that carries an activation before and after the event day.",
     overview: [
-      "Digital is where the event stops being a single day and becomes a campaign. This covers the website that sells tickets and holds the agenda, the app that guests use on site, the digital marketing that fills the room in the first place, and augmented reality builds that extend a booth or launch beyond what's physically on the floor. It's the layer most agencies bolt on from outside. We run it alongside the physical build because the two are describing the same event.",
-      "That proximity matters most in the run up and the aftermath: a landing page that needs to reflect a last minute lineup change the same day a floor plan changes, or an AR activation that has to match the physical booth it's tied to down to the branding. Having the digital team sit next to the event team means those changes move once, not twice.",
+      "Ticketing websites, event apps, digital marketing, and augmented reality that turn a one day event into a full campaign.",
+      "Our digital team works alongside the event team, so a last minute change on the floor shows up online the same day.",
     ],
     process: [
       {
@@ -150,7 +154,8 @@ export const services: Service[] = [
         description: "The digital layer stays live and monitored through the event, then gets handed off or archived once it's done.",
       },
     ],
-    gallery: ["services.digital", "services.digital.gallery.2", "services.digital.gallery.3"],
+    card: "services.digital.card",
+    gallery: ["services.digital.gallery.1", "services.digital.gallery.2", "services.digital.gallery.3"],
   },
   {
     slug: "video-production",
@@ -162,8 +167,8 @@ export const services: Service[] = [
     media: "services.video",
     tagline: "Cameras rolling before the crowd arrives, cuts delivered before they've left.",
     overview: [
-      "Video production at GN Club runs alongside the event, not after it. A shoot crew covers stage moments, reactions, and b roll while the room is live, and an editor is already cutting on site so a recap or highlight reel can go out the same day instead of a week later. This applies across shooting, same day edit, animation, general video editing, and photo ops, all run in house with our own crew and equipment, no outside production house brought in to cover a gap.",
-      "Because the crew is the same one running the rest of the event, coverage plans get built into the run of show instead of bolted on afterward: camera positions that don't block sightlines, an edit bay that doesn't need a separate power or network drop, and a shot list that already accounts for the keynote, the booth activity, and the candid moments in between. Animation work, such as explainer cuts, title cards, and motion graphics for a stage screen, gets scoped the same way a shoot does, against what the event actually needs on screen, not a generic template.",
+      "Shooting, same day edits, animation, and photo ops, with our own crew cutting highlights while the event is still live.",
+      "Coverage is planned into the run of show, from camera positions to the shot list to motion graphics for the stage screen.",
     ],
     process: [
       {
@@ -183,7 +188,8 @@ export const services: Service[] = [
         description: "Final cuts, raw selects, and photo op assets are handed off in the formats the brand actually needs: social, internal recap, or sponsor deliverables.",
       },
     ],
-    gallery: ["services.video", "services.video.gallery.2", "services.video.gallery.3"],
+    card: "services.video.card",
+    gallery: ["services.video.gallery.1", "services.video.gallery.2", "services.video.gallery.3"],
   },
   {
     slug: "logistics",
@@ -195,8 +201,8 @@ export const services: Service[] = [
     media: "services.logistics",
     tagline: "The backend work nobody sees, running so the front of house never stalls.",
     overview: [
-      "Logistics at GN Club covers the two things that quietly break events when they're not handled: data and physical movement. Data processing means every registration, badge scan, lead capture form, and attendee list gets managed with a clean pipeline in and out, so the numbers a client asks for mid event or after are actually accurate. Corporate courier servicing means getting materials, signage, equipment, and documents to and from a venue on schedule, without depending on a client's own staff to shuttle boxes across town.",
-      "This is deliberately unglamorous work, and that's the point: it's infrastructure, not a showcase. A trading competition or a multi day convention generates a constant stream of lists, printed materials, and last minute item runs, and having that handled by the same team running the event means fewer handoffs and fewer things that fall through the cracks between vendors.",
+      "We manage registrations, badge scans, and attendee data, and move materials, signage, and equipment to and from the venue.",
+      "The same team running your event handles it, so there are fewer handoffs and fewer things that slip.",
     ],
     process: [
       {
@@ -216,7 +222,8 @@ export const services: Service[] = [
         description: "Final attendee and lead data, plus any returned materials, are reconciled and delivered back to the client in a usable format.",
       },
     ],
-    gallery: ["services.logistics", "services.logistics.gallery.2", "services.logistics.gallery.3"],
+    card: "services.logistics.card",
+    gallery: ["services.logistics.gallery.1", "services.logistics.gallery.2", "services.logistics.gallery.3"],
   },
   {
     slug: "others",
@@ -235,8 +242,8 @@ export const services: Service[] = [
     media: "services.others",
     tagline: "Build it, permit it, staff it, book it: the parts an event stands on.",
     overview: [
-      "This is fabrication and build in the fullest sense: physical fabrication and booth builds, construction of permanent structures, the permit and LGU coordination that lets any of it legally happen, the manpower to staff it, and the speaker booking that fills the stage. It's the category that covers everything an event needs to physically exist, get approved, get staffed, and get remembered after the last day: booth structures for a trade show floor, a permanent installation that outlives the event, or the paperwork trail with local government that keeps a build from getting shut down mid setup.",
-      "Permits and LGU coordination in particular is work that's easy to underestimate until it's missing. A booth or structure without the right sign offs doesn't go up on schedule, no matter how good the build is. Manpower deployment and speaker booking round this out on the people side: crew to run the floor and talent to fill the program, sourced and confirmed the same way the physical build is, directly, without a chain of subcontractors between the client and the people actually showing up.",
+      "Booth builds, permanent structures, permits and LGU coordination, manpower, and speaker booking.",
+      "We handle the approvals, the build, and the people directly, with no chain of subcontractors in between.",
     ],
     process: [
       {
@@ -256,7 +263,8 @@ export const services: Service[] = [
         description: "Structures go up on site, crew is briefed and in place, and speakers are confirmed and ready before doors open.",
       },
     ],
-    gallery: ["services.others", "services.others.gallery.2", "services.others.gallery.3"],
+    card: "services.others.card",
+    gallery: ["services.others.gallery.1", "services.others.gallery.2", "services.others.gallery.3"],
   },
   {
     slug: "studio-and-podcast",
@@ -268,8 +276,8 @@ export const services: Service[] = [
     media: "services.studio",
     tagline: "A room built for record, not rented for a day.",
     overview: [
-      "Studio & Podcast Production covers everything that happens inside four controlled walls: brand shoots that need consistent light and a clean backdrop, podcast recording for a host and their guests, and photoshoot sessions for product or portrait work. Because GN Club runs this in house alongside the rest of its event operation, a studio booking can sit on its own or plug straight into a bigger activation: same crew, same gear inventory, no handoff between vendors.",
-      "Studio Shoot covers the space and setup: lighting, backdrop, and camera position built around what's being shot, whether that's a talking head interview, a product table, or a full brand campaign day. Podcast Recording & Photoshoot pairs multi mic audio capture with a photo pass in the same session, so a brand walks out with an episode and a set of stills without booking two separate days.",
+      "Brand shoots, podcast recording, and product or portrait photography in our own studio, booked alone or as part of a bigger activation.",
+      "Lighting, backdrops, cameras, and multi mic audio are set up for you, so you can leave with an episode and a set of stills in one session.",
     ],
     process: [
       {
@@ -289,7 +297,8 @@ export const services: Service[] = [
         description: "Raw footage, audio, and stills are delivered for the brand's own editing team or GN Club's Video Production service to cut.",
       },
     ],
-    gallery: ["services.studio", "services.studio.gallery.2", "services.studio.gallery.3"],
+    card: "services.studio.card",
+    gallery: ["services.studio.gallery.1", "services.studio.gallery.2", "services.studio.gallery.3"],
   },
   {
     slug: "brand-merchandising",
@@ -301,8 +310,8 @@ export const services: Service[] = [
     media: "services.merch",
     tagline: "Put the brand on people, not just on a screen.",
     overview: [
-      "Brand Merchandising is the physical layer of a brand's presence at an event: shirts, giveaways, and staff uniforms that attendees actually take home and wear again. It starts with Custom Merch Design, turning a brand's identity into something that works printed on fabric, then moves through Shirt Printing for production and Bulk Fulfillment to get finished merch to a venue, a booth, or a warehouse on schedule.",
-      "This service exists because merch orders have a habit of showing up late or wrong when they're handled by a separate print shop with no stake in the event date. Running design, printing, and fulfillment under the same roof as the rest of GN Club's event production means the merch timeline is tied to the event timeline, not a separate vendor's queue.",
+      "Shirts, giveaways, and staff uniforms, from custom design through printing and bulk fulfillment.",
+      "Design, printing, and delivery run under the same team as your event, so the merch arrives on the event timeline.",
     ],
     process: [
       {
@@ -322,6 +331,7 @@ export const services: Service[] = [
         description: "Bulk Fulfillment sorts, packs, and delivers merch to the venue or distribution point ahead of the event date.",
       },
     ],
-    gallery: ["services.merch", "services.merch.gallery.2", "services.merch.gallery.3"],
+    card: "services.merch.card",
+    gallery: ["services.merch.gallery.1", "services.merch.gallery.2", "services.merch.gallery.3"],
   },
 ];

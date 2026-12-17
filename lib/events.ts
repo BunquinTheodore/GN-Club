@@ -155,7 +155,7 @@ export const events: TimelineEvent[] = [
     summary:
       "GN Club led a hub of PizzaDAO's worldwide celebration of the first commercial Bitcoin transaction, held across 460+ cities.",
     status: "confirmed",
-    slot: null,
+    slot: "pizza.1",
   },
   {
     slug: null,

@@ -8,8 +8,6 @@ import type { CaseStudy } from "@/lib/portfolio";
 import { getMedia } from "@/lib/media";
 import { DuotoneImage } from "@/components/DuotoneImage";
 import { PersistentPanelBackground } from "@/components/PersistentPanelBackground";
-import { GlassPanel } from "@/components/GlassPanel";
-import { Badge } from "@/components/ui/badge";
 import { ScrollJackTrack, type ScrollJackPanel } from "@/components/ScrollJackTrack";
 import { PanelReveal } from "@/components/PanelReveal";
 import { EventPhotoPlaceholder } from "@/components/EventPhotoPlaceholder";
@@ -33,6 +31,12 @@ const positions: Record<string, string> = {
   // row of heads while keeping a slab of empty floor.
   "pickleball.1": "center 15%",
 };
+
+// The cover is already the page background, so it is left out of the gallery
+// unless it is the only photo there is.
+function galleryWithoutCover({ gallery, slot }: { gallery: string[]; slot: string | null }) {
+  return gallery.length > 1 ? gallery.filter((key) => key !== slot) : gallery;
+}
 
 // Matches the gallery grid's md:grid-cols-3 — one row of images per
 // ScrollJackTrack panel (see the Gallery panel construction below for why
@@ -132,7 +136,7 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
                 Back to work
               </Link>
               <div className="mt-3 flex items-center gap-2">
-                <Badge variant="outline">{caseStudy.tag}</Badge>
+                <span className="text-xs font-medium text-lime">{caseStudy.tag}</span>
                 {caseStudy.abroad && (
                   <span className="text-xs font-medium uppercase tracking-[0.12em] text-fog-dim">Abroad</span>
                 )}
@@ -151,12 +155,10 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
                     viewport={{ once: true, margin: "0px" }}
                     transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
                   >
-                    <GlassPanel
-                      className="p-6 text-center transition-[border-color,box-shadow] duration-300 hover:border-lime/30"
-                    >
+                    <div>
                       <StatValue value={result.value} className="text-lime font-display text-3xl tabular-nums" />
                       <p className="mt-1 text-sm text-fog-dim">{result.label}</p>
-                    </GlassPanel>
+                    </div>
                   </m.div>
                 ))}
               </div>
@@ -213,7 +215,7 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
     // cut off). Splitting into one panel per row of GALLERY_ROW_SIZE images
     // keeps every panel comfortably short regardless of viewport height,
     // and gives every image room to display in full.
-    ...chunkGallery(caseStudy.gallery, GALLERY_ROW_SIZE).map((slots, chunkIndex, allChunks) => ({
+    ...chunkGallery(galleryWithoutCover(caseStudy), GALLERY_ROW_SIZE).map((slots, chunkIndex, allChunks) => ({
       // Visible heading always reads plain "Gallery" (the pagination dot's
       // aria-label is the only thing that needs disambiguating when a case
       // study's photos span multiple chunked panels, so screen reader/

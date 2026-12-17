@@ -65,15 +65,12 @@ export default function ContactPage() {
                     ))}
                   </div>
 
-                  <div className="mt-10 hidden gap-3 md:grid">
+                  <div className="mt-10 hidden gap-4 md:grid xl:grid-cols-3 xl:gap-6">
                     {steps.map((s) => (
-                      <div
-                        key={s.step}
-                        className="glass-panel relative flex items-center gap-3 overflow-hidden rounded-lg px-4 py-3"
-                      >
-                        <p className="font-display text-xs text-lime">{s.step}</p>
-                        <p className="font-display text-xs text-fog">{s.label}</p>
-                        <p className="text-xs text-fog-dim">{s.detail}</p>
+                      <div key={s.step}>
+                        <p className="font-display text-sm text-lime">{s.step}</p>
+                        <p className="mt-2 font-display text-sm text-fog">{s.label}</p>
+                        <p className="mt-1 text-xs leading-relaxed text-fog-dim">{s.detail}</p>
                       </div>
                     ))}
                   </div>
@@ -85,7 +82,7 @@ export default function ContactPage() {
 
                 <div className="grid gap-4 sm:grid-cols-3 md:hidden">
                   {steps.map((s) => (
-                    <div key={s.step} className="glass-panel relative overflow-hidden rounded-xl p-5">
+                    <div key={s.step}>
                       <p className="font-display text-sm text-lime">{s.step}</p>
                       <p className="mt-2 font-display text-base text-fog">{s.label}</p>
                       <p className="mt-1 text-sm text-fog-dim">{s.detail}</p>

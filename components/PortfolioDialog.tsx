@@ -14,7 +14,6 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
 import { MetalRing } from "@/components/ui/MetalRing";
 import { Button } from "@/components/ui/button";
 
@@ -61,7 +60,7 @@ export default function PortfolioDialog({ activeItem, onClose }: PortfolioDialog
                 </div>
                 <DialogHeader>
                   <div className="flex items-center gap-2">
-                    <Badge variant="outline">{activeItem.tag}</Badge>
+                    <span className="text-xs font-medium text-lime">{activeItem.tag}</span>
                     {activeItem.abroad && <span className="text-xs text-fog-dim">Abroad</span>}
                   </div>
                   <DialogTitle>{activeItem.title}</DialogTitle>

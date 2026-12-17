@@ -50,43 +50,59 @@ export const media: Record<string, string> = {
   // per service.
   // Real GN Club event photography — Google Drive, GN Club x OKX "Trading
   // Battlegrounds" crowd/banner moments, replacing stock Unsplash placeholders.
+  "services.activations.card": "/images/web3-on-campus-nu-lipa/web3-on-campus-nu-lipa-01-seated-crowd-cryptita-banners.jpg",
+  "services.activations.gallery.1": "/images/coinfest-bali/coinfest-bali-03-fundedxyz-booth.jpg",
   "services.activations.gallery.2": "/images/drive/drive-activations-gallery-2.jpg",
-  "services.activations.gallery.3": "/images/drive/drive-activations-gallery-3.jpg",
+  "services.activations.gallery.3": "/images/pickleball/pickleball-03-lbank-banner.jpg",
   // Real GN Club event photography — Google Drive, WOCEE 2026 broadcast
   // desk, replacing a stock Unsplash placeholder.
-  "services.online.gallery.2": "/images/drive/drive-online.jpg",
+  "services.online.card": "/images/bull-vs-bear-run/bull-vs-bear-run-02-live-commentary.jpg",
+  "services.online.gallery.1": "/images/cjc-race-launch/cjc-race-launch-06-keyboard-and-phone-closeup.jpg",
+  "services.online.gallery.2": "/images/drive/drive-online-gallery-3.jpg",
   // Real GN Club event photography — Google Drive, Gate Zone (Coinfest Asia
   // side event) panel/host moment, replacing a stock Unsplash placeholder.
-  "services.online.gallery.3": "/images/drive/drive-online-gallery-3.jpg",
+  "services.online.gallery.3": "/images/bull-vs-bear-run/bull-vs-bear-run-03-trader-reaction.jpg",
   // Real GN Club event photography — Google Drive, GN Club x OKX "Trading
   // Battlegrounds" laptop-row shots, replacing stock Unsplash placeholders.
-  "services.digital.gallery.2": "/images/drive/drive-digital-gallery-2.jpg",
-  "services.digital.gallery.3": "/images/drive/drive-digital-gallery-3.jpg",
+  "services.digital.card": "/images/bull-vs-bear-run/bull-vs-bear-run-05-paradex-screen-branding.jpg",
+  "services.digital.gallery.1": "/images/coffee-consensus-aster/coffee-consensus-aster-03-live-chart-analysis-whiteboard.jpg",
+  "services.digital.gallery.2": "/images/coffee-consensus-aster/coffee-consensus-aster-01-wide-room-chart-session.jpg",
+  "services.digital.gallery.3": "/images/coinfest-bali/coinfest-bali-01-trading-competition-winner.jpg",
   // Real GN Club event photography — Google Drive, WOCEE 2026 gimbal camera
   // filming "The Nexus Stage", replacing a stock Unsplash placeholder.
-  "services.video.gallery.2": "/images/drive/drive-video-gallery-2.jpg",
+  "services.video.card": "/images/wocee/wocee-04-awarding.jpg",
+  "services.video.gallery.1": "/images/drive/drive-video-gallery-2.jpg",
+  "services.video.gallery.2": "/images/web3-amsterdam/web3-amsterdam-03-main-hall-screen.jpg",
   "services.video.gallery.3":
     "https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=1200&auto=format&fit=crop",
   // Real GN Club event photography — Google Drive, GN Club x OKX "Trading
   // Battlegrounds" activation setup, replacing stock Unsplash placeholders.
-  "services.logistics.gallery.2": "/images/drive/drive-logistics-gallery-2.jpg",
-  "services.logistics.gallery.3": "/images/drive/drive-logistics-gallery-3.jpg",
+  "services.logistics.card": "/images/cjc-race-launch/cjc-race-launch-02-gn-club-crew-in-arena.jpg",
+  "services.logistics.gallery.1": "/images/drive/drive-logistics-gallery-3.jpg",
+  "services.logistics.gallery.2": "/images/web3-amsterdam/web3-amsterdam-02-expo-hall-crowd.jpg",
+  "services.logistics.gallery.3": "/images/wocee/wocee-08-closing-crowd.jpg",
   // Real GN Club event photography — Google Drive, GN Club x OKX post-event
   // celebration dinner and a Gate Zone stage moment, replacing stock
   // Unsplash placeholders.
-  "services.others.gallery.2": "/images/drive/drive-others-gallery-2.jpg",
-  "services.others.gallery.3": "/images/drive/drive-others-gallery-3.jpg",
+  "services.others.card": "/images/coffee-consensus-las-pinas/coffee-consensus-las-pinas-04-outdoor-networking.jpg",
+  "services.others.gallery.1": "/images/drive/drive-others-gallery-2.jpg",
+  "services.others.gallery.2": "/images/drive/drive-others-gallery-3.jpg",
+  "services.others.gallery.3": "/images/naos/naos-team.jpg",
   // Real GN Club event photography — Google Drive, Gate Zone (Coinfest Asia
   // side event) panel discussion, seated interview-style format, replacing
   // a stock Unsplash placeholder.
-  "services.studio.gallery.2": "/images/drive/drive-studio-gallery-2.jpg",
+  "services.studio.card": "/images/coffee-consensus-aster/coffee-consensus-aster-02-host-lbank-chart-screen.jpg",
+  "services.studio.gallery.1": "/images/web3-on-campus-nu-lipa/web3-on-campus-nu-lipa-03-speaker-with-mic.jpg",
+  "services.studio.gallery.2": "/images/coinfest-bali/coinfest-bali-02-panel-speaker.jpg",
   "services.studio.gallery.3":
     "https://images.unsplash.com/photo-1590602847861-f357a9332bbc?q=80&w=1200&auto=format&fit=crop",
   // Real GN Club event photography — Google Drive, CJC Race community
   // members holding branded event merchandise, replacing stock Unsplash
   // placeholders.
-  "services.merch.gallery.2": "/images/drive/drive-merch-gallery-2.jpg",
-  "services.merch.gallery.3": "/images/drive/drive-merch-gallery-3.jpg",
+  "services.merch.card": "/images/cjc-race-launch/cjc-race-launch-01-team-and-cosplayer-with-flag.jpg",
+  "services.merch.gallery.1": "/images/drive/drive-merch-gallery-2.jpg",
+  "services.merch.gallery.2": "/images/drive/drive-merch-gallery-3.jpg",
+  "services.merch.gallery.3": "/images/pickleball/pickleball-01-group-photo.jpg",
 
   // Real GN Club community-event photography — Mazal Naos co-work (Aug 29),
   // replacing stock Unsplash placeholders.
@@ -197,6 +213,12 @@ export const media: Record<string, string> = {
   "laspinas.2": "/images/coffee-consensus-las-pinas/coffee-consensus-las-pinas-02-attendees-at-table.jpg",
   "laspinas.3": "/images/coffee-consensus-las-pinas/coffee-consensus-las-pinas-03-hosts-under-neon.jpg",
   "laspinas.4": "/images/coffee-consensus-las-pinas/coffee-consensus-las-pinas-04-outdoor-networking.jpg",
+
+  // 2026 Global Pizza Party (PHOTOS FOR WEBSITE / pizzadao gn in Drive).
+  "pizza.1": "/images/global-pizza-party-2026/global-pizza-party-2026-01-crowd-on-the-floor.jpg",
+  "pizza.2": "/images/global-pizza-party-2026/global-pizza-party-2026-02-guests-with-phones.jpg",
+  "pizza.3": "/images/global-pizza-party-2026/global-pizza-party-2026-03-friends-up-front.jpg",
+  "pizza.4": "/images/global-pizza-party-2026/global-pizza-party-2026-04-group-selfie.jpg",
 
   // Coinfest Asia, Bali: the FundedXYZ esport trading competition activation
   // (shared FundedXYZ Coinfest Bali folder).

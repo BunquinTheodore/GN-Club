@@ -2,7 +2,6 @@
 
 import dynamic from "next/dynamic";
 import { testimonials } from "@/lib/testimonials";
-import { GlassPanel } from "./GlassPanel";
 import { Reveal } from "./Reveal";
 
 // embla-carousel only powers the md:hidden mobile layout below — dynamically
@@ -15,15 +14,13 @@ const MobileTestimonialCarousel = dynamic(
 
 export function QuoteCard({ t }: { t: (typeof testimonials)[number] }) {
   return (
-    <GlassPanel
-      className="flex h-full flex-col p-6"
-    >
+    <div className="flex h-full flex-col p-6">
       <p className="max-w-[60ch] text-sm leading-relaxed text-fog">&ldquo;{t.quote}&rdquo;</p>
       <div className="mt-6">
         <p className="text-sm font-medium text-fog">{t.name}</p>
         <p className="text-xs text-fog-dim">{t.role}</p>
       </div>
-    </GlassPanel>
+    </div>
   );
 }
 

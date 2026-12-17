@@ -57,12 +57,12 @@ export const portfolio: CaseStudy[] = [
     approach:
       "Designed and built \"The Nexus Stage\" as a fully branded environment (custom signage, lighting rig, LED backdrop), then staffed and ran it end to end across the entire expo run: hosting, AV, speaker management, and crowd flow.",
     results: [
-      { label: "Programming days", value: "Multi day" },
-      { label: "Sessions hosted", value: "20+" },
-      { label: "Stage build", value: "Custom" },
+      { label: "Programming Days", value: "Multi Day" },
+      { label: "Sessions Hosted", value: "20+" },
+      { label: "Stage Build", value: "Custom" },
     ],
     featured: true,
-    gallery: ["wocee.1", "wocee.2", "wocee.3", "wocee.4", "wocee.5", "wocee.6", "wocee.7", "wocee.8"],
+    gallery: ["wocee.1", "wocee.2", "wocee.3", "wocee.4", "wocee.5", "wocee.6", "wocee.7"],
   },
   {
     slug: "pickleball-edition",
@@ -76,12 +76,12 @@ export const portfolio: CaseStudy[] = [
     approach:
       "GN Club handled on site branding, giveaways, hosting, and content capture for the activation. A full breakdown of the production scope is coming soon.",
     results: [
-      { label: "Format", value: "On court activation" },
-      { label: "Activation type", value: "Community pop up" },
+      { label: "Format", value: "On Court Activation" },
+      { label: "Activation Type", value: "Community Pop Up" },
       { label: "Sponsor", value: "LBank Academy" },
     ],
     featured: true,
-    gallery: ["pickleball.1", "pickleball.2", "pickleball.3", "pickleball.4"],
+    gallery: ["pickleball.1", "pickleball.2", "pickleball.3"],
   },
   {
     slug: "join-mazal-activation",
@@ -95,8 +95,8 @@ export const portfolio: CaseStudy[] = [
     approach:
       "GN Club designed and produced Mazal's recurring campaign system: weekly trading schedule graphics that give members a reason to check in every day, a \"Join Mazal\" onboarding and QR campaign to convert social reach into Discord members, and in person GN Club coworking sessions that give the online community a physical touchpoint.",
     results: [
-      { label: "Weekly content cadence", value: "Recurring" },
-      { label: "Programs shipped", value: "Onboarding + coworking + schedule series" },
+      { label: "Weekly Content Cadence", value: "Recurring" },
+      { label: "Programs Shipped", value: "Onboarding + Coworking + Schedule Series" },
       { label: "Partner", value: "Mazal (powered by GN Ventures)" },
     ],
     featured: true,
@@ -144,7 +144,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Venue", value: "Aster Business Center" },
       { label: "Partner", value: "LBank" },
-      { label: "Format", value: "Live chart analysis" },
+      { label: "Format", value: "Live Chart Analysis" },
     ],
     gallery: ["aster.1", "aster.2", "aster.3", "aster.4", "aster.5"],
   },
@@ -162,7 +162,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Venue", value: "Batangas State University Lipa" },
       { label: "Partner", value: "BSU Lipa" },
-      { label: "Focus", value: "Blockchain & Web3 careers" },
+      { label: "Focus", value: "Blockchain & Web3 Careers" },
     ],
     gallery: [],
   },
@@ -179,8 +179,8 @@ export const portfolio: CaseStudy[] = [
       "Held at the Aster Business Center in Mandala Park, Mandaluyong City, the session ran live game testing, founder presentations, and an open Q&A, with technical networking built around real time feedback on each build.",
     results: [
       { label: "Venue", value: "Aster Business Center, Mandaluyong" },
-      { label: "Format", value: "Builder Highlight session" },
-      { label: "Co-led by", value: "Cryptita, GN Club & Mazal" },
+      { label: "Format", value: "Builder Highlight Session" },
+      { label: "Co-Led by", value: "Cryptita, GN Club & Mazal" },
     ],
     gallery: [],
   },
@@ -197,10 +197,10 @@ export const portfolio: CaseStudy[] = [
       "Ran a full day launch at the NAOS Esports Arena in DoubleDragon Plaza, Pasay City, built around live gameplay demonstrations, on site race brackets, community meetups for prospective stable owners, and physical rewards and mystery boxes.",
     results: [
       { label: "Venue", value: "NAOS Esports Arena, Pasay City" },
-      { label: "Event hours", value: "11:00 AM to 7:00 PM" },
+      { label: "Event Hours", value: "11:00 AM to 7:00 PM" },
       { label: "Led by", value: "GN Club & CrypTita Plays" },
     ],
-    gallery: ["cjc.1", "cjc.2", "cjc.3", "cjc.4", "cjc.5", "cjc.6", "cjc.7", "cjc.8", "cjc.9"],
+    gallery: ["cjc.1", "cjc.2", "cjc.3", "cjc.4", "cjc.6", "cjc.7", "cjc.8", "cjc.9"],
   },
   {
     slug: "coffee-consensus-alabang",
@@ -233,8 +233,8 @@ export const portfolio: CaseStudy[] = [
       "The festival gamified live trading inside a loud, high energy physical arena at Brooklyn Warehouse, with GN Club partnering alongside Trade Paradex, Mazal, The Hideout, DV8 Ventures, and the Paragon trading community.",
     results: [
       { label: "Venue", value: "Brooklyn Warehouse" },
-      { label: "GN Club role", value: "Industry Partner" },
-      { label: "Main organizer", value: "Crypto Esports League PH" },
+      { label: "GN Club Role", value: "Industry Partner" },
+      { label: "Main Organizer", value: "Crypto Esports League PH" },
     ],
     gallery: [],
   },
@@ -251,8 +251,8 @@ export const portfolio: CaseStudy[] = [
       "Broadcast live from the Magic 89.9 studio, the segment previewed the Cryptita Plays Builder Showcase and the expo's tech exhibitions, and invited listeners to claim free passes for the four day expo at the SMX Convention Center.",
     results: [
       { label: "Station", value: "Magic 89.9" },
-      { label: "Format", value: "Live radio broadcast" },
-      { label: "Co-organizers", value: "GN Club & Museigen.io" },
+      { label: "Format", value: "Live Radio Broadcast" },
+      { label: "Co-Organizers", value: "GN Club & Museigen.io" },
     ],
     gallery: [],
   },
@@ -276,7 +276,7 @@ export const portfolio: CaseStudy[] = [
   },
   {
     slug: "global-pizza-party-2026",
-    slot: null,
+    slot: "pizza.1",
     title: "2026 Global Pizza Party",
     tag: "Community & Meetup",
     description:
@@ -287,10 +287,10 @@ export const portfolio: CaseStudy[] = [
       "GN Club led its hub of the celebration with PizzaDAO, whose partners included Brave and Stand With Crypto, pairing free pizza from independent local pizzerias with a community meetup and a continuous 24 hour global live broadcast.",
     results: [
       { label: "Host", value: "PizzaDAO" },
-      { label: "Cities worldwide", value: "460+" },
+      { label: "Cities Worldwide", value: "460+" },
       { label: "Countries", value: "100+" },
     ],
-    gallery: [],
+    gallery: ["pizza.1", "pizza.2", "pizza.3", "pizza.4"],
   },
   {
     slug: "blockforge-code-camp",
@@ -342,7 +342,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Venue", value: "University of the East Manila" },
       { label: "Organizers", value: "GATE Web3, Cryptita Plays & UE CCSS" },
-      { label: "GN Club role", value: "Partner" },
+      { label: "GN Club Role", value: "Partner" },
     ],
     gallery: ["gate.1", "gate.2"],
   },
@@ -359,10 +359,10 @@ export const portfolio: CaseStudy[] = [
       "Virtual qualifiers ran first, and the finalists traded live on stage at the in person finals at High Grounds Cafe in Quezon City, where Aldrin \"Crypto4chun\" Rabino was crowned champion.",
     results: [
       { label: "Champion", value: "Aldrin \"Crypto4chun\" Rabino" },
-      { label: "Finals venue", value: "High Grounds Cafe, Quezon City" },
+      { label: "Finals Venue", value: "High Grounds Cafe, Quezon City" },
       { label: "Partner", value: "OKX Wallet" },
     ],
-    gallery: ["okx.1", "okx.2", "okx.3", "okx.4", "okx.5", "okx.6"],
+    gallery: ["okx.1", "okx.2", "okx.3", "okx.4", "okx.6"],
   },
   {
     slug: "bull-vs-bear-run",
@@ -376,8 +376,8 @@ export const portfolio: CaseStudy[] = [
     approach:
       "GN Club and Trade Paradex brought the teams together at Zero-Ten Park, The Company Manila in Makati City, where they traded the live market for a portion of a 1,000 USDC prize pool.",
     results: [
-      { label: "Prize pool", value: "1,000 USDC" },
-      { label: "Format", value: "Live team trading" },
+      { label: "Prize Pool", value: "1,000 USDC" },
+      { label: "Format", value: "Live Team Trading" },
       { label: "Venue", value: "The Company Manila, Makati" },
     ],
     gallery: ["bvb.1", "bvb.2", "bvb.3", "bvb.4", "bvb.5", "bvb.6"],
@@ -396,7 +396,7 @@ export const portfolio: CaseStudy[] = [
       "Part of GN Club's international circuit in Malaysia & Vietnam. A full breakdown of GN Club's involvement is coming soon.",
     results: [
       { label: "Location", value: "Kuala Lumpur, Malaysia & Ho Chi Minh City, Vietnam" },
-      { label: "Format", value: "Meetup series" },
+      { label: "Format", value: "Meetup Series" },
     ],
     gallery: [],
   },
@@ -415,7 +415,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Location", value: "Tbilisi, Georgia" },
       { label: "Venue", value: "Paragraph Golf & Spa Resort Tabori" },
-      { label: "Format", value: "International conference" },
+      { label: "Format", value: "International Conference" },
     ],
     gallery: ["futurum.1"],
   },
@@ -434,7 +434,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Location", value: "Abu Dhabi, UAE" },
       { label: "Venue", value: "Space42 Arena" },
-      { label: "Format", value: "International conference" },
+      { label: "Format", value: "International Conference" },
     ],
     gallery: [],
   },
@@ -453,7 +453,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Location", value: "Abu Dhabi, UAE" },
       { label: "Venue", value: "Space42 Arena" },
-      { label: "Format", value: "International conference" },
+      { label: "Format", value: "International Conference" },
     ],
     gallery: [],
   },
@@ -472,7 +472,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Location", value: "Abu Dhabi, UAE" },
       { label: "Venue", value: "Space42 Arena" },
-      { label: "Format", value: "International conference" },
+      { label: "Format", value: "International Conference" },
     ],
     gallery: ["aishow.1"],
   },
@@ -491,7 +491,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Location", value: "Amsterdam, Netherlands" },
       { label: "Venue", value: "Circa Amsterdam" },
-      { label: "Format", value: "International conference" },
+      { label: "Format", value: "International Conference" },
     ],
     gallery: ["w3ams.1", "w3ams.2", "w3ams.3", "w3ams.4"],
   },
@@ -510,7 +510,7 @@ export const portfolio: CaseStudy[] = [
     results: [
       { label: "Location", value: "Dubai, UAE" },
       { label: "Venue", value: "Le Méridien Dubai Hotel & Conference Centre" },
-      { label: "Format", value: "International conference" },
+      { label: "Format", value: "International Conference" },
     ],
     gallery: [],
   },
@@ -528,7 +528,7 @@ export const portfolio: CaseStudy[] = [
       "Part of GN Club's international circuit in Germany. A full breakdown of GN Club's involvement is coming soon.",
     results: [
       { label: "Location", value: "Berlin, Germany" },
-      { label: "Format", value: "International conference" },
+      { label: "Format", value: "International Conference" },
     ],
     gallery: [],
   },
@@ -544,11 +544,11 @@ export const portfolio: CaseStudy[] = [
       "Ran the full stack ourselves, stage build, AV, speaker management, and simultaneous streaming, so the online and in room audiences got the same show.",
     results: [
       { label: "Attendees", value: "350+" },
-      { label: "Livestream peak viewers", value: "2,400" },
-      { label: "Setup to strike", value: "3 days" },
+      { label: "Livestream Peak Viewers", value: "2,400" },
+      { label: "Setup to Strike", value: "3 Days" },
     ],
     featured: true,
-    gallery: ["work.1", "work.4"],
+    gallery: ["work.1"],
   },
   {
     slug: "chainlink-meetup-manila",
@@ -562,11 +562,11 @@ export const portfolio: CaseStudy[] = [
       "Designed a branded venue activation with on site content capture, so the community got shareable moments alongside the talks.",
     results: [
       { label: "Attendees", value: "220" },
-      { label: "Social posts generated", value: "180+" },
-      { label: "Repeat booking", value: "Yes" },
+      { label: "Social Posts Generated", value: "180+" },
+      { label: "Repeat Booking", value: "Yes" },
     ],
     featured: true,
-    gallery: ["work.2", "work.5"],
+    gallery: ["work.2"],
   },
   {
     slug: "neon-rooftop-launch",
@@ -580,11 +580,11 @@ export const portfolio: CaseStudy[] = [
       "Sourced and built out a rooftop venue from scratch: lighting design, staging, and a run of show built around the product reveal moment.",
     results: [
       { label: "Attendees", value: "180" },
-      { label: "Press mentions", value: "6" },
-      { label: "Build time", value: "36 hrs" },
+      { label: "Press Mentions", value: "6" },
+      { label: "Build Time", value: "36 Hrs" },
     ],
     featured: true,
-    gallery: ["work.3", "work.6"],
+    gallery: ["work.3"],
   },
   {
     slug: "founders-summit-afterparty",
@@ -597,12 +597,12 @@ export const portfolio: CaseStudy[] = [
     approach:
       "Prebuilt the party layout during the conference's final session, so turnover from stage to dance floor took under an hour.",
     results: [
-      { label: "Turnover time", value: "48 min" },
+      { label: "Turnover Time", value: "48 Min" },
       { label: "Attendees", value: "300+" },
-      { label: "Vendors coordinated", value: "9" },
+      { label: "Vendors Coordinated", value: "9" },
     ],
     featured: true,
-    gallery: ["work.4", "work.1"],
+    gallery: ["work.4"],
   },
   {
     slug: "studio-livestream",
@@ -615,12 +615,12 @@ export const portfolio: CaseStudy[] = [
     approach:
       "Built the segment entirely in GN Club's virtual production studio: multi camera, live graphics, and real time audience interaction.",
     results: [
-      { label: "Peak concurrent viewers", value: "3,100" },
-      { label: "Watch time", value: "42 min avg" },
-      { label: "Countries reached", value: "14" },
+      { label: "Peak Concurrent Viewers", value: "3,100" },
+      { label: "Watch Time", value: "42 Min Avg" },
+      { label: "Countries Reached", value: "14" },
     ],
     featured: true,
-    gallery: ["work.5", "work.2"],
+    gallery: ["work.5"],
   },
   {
     slug: "regional-roadshow",
@@ -634,11 +634,11 @@ export const portfolio: CaseStudy[] = [
       "Built a modular booth system and a traveling production crew so every stop launched at the same standard on a repeatable timeline.",
     results: [
       { label: "Cities", value: "5" },
-      { label: "Total attendees", value: "6,000+" },
-      { label: "Avg. setup time", value: "5 hrs" },
+      { label: "Total Attendees", value: "6,000+" },
+      { label: "Avg. Setup Time", value: "5 Hrs" },
     ],
     featured: true,
-    gallery: ["work.6", "work.3"],
+    gallery: ["work.6"],
   },
 ];
 

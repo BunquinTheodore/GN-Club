@@ -30,7 +30,7 @@ export function Hero() {
           />
         </div>
 
-        <div className="flex flex-1 flex-col justify-center border-t border-glass-border px-6 py-10 md:py-[min(2.5rem,3.5svh)] lg:px-10">
+        <div className="flex flex-1 flex-col justify-center px-6 py-10 md:py-[min(2.5rem,3.5svh)] lg:px-10">
           <div className="mx-auto w-full max-w-7xl">
             <div className="grid gap-6 md:gap-[min(1.5rem,2.5svh)]">
               <div className="gn-rise min-w-0 [container-type:inline-size]">
@@ -55,7 +55,7 @@ export function Hero() {
             </div>
 
             <dl
-              className="gn-rise mt-9 grid grid-cols-2 gap-x-6 gap-y-5 border-t border-glass-border pt-6 sm:grid-cols-4 md:mt-[min(2rem,3svh)] md:pt-[min(1.5rem,2.5svh)]"
+              className="gn-rise mt-9 grid grid-cols-2 gap-x-6 gap-y-5 pt-6 sm:grid-cols-4 md:mt-[min(2rem,3svh)] md:pt-[min(1.5rem,2.5svh)]"
               style={rise(0.2)}
             >
               {stats.map((stat) => (

@@ -17,10 +17,19 @@ const SIDEBAR_WIDTH = 260;
 /** Sub-items shown in the accordion submenu under a given nav item's href.
  * Work lists featured case studies only (the full set is too long for a
  * nav and lives on /work itself), closed by an "All events" link there. */
+// Shorter names for the sidebar only. Page headings keep the full title.
+const NAV_LABELS: Record<string, string> = {
+  "Founders Summit Afterparty": "Founders Summit",
+  "Chainlink Meetup Manila": "Chainlink Manila",
+  "Studio & Podcast Production": "Studio Production",
+};
+
+const navLabel = (title: string) => NAV_LABELS[title] ?? title.replace(/\band\b/gi, "&");
+
 const SUBMENUS: Record<string, { label: string; href: string }[]> = {
-  "/services": services.map((s) => ({ label: s.title, href: `/services/${s.slug}` })),
+  "/services": services.map((s) => ({ label: navLabel(s.title), href: `/services/${s.slug}` })),
   "/work": [
-    ...portfolio.filter((p) => p.featured).map((p) => ({ label: p.title, href: `/work/${p.slug}` })),
+    ...portfolio.filter((p) => p.featured).map((p) => ({ label: navLabel(p.title), href: `/work/${p.slug}` })),
     { label: "All events", href: "/work" },
   ],
 };

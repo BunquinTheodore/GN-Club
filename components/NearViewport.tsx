@@ -12,6 +12,27 @@ const INPUT_EVENTS = ["scroll", "wheel", "touchstart", "pointerdown", "keydown"]
 let interacted = false;
 const listeners = new Set<() => void>();
 
+// Once the page itself has loaded, the remaining photos download in the background. Waiting for
+// them to come near the viewport is not enough here: a photo in a later panel of a horizontal
+// scroll track is clipped until it is already on screen, so it would pop in late.
+const BACKGROUND_DELAY_MS = 800;
+
+function afterPageLoad(run: () => void) {
+  const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+  // Phones stack the panels vertically, so the normal near-viewport gate is enough there.
+  if (saveData || !window.matchMedia("(min-width: 768px)").matches) return () => {};
+  let timer = 0;
+  const schedule = () => {
+    timer = window.setTimeout(run, BACKGROUND_DELAY_MS);
+  };
+  if (document.readyState === "complete") schedule();
+  else window.addEventListener("load", schedule, { once: true });
+  return () => {
+    window.removeEventListener("load", schedule);
+    window.clearTimeout(timer);
+  };
+}
+
 function onFirstInput() {
   if (interacted) return;
   interacted = true;
@@ -67,6 +88,11 @@ export function NearViewport({ children }: { children: ReactNode }) {
     observer.observe(node);
     return () => observer.disconnect();
   }, [near, margin]);
+
+  useEffect(() => {
+    if (near) return;
+    return afterPageLoad(() => setNear(true));
+  }, [near]);
 
   if (near) return <>{children}</>;
   return (
