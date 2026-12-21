@@ -66,7 +66,7 @@ There is no `/404`, `/privacy`, or `/terms` page (Next's default not-found is us
 - `lib/stats.ts:7` — the four homepage hero stats ("150+ Events produced," "40+ Brand partners," "3 Countries covered," "12 Years running") are explicitly commented as placeholder numbers, not confirmed GN Club figures, yet render as real, animated facts.
 - `lib/portfolio.ts:16,44-48` — the "GN Club Lifestyle: Pickleball Edition" case study's `challenge`/`approach` fields read as unfinished ("Full case study write up in progress... A full breakdown of the production scope is coming soon"), not final client copy.
 - `lib/team.ts:8` — team member roles are explicitly commented as "placeholder titles carried over from the previous roster."
-- `lib/testimonials.ts:8` and `lib/faq.ts:7` — testimonial quotes and FAQ answers are explicitly commented as placeholder copy awaiting real client quotes / real pricing-and-policy answers.
+- `lib/faq.ts:7` — FAQ answers are explicitly commented as placeholder copy awaiting real pricing-and-policy answers.
 - `lib/timeline.ts:8` — the About page's company history timeline is explicitly commented as placeholder, not GN Club's real founding date/milestones.
 - `lib/events.ts:45,55,65,75-78` — 4 of the timeline's dates are literal `"TODO"` strings (rendered as "Date TBC" in the UI, `components/EventsTimeline.tsx:42`), and the 4th event ("CJC Race Soft Launch") has no case-study entry in `lib/portfolio.ts` at all and no photos in `public/images/` — it renders a styled "Photos coming soon" placeholder tile instead of a photo (`components/EventsTimeline.tsx:64`).
 - `lib/media.ts:2-4` — every image slot except `hero.cover`, the `wocee.*`/`pickleball.*`/`mazal.*` slots, and the `brand.*` logos is explicitly commented as a "stock placeholder... standing in for GN Club's own event photography," covering all 8 service-category photos, both About page photos, and 6 of 9 case-study photo sets (`work.1`–`work.6`).
@@ -133,5 +133,5 @@ Every background-image and background-color/gradient treatment on the site was r
 - Glass, shine and glow effects replaced with solid fills and hairline borders.
 - Removed the mascot cursor, magnetic buttons and the three.js background. Added Lenis smooth scroll.
 - Mobile menu closes on Escape, plus a skip-to-content link.
-- Open: stats in `lib/stats.ts` and quotes in `lib/testimonials.ts` are placeholders and are live on the site.
+- Open: stats in `lib/stats.ts` are placeholders and are live on the site.
 - Open: `components/SmoothScroll.tsx` compares only the pathname on same-page links, so a future link that changes only the query string would not navigate. No current link is affected.

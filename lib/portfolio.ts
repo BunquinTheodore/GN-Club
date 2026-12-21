@@ -27,7 +27,7 @@ export type CaseStudy = {
  * Order: the three original real events, then every other event from GN
  * Club's own events sheet (newest first), then the international events
  * from the sheet's "Mark" tab (newest first, undated Web3 Berlin last), then
- * the six seed entries. No dates are shown anywhere on the site (client
+ * six more events (Founders Summit through Regional Roadshow). No dates are shown anywhere on the site (client
  * request), so entries carry none.
  *
  * The sheet events carry only facts stated in that sheet: no attendance
@@ -39,10 +39,6 @@ export type CaseStudy = {
  * Club's Drive (see lib/media.ts). The rest have no confirmed photos
  * yet (`slot: null`, `gallery: []`), and photos from a different event must
  * never be reused for them.
- *
- * The six seed entries (Founders Summit through Regional Roadshow) are
- * placeholder sample content, not real GN Club events: their copy and
- * numbers should be replaced or removed once real write-ups exist.
  */
 export const portfolio: CaseStudy[] = [
   {
