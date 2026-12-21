@@ -72,13 +72,13 @@ export function ContactForm() {
           <Label htmlFor="name" className="sr-only">
             Full name
           </Label>
-          <Input id="name" name="name" required placeholder="Full name" className={fieldClassName} />
+          <Input id="name" name="name" required maxLength={100} placeholder="Full name" className={fieldClassName} />
         </div>
         <div className={`space-y-2 ${fieldWrapClassName}`}>
           <Label htmlFor="email" className="sr-only">
             Email
           </Label>
-          <Input id="email" name="email" type="email" required placeholder="Email" className={fieldClassName} />
+          <Input id="email" name="email" type="email" required maxLength={254} placeholder="Email" className={fieldClassName} />
         </div>
       </div>
 
@@ -87,7 +87,7 @@ export function ContactForm() {
           <Label htmlFor="phone" className="sr-only">
             Phone
           </Label>
-          <Input id="phone" name="phone" placeholder="Phone (optional)" className={fieldClassName} />
+          <Input id="phone" name="phone" maxLength={40} placeholder="Phone (optional)" className={fieldClassName} />
         </div>
         <div className={`space-y-2 ${fieldWrapClassName}`}>
           <Label htmlFor="company" className="sr-only">
@@ -95,7 +95,7 @@ export function ContactForm() {
           </Label>
           <Input
             id="company"
-            name="company"
+            name="company" maxLength={150}
             placeholder="Company / brand (optional)"
             className={fieldClassName}
           />
@@ -119,7 +119,7 @@ export function ContactForm() {
 
       <div className={`mt-2 ${fieldWrapClassName}`}>
         <Textarea
-          name="message"
+          name="message" maxLength={5000}
           required
           rows={6}
           placeholder="Tell us about the event you're planning: dates, scale, goals"
