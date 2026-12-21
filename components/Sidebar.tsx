@@ -4,7 +4,7 @@ import Image from "next/image";
 import { MetalRing } from "@/components/ui/MetalRing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, m } from "framer-motion";
 import { Mail } from "lucide-react";
 import { site } from "@/lib/site";
@@ -188,80 +188,83 @@ function SidebarNav({ pathname }: { pathname: string }) {
 
 function MobileTopBar({ pathname }: { pathname: string }) {
   const [open, setOpen] = useState(false);
+  const root = useRef<HTMLElement>(null);
 
+  // Escape or a tap outside closes the menu, the same as every GN site.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onDown = (e: PointerEvent) => {
+      if (!root.current?.contains(e.target as Node)) setOpen(false);
+    };
     document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("pointerdown", onDown);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.removeEventListener("pointerdown", onDown);
+    };
   }, [open]);
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-glass-border bg-ink md:hidden">
+    <header ref={root} className="fixed inset-x-0 top-0 z-50 border-b border-glass-border bg-ink md:hidden">
       <div className="flex items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
           <Image src="/logo.jpg" alt="GN Club" width={40} height={40} className="h-10 w-10 rounded-md" />
         </Link>
 
         <button
-          aria-label="Toggle menu"
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
           aria-expanded={open}
+          aria-controls="gn-club-mobile-menu"
           onClick={() => setOpen((v) => !v)}
-          className="flex h-10 w-10 flex-col items-center justify-center gap-1.5"
+          className="gn-burger-btn -mr-2 flex h-11 w-11 items-center justify-center rounded-full text-fog hover:bg-glass"
         >
-          <span className={`h-px w-5 bg-fog transition-transform ${open ? "translate-y-[3px] rotate-45" : ""}`} />
-          <span className={`h-px w-5 bg-fog transition-opacity ${open ? "opacity-0" : ""}`} />
-          <span className={`h-px w-5 bg-fog transition-transform ${open ? "-translate-y-[3px] -rotate-45" : ""}`} />
+          <span aria-hidden className="gn-burger">
+            <span />
+            <span />
+            <span />
+          </span>
         </button>
       </div>
 
-      <AnimatePresence>
-        {open && (
-          <m.div
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
-            className="origin-top overflow-hidden border-b border-glass-border bg-ink"
-          >
-            <nav className="flex flex-col gap-1 px-6 py-4">
-              {site.nav.map((item, i) => (
-                <m.div
-                  key={item.href}
-                  initial={{ opacity: 0, x: -12 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.3, delay: 0.05 + i * 0.04, ease: [0.16, 1, 0.3, 1] }}
-                >
-                  <Link
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className={`inline-block py-2 text-sm font-medium uppercase tracking-[0.12em] transition-colors ${
-                      pathname === item.href ? "text-lime" : "text-fog-dim hover:text-fog"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                </m.div>
-              ))}
-              <m.div
-                initial={{ opacity: 0, x: -12 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.3, delay: 0.05 + site.nav.length * 0.04, ease: [0.16, 1, 0.3, 1] }}
+      {/* Always mounted so it can fold shut; inert keeps closed links out of tab order. */}
+      <div
+        id="gn-club-mobile-menu"
+        data-open={open}
+        inert={!open}
+        className="gn-sheet [--gn-sheet-top:4.5rem]"
+      >
+        <div>
+          <nav className="flex flex-col px-6 py-3">
+            {site.nav.map((item, i) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                aria-current={pathname === item.href ? "page" : undefined}
+                style={{ "--i": i } as React.CSSProperties}
+                className={`gn-sheet-item py-3 text-sm font-medium uppercase tracking-[0.12em] ${
+                  pathname === item.href ? "text-lime" : "text-fog-dim hover:text-fog"
+                }`}
               >
-                <MetalRing className="mt-2">
-<Link
+                {item.label}
+              </Link>
+            ))}
+            <div className="gn-sheet-item pb-2 pt-3" style={{ "--i": site.nav.length } as React.CSSProperties}>
+              <MetalRing>
+                <Link
                   href="/contact"
                   onClick={() => setOpen(false)}
-                  className="inline-block rounded-full bg-lime px-5 py-2 text-center text-sm font-medium text-ink outline-none transition-[transform,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-95"
+                  className="inline-block rounded-full bg-lime px-5 py-2.5 text-center text-sm font-medium text-ink outline-none transition-[transform,box-shadow] duration-300 focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink active:scale-95"
                 >
                   Start a project
                 </Link>
-</MetalRing>
-              </m.div>
-            </nav>
-          </m.div>
-        )}
-      </AnimatePresence>
+              </MetalRing>
+            </div>
+          </nav>
+        </div>
+      </div>
     </header>
   );
 }
