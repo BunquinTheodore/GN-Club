@@ -27,11 +27,9 @@ export type TimelineEvent = {
 /**
  * Events-focused view of the real work in `lib/portfolio.ts`, plus real
  * events from GN Club's events sheet that don't have a case study yet.
- * Deliberately excludes the placeholder/sample entries flagged as such in
- * that file's own comments (Founders Summit, Chainlink Meetup Manila, Neon
- * Rooftop Launch, Founders Summit Afterparty, Studio Livestream, Regional
- * Roadshow): those are seed content, not real GN Club events, and don't
- * belong in a section meant to showcase confirmed work.
+ * Founders Summit, Chainlink Meetup Manila, Neon Rooftop Launch, Founders
+ * Summit Afterparty, Studio Livestream and Regional Roadshow are not listed
+ * here.
  *
  * No dates are shown anywhere on the site (client request), but the list is
  * still kept newest first, with Join Mazal (an ongoing program) closing the

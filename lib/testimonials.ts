@@ -4,9 +4,6 @@ export type Testimonial = {
   role: string;
 };
 
-/**
- * Placeholder quotes — swap in real client testimonials as they come in.
- */
 export const testimonials: Testimonial[] = [
   {
     quote:

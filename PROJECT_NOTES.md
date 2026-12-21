@@ -139,7 +139,6 @@ Two explicit requests: use the shadcn MCP to add more real shadcn/ui components,
 Tracked here so it's easy to check what's still a stock Unsplash stand-in — every slot below swaps in `lib/media.ts` with no component changes needed:
 - All 8 service category photos (`services.*` in `lib/media.ts`)
 - Both About page photos (`about.team`, `about.stage`)
-- Founders Summit, Chainlink Meetup Manila, Neon Rooftop Launch, and Founders Summit Afterparty case studies (`work.1`–`work.6`) — these also need real attendee/viewer numbers or an honest "TBD" framing like the Pickleball case study, since their current stats are unverified seed content (see "Full redesign" section above and `lib/stats.ts`/`lib/testimonials.ts`'s own PLACEHOLDER comments for the same caveat on the homepage stat bar and testimonial quotes)
 - Contact page backdrop (`contact.backdrop`)
 
 ## Hero content centered + stat numbers now count up
