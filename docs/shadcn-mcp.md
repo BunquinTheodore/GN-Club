@@ -45,13 +45,13 @@ add [options] [components...]          add a component to your project
     "mcpServers": {
       "shadcn": {
         "command": "npx",
-        "args": ["shadcn@latest", "mcp"]
+        "args": ["shadcn", "mcp"]
       }
     }
   }
   ```
 
-  This means Claude Code launches the MCP server on demand via `npx shadcn@latest mcp` — no global
+  This means Claude Code launches the MCP server on demand via `npx shadcn mcp` (the version pinned in the lockfile) — no global
   install or extra service to run. Because `.mcp.json` lives in the repo, anyone who opens this
   project with Claude Code (and approves the project MCP server) gets the same tool automatically;
   it is not tied to one machine's user config.
