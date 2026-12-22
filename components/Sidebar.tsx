@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import { GnMark } from "@/components/gn/gn-mark";
 import { MetalRing } from "@/components/ui/MetalRing";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -46,7 +46,7 @@ export function Sidebar() {
       >
         <div className="relative flex h-full flex-col overflow-y-auto px-6 py-8">
           <Link href="/" className="flex items-center">
-            <Image src="/logo.jpg" alt="GN Club" width={56} height={56} className="h-14 w-14 rounded-xl" />
+            <GnMark className="h-11" priority />
           </Link>
 
           <SidebarNav pathname={pathname} />
@@ -209,7 +209,7 @@ function MobileTopBar({ pathname }: { pathname: string }) {
     <header ref={root} className="fixed inset-x-0 top-0 z-50 border-b border-glass-border bg-ink md:hidden">
       <div className="flex items-center justify-between px-6 py-4">
         <Link href="/" className="flex items-center" onClick={() => setOpen(false)}>
-          <Image src="/logo.jpg" alt="GN Club" width={40} height={40} className="h-10 w-10 rounded-md" />
+          <GnMark className="h-10" priority />
         </Link>
 
         <button
