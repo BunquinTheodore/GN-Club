@@ -65,7 +65,8 @@ function DialogContent({
             render={
               <Button
                 variant="ghost"
-                className="absolute top-2 right-2"
+                // The photo runs under this corner, so it needs its own ground; after: makes it a 44px target.
+                className="absolute top-6 right-6 rounded-full bg-ink/70 text-fog after:absolute after:-inset-2 hover:bg-ink dark:hover:bg-ink"
                 size="icon-sm"
               />
             }

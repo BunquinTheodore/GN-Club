@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { m } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { services } from "@/lib/services";
 import { getMedia } from "@/lib/media";
@@ -27,55 +24,41 @@ const titleClasses: Record<string, string> = {
 export function ServiceBento({ full = false }: { full?: boolean }) {
   return (
     <div
-      className={`grid grid-cols-1 gap-4 md:grid-cols-12 ${
+      className={`gn-spotlight grid grid-cols-1 gap-4 md:grid-cols-12 ${
         full ? "md:auto-rows-[minmax(230px,auto)]" : "md:auto-rows-[minmax(210px,auto)]"
       }`}
     >
-      {services.map((service, i) => {
-        return (
-          <m.div
-            key={service.slug}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px" }}
-            transition={{ duration: 0.5, delay: (i % 3) * 0.07, ease: [0.16, 1, 0.3, 1] }}
-            className={spanClasses[service.span]}
-          >
-            <Link
-              href={`/services/${service.slug}`}
-              aria-label={`View details for ${service.title}`}
-              className={`group relative block h-full overflow-hidden rounded-2xl border border-glass-border transition-colors duration-200 hover:border-lime/40`}
-            >
+      {services.map((service) => (
+        <Link
+          key={service.slug}
+          href={`/services/${service.slug}`}
+          aria-label={`View details for ${service.title}`}
+          // min-h: on phones the tile is taller than its caption, so there is a photo left to look at.
+          className={`gn-spot group relative block min-h-60 overflow-hidden rounded-2xl border border-glass-border hover:border-lime/40 active:border-lime/70 md:min-h-0 ${spanClasses[service.span]}`}
+        >
+          <div className="gn-spot-photo">
             <DuotoneImage
               src={getMedia(service.media)}
               alt={service.title}
               position={service.slug === "digital" ? "center 25%" : undefined}
             />
-            {/* Bottom scrim for text contrast only; the top of the photo stays untouched. */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/45 to-transparent" />
+          </div>
+          {/* Bottom scrim for text contrast only; the top of the photo stays untouched. */}
+          <div className="gn-scrim pointer-events-none absolute inset-0" />
 
-            <div
-              className={`relative flex h-full flex-col justify-end ${
-                service.span === "lg" ? "p-7" : "p-5"
-              }`}
-            >
-              <h3 className={`font-display leading-tight tracking-tight text-fog ${titleClasses[service.span]}`}>
-                {service.title}
-              </h3>
-              <p className="mt-1.5 line-clamp-2 text-sm leading-snug text-fog-dim">
-                {service.blurb}
-              </p>
+          <div className={`relative flex h-full flex-col justify-end ${service.span === "lg" ? "p-7" : "p-5"}`}>
+            <h3 className={`font-display leading-tight tracking-tight text-fog ${titleClasses[service.span]}`}>
+              {service.title}
+            </h3>
+            <p className="mt-1.5 text-sm leading-snug text-fog/75">{service.blurb}</p>
 
-              <span className="mt-4 inline-flex w-fit items-center gap-1.5 self-start text-sm font-medium text-lime">
-                Explore more
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 ease-out group-hover:translate-x-0.5" strokeWidth={2} />
-              </span>
-            </div>
-
-            </Link>
-          </m.div>
-        );
-      })}
+            <span className="mt-4 inline-flex w-fit items-center gap-1.5 self-start text-sm font-medium text-lime">
+              Explore more
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" strokeWidth={2} />
+            </span>
+          </div>
+        </Link>
+      ))}
     </div>
   );
 }

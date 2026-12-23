@@ -343,28 +343,6 @@ a[class*="rounded-full"],
   }
 }
 
-/* Above-the-fold portfolio tile: the same 0.4 to 1 fade and 12px rise the JS version used, running from first paint. */
-@keyframes gn-tile-in {
-  from {
-    opacity: 0.4;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.gn-tile-in {
-  animation: gn-tile-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gn-tile-in {
-    animation: none;
-  }
-}
-
 /* Route change fade: opacity 0 -> 1 with an 8px rise, 0.35s, running from first paint (see app/template.tsx). */
 @keyframes gn-page-enter {
   from {
@@ -408,6 +386,88 @@ a[class*="rounded-full"],
   .gn-page-enter,
   .gn-wake {
     animation: none;
+  }
+}
+
+/* Services, work and the event list: pointing at one entry (.gn-spot) turns the others down a little and
+   steps its photo forward. Touch screens have no pointer to follow, so everything simply stays lit there.
+   The short wait keeps the lights steady while the pointer crosses a gap or the page scrolls under it. */
+.gn-spotlight > * {
+  transition: opacity 0.25s ease-out 0.08s, border-color 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .gn-spotlight:has(> .gn-spot:hover) > :not(:hover, :focus-visible, :has(:focus-visible)) {
+    opacity: 0.6;
+  }
+}
+
+.gn-spotlight:has(> .gn-spot:focus-visible, > .gn-spot :focus-visible) > :not(:hover, :focus-visible, :has(:focus-visible)) {
+  opacity: 0.6;
+}
+
+.gn-spot-photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Work filters: a short line marks the chosen type. */
+.gn-filter {
+  position: relative;
+  transition: color 0.15s ease-out;
+}
+
+/* One-word types ("Party") are easy to hit as well. */
+.gn-filter::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5rem;
+}
+
+.gn-filter::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.55rem;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.18s ease-out;
+}
+
+.gn-filter[aria-pressed="true"]::after {
+  scale: 1 1;
+}
+
+@media (min-width: 768px) {
+  .gn-filter::after {
+    bottom: 0;
+  }
+}
+
+/* Darkens a photo behind its caption and nowhere else: sized to the caption (--caption is its height),
+   not to the tile, so a tall tile keeps the top of its photo untouched. */
+.gn-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(8 9 10 / 0.94),
+    rgb(8 9 10 / 0.84) calc(var(--caption, 9rem) * 0.6),
+    rgb(8 9 10 / 0.6) var(--caption, 9rem),
+    transparent calc(var(--caption, 9rem) * 1.6)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gn-spot-photo {
+    transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gn-spot:is(:focus-visible, :has(:focus-visible)) .gn-spot-photo {
+    scale: 1.03;
+  }
+  @media (hover: hover) {
+    .gn-spot:hover .gn-spot-photo {
+      scale: 1.03;
+    }
   }
 }
 
