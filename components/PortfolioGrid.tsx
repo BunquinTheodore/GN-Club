@@ -73,8 +73,10 @@ export function PortfolioGrid({ priorityCount = 0, featuredOnly = false }: Portf
   return (
     <>
       {/* One swipeable strip on phones (15+ tags would wrap into a tall wall), wrapping from md up.
-          The small padding keeps the chips' focus rings from being clipped by the scroll container. */}
-      <div className="no-scrollbar mb-2 flex flex-nowrap gap-x-6 gap-y-1 overflow-x-auto px-0.5 py-1 md:mb-4 md:flex-wrap md:overflow-visible md:p-0">
+          The small padding keeps the chips' focus rings from being clipped by the scroll container.
+          The gap from md up is chosen so that the row takes as many lines before the web font arrives as
+          after it at the usual window widths; one line more would push the photos down. */}
+      <div className="no-scrollbar mb-2 flex flex-nowrap gap-x-6 gap-y-1 overflow-x-auto px-0.5 py-1 md:mb-4 md:flex-wrap md:gap-x-[1.1875rem] md:overflow-visible md:p-0">
         {[null, ...tags].map((tag) => (
           <button
             key={tag ?? "all"}
