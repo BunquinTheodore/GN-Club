@@ -1,138 +1,107 @@
-import { NextResponse } from "next/server";
+import { createHash, randomUUID } from "node:crypto";
 import { Resend } from "resend";
 import { site } from "@/lib/site";
+import { checkToken, fromThisSite, issueToken, networkOf, sign, take, TOKEN_MAX_AGE_MS } from "./guard";
+import { inquiryEmail, parseInquiry, readBody } from "./inquiry";
 
 const TEAM_INBOX = site.contact.email;
 
-// Character caps per field. The contact form mirrors these with maxLength.
-const LIMITS = { name: 100, email: 254, phone: 40, company: 150, service: 100, message: 5000 } as const;
-type Field = keyof typeof LIMITS;
+const TEN_MINUTES = 10 * 60 * 1000;
+const DAY = 24 * 60 * 60 * 1000;
+const EMAILS_PER_DAY = 20;
+const SEND_TIMEOUT_MS = 8_000;
 
-const MAX_BODY_BYTES = 32 * 1024;
-const RATE_WINDOW_MS = 10 * 60 * 1000;
-const RATE_MAX = 5;
-const RATE_MAX_KEYS = 10_000;
+// Every visitor gets a token of their own.
+export const dynamic = "force-dynamic";
+export const maxDuration = 30;
 
-// Best effort: this memory is per server instance and resets on a cold start. Pair it with a
-// platform firewall rule for a hard limit.
-const hits = new Map<string, number[]>();
-
-function rateLimited(key: string) {
-  const now = Date.now();
-  const recent = (hits.get(key) ?? []).filter((t) => now - t < RATE_WINDOW_MS);
-  const limited = recent.length >= RATE_MAX;
-  if (!limited) recent.push(now);
-  // Re-insert so the Map stays ordered by last use, then drop the oldest key when full.
-  hits.delete(key);
-  hits.set(key, recent);
-  if (hits.size > RATE_MAX_KEYS) hits.delete(hits.keys().next().value!);
-  return limited;
+function answer(content: object, status = 200, headers?: Record<string, string>) {
+  return Response.json(content, { status, headers: { "Cache-Control": "no-store", ...headers } });
 }
 
-/** Reads the body as text, giving up as soon as it passes the size cap. */
-async function readBody(request: Request) {
-  const reader = request.body?.getReader();
-  if (!reader) return "";
-  const decoder = new TextDecoder();
-  let size = 0;
-  let text = "";
-  for (;;) {
-    const { done, value } = await reader.read();
-    if (done) return text + decoder.decode();
-    size += value.byteLength;
-    if (size > MAX_BODY_BYTES) {
-      await reader.cancel();
-      return null;
+const reject = (error: string, status: number) => answer({ error }, status);
+
+const tooMany = (retryAfterMs: number) =>
+  answer({ error: "Too many messages. Please try again later." }, 429, { "Retry-After": String(Math.ceil(retryAfterMs / 1000)) });
+
+// Server logs never include what the visitor typed.
+function getApiKey() {
+  const key = process.env.RESEND_API_KEY?.trim();
+  if (!key) console.error("RESEND_API_KEY is not set: the GN Club contact form cannot send.");
+  return key;
+}
+
+type Email = ReturnType<typeof inquiryEmail>;
+
+/**
+ * Sends the email, at most EMAILS_PER_DAY for one network on all servers together, and the same email only once.
+ *
+ * Resend does the counting, because our own memory does not reach across servers: it accepts one email for each
+ * idempotency key and remembers the key for a day. A network has EMAILS_PER_DAY keys a day, so once those are used no
+ * server can send more for it. The email picks its first key, which is why a repeat ends up at the same one.
+ */
+async function deliver(apiKey: string, network: string | null, email: Email): Promise<"sent" | "full" | "failed"> {
+  const resend = new Resend(apiKey);
+  const from = process.env.RESEND_FROM?.trim() || "GN Club Website <onboarding@resend.dev>";
+  const signal = AbortSignal.timeout(SEND_TIMEOUT_MS);
+  const today = Math.floor(Date.now() / DAY);
+  const first = createHash("sha256").update(JSON.stringify(email)).digest().readUInt32BE();
+
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const slot = (first + attempt * 7) % EMAILS_PER_DAY;
+    const idempotencyKey = network ? sign(apiKey, "daily slot", `${network} ${today} ${slot}`) : randomUUID();
+    const options = { idempotencyKey, signal };
+    const { error } = await resend.emails.send({ from, to: TEAM_INBOX, ...email }, options);
+    if (!error) return "sent";
+    if (error.name !== "invalid_idempotent_request" && error.name !== "concurrent_idempotent_requests") {
+      console.error("Resend failed to send a GN Club inquiry:", error.name);
+      return "failed";
     }
-    text += decoder.decode(value, { stream: true });
   }
+  return "full";
 }
 
-/** Returns the trimmed fields, or null if the payload is not a valid inquiry. */
-function parseInquiry(payload: unknown): Record<Field, string> | null {
-  if (!payload || typeof payload !== "object") return null;
-  const input = payload as Record<string, unknown>;
-  const data = {} as Record<Field, string>;
-  for (const field of Object.keys(LIMITS) as Field[]) {
-    const raw = input[field] ?? "";
-    if (typeof raw !== "string") return null;
-    // Only the message may span lines: the rest end up in the subject or on one labelled line.
-    const value = (field === "message" ? raw.replace(/\r\n/g, "\n") : raw.replace(/[\p{Cc}\u2028\u2029]+/gu, " ")).trim();
-    if (value.length > LIMITS[field]) return null;
-    data[field] = value;
-  }
-  if (!data.name || !data.message || !/^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/.test(data.email)) {
-    return null;
-  }
-  return data;
-}
-
-function reject(error: string, status: number) {
-  return NextResponse.json({ error }, { status });
+/** Hands the contact form the token it has to send along (see lib/contactFetch.ts). */
+export function GET(request: Request) {
+  if (!fromThisSite(request)) return reject("Not allowed", 403);
+  const apiKey = getApiKey();
+  return apiKey ? answer({ token: issueToken(apiKey) }) : reject("The form is not available right now", 503);
 }
 
 export async function POST(request: Request) {
   // Requiring JSON means another site cannot post here with a plain HTML form.
-  if (!request.headers.get("content-type")?.toLowerCase().startsWith("application/json")) {
+  if (request.headers.get("content-type")?.split(";")[0].trim().toLowerCase() !== "application/json") {
     return reject("Unsupported content type", 415);
   }
+  if (!fromThisSite(request)) return reject("Not allowed", 403);
 
-  // Vercel sets these headers itself, so a visitor cannot choose their own key there.
-  const client =
-    request.headers.get("x-real-ip") ??
-    request.headers.get("x-forwarded-for")?.split(",")[0].trim() ??
-    "unknown";
-  if (rateLimited(client)) {
-    return NextResponse.json(
-      { error: "Too many messages. Please try again later." },
-      { status: 429, headers: { "Retry-After": String(RATE_WINDOW_MS / 1000) } }
-    );
-  }
+  const network = networkOf(request);
+  if (!take([`attempts ${network}`, 20, TEN_MINUTES])) return tooMany(TEN_MINUTES);
 
   const body = await readBody(request);
-  if (body === null) return reject("Request too large", 413);
-
-  let payload: unknown;
+  if (typeof body === "number") return reject("The request could not be read", body);
+  let payload: Record<string, unknown> | null;
   try {
     payload = JSON.parse(body);
   } catch {
     return reject("Invalid request", 400);
   }
-  const data = parseInquiry(payload);
-  if (!data) return reject("Missing or invalid fields", 400);
+  if (!payload || typeof payload !== "object") return reject("Invalid request", 400);
 
-  // Server logs never include what the visitor typed.
-  const apiKey = process.env.RESEND_API_KEY;
-  if (!apiKey) {
-    console.error("RESEND_API_KEY is not set: a GN Club inquiry was not delivered.");
-    return reject("Email delivery is not configured yet", 500);
-  }
+  const apiKey = getApiKey();
+  if (!apiKey) return reject("The form is not available right now", 503);
 
-  const resend = new Resend(apiKey);
+  const tokenId = checkToken(apiKey, payload.token);
+  if (!tokenId) return reject("Please try again", 403);
 
-  const { error } = await resend.emails.send({
-    from: process.env.RESEND_FROM || "GN Club Website <onboarding@resend.dev>",
-    to: TEAM_INBOX,
-    replyTo: data.email,
-    subject: `New inquiry from ${data.name}${data.company ? ` (${data.company})` : ""}`,
-    text: [
-      `Name: ${data.name}`,
-      `Email: ${data.email}`,
-      data.phone ? `Phone: ${data.phone}` : null,
-      data.company ? `Company / brand: ${data.company}` : null,
-      data.service ? `Service: ${data.service}` : null,
-      "",
-      "Message:",
-      data.message,
-    ]
-      .filter((line) => line !== null)
-      .join("\n"),
-  });
+  // "website" is the hidden field of components/ContactGuard.tsx: a visitor never sees it, so a visitor never fills it in.
+  const inquiry = payload.website ? null : parseInquiry(payload);
+  if (!inquiry) return reject("Missing or invalid fields", 400);
 
-  if (error) {
-    console.error("Resend failed to send a GN Club inquiry:", error.name);
-    return reject("Failed to send message", 502);
-  }
+  if (!take([`token ${tokenId}`, 1, TOKEN_MAX_AGE_MS])) return reject("Please try again", 403);
+  if (!take([`messages ${network}`, 5, TEN_MINUTES], ["messages from everyone", 30, TEN_MINUTES])) return tooMany(TEN_MINUTES);
 
-  return NextResponse.json({ ok: true });
+  const result = await deliver(apiKey, network, inquiryEmail(inquiry));
+  if (result === "full") return tooMany(DAY - (Date.now() % DAY));
+  return result === "sent" ? answer({ ok: true }) : reject("Failed to send message", 502);
 }
