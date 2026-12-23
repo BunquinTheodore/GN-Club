@@ -1,7 +1,7 @@
-import Image from "next/image";
 import { ButtonLink } from "./ButtonLink";
 import { ClientLogos } from "./ClientLogos";
 import { CountUpValue } from "./CountUpValue";
+import { CoverPhoto } from "./CoverPhoto";
 import { site } from "@/lib/site";
 import { stats } from "@/lib/stats";
 
@@ -10,17 +10,12 @@ export function Hero() {
     <>
       {/* Fits the window: the cover photo takes whatever height the copy leaves, within its limits. */}
       <section className="flex flex-col pt-[4.5rem] md:min-h-svh md:pt-0">
-        {/* The cover is a 1640x518 group shot with the logo baked into its centre. From md up it is
-            shown close to its native ratio so the whole team stays in frame; phones crop to the centre. */}
+        {/* From md up the cover is shown close to its native ratio so the whole team stays in frame;
+            phones crop to the centre. */}
         <div className="relative aspect-[4/3] max-h-[42svh] w-full overflow-hidden sm:aspect-[2/1] md:aspect-auto md:max-h-[min(max(31.6vw,22rem),56svh)] md:min-h-[220px] md:flex-[999]">
-          <Image
-            src="/hero-cover.jpg"
+          <CoverPhoto
             alt="GN Club team and attendees at an event, with the GN Club logo"
-            fill
-            priority
-            fetchPriority="high"
             sizes="(min-width: 768px) calc(100vw - 260px), (min-width: 640px) 160vw, 240vw"
-            className="object-cover"
           />
         </div>
 

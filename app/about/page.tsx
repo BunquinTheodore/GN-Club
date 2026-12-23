@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import { AlternatingRow } from "@/components/AlternatingRow";
 import { CTASection } from "@/components/CTASection";
 import { CompanyTimeline } from "@/components/CompanyTimeline";
+import { CoverPhoto } from "@/components/CoverPhoto";
 import { TeamGrid } from "@/components/TeamGrid";
-import { DuotoneImage } from "@/components/DuotoneImage";
 import { ScrollJackTrack, type ScrollJackPanel } from "@/components/ScrollJackTrack";
 import { getMedia } from "@/lib/media";
 
@@ -30,13 +30,9 @@ export default function AboutPage() {
       label: "About GN Club",
       content: (
         <section className="relative flex h-full flex-col justify-center px-6 pb-14 pt-24 sm:pb-16 sm:pt-16 md:pt-16 lg:px-10">
-          <DuotoneImage
-            src={getMedia("hero.cover")}
-            alt=""
-            className="opacity-30"
-            priority
-            sizes="100vw"
-          />
+          <div className="absolute inset-0 opacity-30">
+            <CoverPhoto alt="" sizes="100vw" backdrop />
+          </div>
           <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-ink/30 to-ink" />
           <div className="relative mx-auto w-full max-w-7xl [container-type:inline-size]">
             <div className="gn-wake [--wake:0.22s]">
