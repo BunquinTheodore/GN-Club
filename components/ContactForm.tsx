@@ -263,7 +263,7 @@ export function ContactForm() {
           {status.step === "failed" ? (
             <Notice>
               {status.minutes
-                ? `That is a few messages in a short time. Please try again in about ${status.minutes === 1 ? "a minute" : `${status.minutes} minutes`}, or `
+                ? `That is a few messages in a short time. Please try again ${status.minutes > 60 ? "tomorrow" : status.minutes === 1 ? "in about a minute" : `in about ${status.minutes} minutes`}, or `
                 : "Something went wrong sending that. Try again, or "}
               <a
                 href={`mailto:${site.contact.email}`}
