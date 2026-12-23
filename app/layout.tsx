@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Josefin_Sans, Manrope, Poppins } from "next/font/google";
 import "./globals.css";
 import dynamic from "next/dynamic";
-import { DynamicToaster as Toaster } from "@/components/DynamicToaster";
 import { ClickSoundProvider } from "@/components/ClickSoundProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { MotionProvider } from "@/components/motion/MotionProvider";
@@ -67,7 +66,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             <Footer />
           </div>
         </MotionProvider>
-        <Toaster />
         <ClickSoundProvider />
       </body>
     </html>

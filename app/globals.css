@@ -381,8 +381,32 @@ a[class*="rounded-full"],
   animation: gn-page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
+/* The first screen follows the loading screen up. Each block sits a little low and settles as the
+   edge passes it, the lowest block first (--wake). It only moves, so it is painted from the start. */
+@keyframes gn-wake {
+  from {
+    transform: translateY(1.75rem);
+  }
+}
+
+.gn-wake {
+  animation: gn-wake 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gn-loader-exit, 0s) + var(--wake, 0s)) backwards;
+}
+
+.gn-page-enter .gn-wake {
+  animation: none;
+}
+
+/* The bright edge the curtain leaves by. */
+@keyframes gn-photo-edge {
+  from {
+    scale: 0 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .gn-page-enter {
+  .gn-page-enter,
+  .gn-wake {
     animation: none;
   }
 }
@@ -522,6 +546,144 @@ a[class*="rounded-full"],
 
 .metal-ring:has(.metal-fx-root) > .gn-step-node {
   border-color: transparent;
+}
+
+/* Contact form (components/ContactForm.tsx). At rest the question is the field's placeholder. With an
+   answer, or while one is being written, it stands above it. The field keeps its height either way. */
+.gn-field {
+  position: relative;
+}
+
+.gn-field > :is(input, textarea)[placeholder] {
+  padding-block: 1.0625rem;
+  line-height: 1.25rem;
+  text-overflow: ellipsis;
+  transition: padding 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.gn-field > :is(input, textarea)[placeholder]:is(:focus, :not(:placeholder-shown)),
+.gn-field[data-filled="true"] [data-slot="select-value"] {
+  padding-block: 1.5rem 0.625rem;
+}
+
+.gn-field > :focus::placeholder {
+  color: transparent;
+}
+
+.gn-field > label {
+  position: absolute;
+  top: 0.55rem;
+  right: 1rem;
+  left: calc(1rem + 1px);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 0.875rem;
+  color: var(--fog-dim);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 0.375rem;
+  transition: opacity 0.15s ease-out, translate 0.15s ease-out;
+}
+
+.gn-field > :is(input, textarea)[placeholder]:is(:focus, :not(:placeholder-shown)) + label,
+.gn-field[data-filled="true"] > label {
+  opacity: 1;
+  translate: none;
+}
+
+/* The message asks a longer question, which takes two lines on a phone. */
+@media (max-width: 639px) {
+  .gn-field > textarea[placeholder]:is(:focus, :not(:placeholder-shown)) {
+    padding-top: 2.5rem;
+  }
+}
+
+/* The browser's own autofill colours are made for white forms. */
+.gn-field > input:autofill {
+  box-shadow: inset 0 0 0 10rem var(--ink-raised);
+  -webkit-text-fill-color: var(--fog);
+  caret-color: var(--fog);
+}
+
+/* Sits in the gap under the field, so nothing below it moves. */
+.gn-field-problem {
+  position: absolute;
+  top: calc(100% + 0.2rem);
+  left: calc(1rem + 1px);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.gn-field-problem,
+.gn-notice {
+  animation: gn-notice-in 0.18s ease-out;
+}
+
+@keyframes gn-notice-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+/* A button whose label changes keeps the width of its longest one. */
+.gn-swap {
+  display: grid;
+}
+
+.gn-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.15s ease-out, translate 0.15s ease-out;
+}
+
+.gn-swap > [data-on="false"] {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.375rem;
+}
+
+/* The confirmation takes the form's place inside the same card. The edge that uncovers the photos wipes
+   the form away and leaves the confirmation behind it. */
+.gn-sent {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: inherit;
+  background: var(--ink-raised);
+  animation: gn-sent 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both;
+}
+
+.gn-sent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid var(--lime);
+  transform-origin: left;
+  pointer-events: none;
+  animation:
+    gn-photo-edge 0.14s ease-out both,
+    gn-sent-edge 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both;
+}
+
+@keyframes gn-sent {
+  from {
+    clip-path: inset(calc(100% - 2px) 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes gn-sent-edge {
+  from {
+    translate: 0 calc(100% - 2px);
+  }
+  to {
+    translate: 0 -2px;
+  }
 }
 
 /* Sidebar (components/Sidebar.tsx): one marker for the whole nav. Until the script has placed it, the
