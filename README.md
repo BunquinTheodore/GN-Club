@@ -31,7 +31,7 @@ This is the public marketing website for **GN Club**, an event-activation and fu
 | `/work/[slug]` | `app/work/[slug]/page.tsx` | One case-study detail page per portfolio entry (`CaseStudyPanels`): overview/stats, challenge & approach, photo gallery — driven by `lib/portfolio.ts`. |
 | `/about` | `app/about/page.tsx` | Company intro, "how we work" / "virtual production" alternating photo+text rows, company timeline, team grid, closing CTA. |
 | `/contact` | `app/contact/page.tsx` | Contact form, direct email/social links, a 3-step "how it works" mini-timeline. |
-| `/api/contact` | `app/api/contact/route.ts` | POST-only API route backing the contact form; validates required fields and logs the payload server-side (no persistence, no outbound email/CRM call). |
+| `/api/contact` | `app/api/contact/route.ts` | Backs the contact form: `GET` hands out a form token, `POST` checks a message and emails it to the team through Resend. Nothing is stored. See section 7. |
 
 There is no `/404`, `/privacy`, or `/terms` page (Next's default not-found is used via `notFound()` calls in the two `[slug]` routes).
 
@@ -58,9 +58,6 @@ There is no `/404`, `/privacy`, or `/terms` page (Next's default not-found is us
 - Accessible-by-default alt text on most decorative overlays (`alt=""` on pure backdrops) and visible focus rings (`:focus-visible` global fallback in `app/globals.css`).
 
 ## 5. What's missing / known gaps
-
-**Backend / data wiring**
-- `app/api/contact/route.ts:10` — explicit `// TODO: wire up to an email/CRM provider (e.g. Resend, SendGrid, HubSpot)`. Right now a submitted contact form only logs to the server console (`console.log("New GN Club inquiry:", data)`, line 12) — **no email is actually sent to GN Club**, despite the UI promising "we reply within one business day." This is the single most consequential functional gap on the site.
 
 **Placeholder / unfinished content (explicitly flagged in code comments)**
 - `lib/stats.ts:7` — the four homepage hero stats ("150+ Events produced," "40+ Brand partners," "3 Countries covered," "12 Years running") are explicitly commented as placeholder numbers, not confirmed GN Club figures, yet render as real, animated facts.
@@ -94,9 +91,30 @@ npm run dev      # next dev — starts the dev server
 npm run build     # next build
 npm run start     # next start (serves the production build)
 npm run lint      # eslint
+npm test          # node --test, needs Node 22.18 or newer; nothing leaves your machine
 ```
 
 No custom port is configured anywhere in the repo (`package.json`, `next.config.ts`, and `PROJECT_NOTES.md`/`PREMIUM_AUDIT.md` all confirm this) — `npm run dev` uses Next's default, **http://localhost:3000**. `PROJECT_NOTES.md` does note that this project's own `localhost` dev server is only reachable from a headless Chrome running *inside* the same sandbox (`chrome-devtools-mcp`), not from a separately-launched browser session (`claude-in-chrome`) — relevant only for anyone doing automated browser verification of local changes, not for normal `npm run dev` usage.
+
+## 7. Contact form and security
+
+**Settings** (Vercel > the project > Settings > Environment Variables)
+- `RESEND_API_KEY`: sends the email. It also signs the form tokens, so there is no other secret to manage.
+- `RESEND_FROM`: the sender, for example `GN Club <website@gnclubs.events>`. The domain has to be verified at Resend.
+- Every message goes to `contact.email` in `lib/site.ts`, as plain text, with the visitor's address to reply to.
+
+**What a message needs** (`app/api/contact/`)
+- It comes from this site, as JSON, at most 32 KB, with a form token that is between three seconds and two hours old. A server accepts each token once. `components/ContactGuard.tsx` and `lib/contactFetch.ts` take care of the token; visitors do not notice it.
+- Every field is checked again on the server, and characters nobody can see are left out.
+
+**Limits**
+- One network: five messages in ten minutes. Everyone together: thirty in ten minutes. This count lives in the memory of one server, so it is there to stop a burst.
+- One network: twenty emails a day, on all servers together. Resend keeps this count for us (idempotency keys).
+- To stop a flood before it reaches the site, add a firewall rule in Vercel: the project > Firewall > Configure > New Rule. If `Request Path` `Equals` `/api/contact`, then `Rate Limit`, `Fixed Window`, 600 seconds, 20 requests, key `IP Address`, action `Too Many Requests (429)`. Save, then Review Changes > Publish.
+
+**What a page may load** is listed by host in `next.config.ts`. A new embed, video host or analytics script has to be added there first; `npm test` says what is missing.
+
+**Pictures**: export them without metadata (location, author), and use only letters, digits, dashes and underscores in the name. `npm test` checks both.
 
 ---
 
