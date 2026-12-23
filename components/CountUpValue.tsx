@@ -1,36 +1,15 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef } from "react";
+import { curtainDelay, isOnScreen, useCameWithPage } from "@/lib/curtain";
 
-// Splits "150+" -> { prefix: "", number: 150, suffix: "+" } so only the
-// numeric part animates while any leading/trailing characters stay static.
-function parseValue(value: string) {
-  const match = value.match(/^(\D*)(\d+)(\D*)$/);
-  if (!match) return { prefix: "", number: null as number | null, suffix: value };
-  const [, prefix, digits, suffix] = match;
-  return { prefix, number: Number(digits), suffix };
-}
+// A leading number, with commas allowed: "150+", "6,000+", "48 Min". Words ("Custom") and clock
+// times ("11:00 AM to 7:00 PM") have nothing to count and stay as they are.
+const COUNTABLE = /^([\d,]+)(?![\d:])(.*)$/;
 
-const DURATION_MS = 1400;
-// Same curve the framer version used: cubic-bezier(0.16, 1, 0.3, 1).
-const BEZIER = { x1: 0.16, y1: 1, x2: 0.3, y2: 1 } as const;
-
-function bezierAxis(t: number, p1: number, p2: number) {
-  const u = 1 - t;
-  return 3 * u * u * t * p1 + 3 * u * t * t * p2 + t * t * t;
-}
-
-/** Eased progress (0..1) for linear time progress `x`, solving the bezier's x(t) by bisection. */
-function easeOut(x: number) {
-  let lo = 0;
-  let hi = 1;
-  for (let i = 0; i < 18; i++) {
-    const mid = (lo + hi) / 2;
-    if (bezierAxis(mid, BEZIER.x1, BEZIER.x2) < x) lo = mid;
-    else hi = mid;
-  }
-  return bezierAxis((lo + hi) / 2, BEZIER.y1, BEZIER.y2);
-}
+const DURATION_MS = 1300;
+/** The stats sit low on the first screen: the loading screen's edge passes them about this long after it starts to lift. */
+const EDGE_MS = 120;
 
 type CountUpValueProps = {
   value: string;
@@ -38,76 +17,57 @@ type CountUpValueProps = {
 };
 
 /**
- * Renders a stat value that counts up from 0 to its target number once it
- * scrolls into view. Shared by StatsBar and Hero so both animate the same
- * way. Values with no leading digits (e.g. "TBD") just render as-is.
- *
- * Uses IntersectionObserver and requestAnimationFrame directly rather than framer-motion's
- * animate/useInView, which kept the full animation engine in the first-load bundle for one counter.
+ * A figure that counts up once, when it is first seen. The HTML always holds the final value; the
+ * script takes it back to zero only while nobody can see it (under the loading screen, below the
+ * fold, or before a newly opened page is painted). Reduced motion never counts.
  */
-export function CountUpValue({ value, className }: CountUpValueProps) {
+export function CountUpValue({ value, className = "" }: CountUpValueProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const { prefix, number, suffix } = parseValue(value);
-  const [display, setDisplay] = useState(0);
+  const cameWithPage = useCameWithPage();
+  const countable = COUNTABLE.test(value);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const node = ref.current;
-    if (number === null || !node) return;
+    const [, digits, rest] = value.match(COUNTABLE) ?? [];
+    if (!node || !digits || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (cameWithPage && isOnScreen(node) && curtainDelay() === 0) return;
 
-    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    let frame = 0;
-    let observer: IntersectionObserver | null = null;
-
-    const run = () => {
-      if (reduceMotion) {
-        setDisplay(number);
-        return;
-      }
-      const start = performance.now();
-      const tick = (now: number) => {
-        const progress = Math.min((now - start) / DURATION_MS, 1);
-        setDisplay(Math.round(number * easeOut(progress)));
-        if (progress < 1) frame = requestAnimationFrame(tick);
-      };
-      frame = requestAnimationFrame(tick);
+    const target = Number(digits.replaceAll(",", ""));
+    const show = (count: number) => {
+      node.textContent = `${digits.includes(",") ? count.toLocaleString("en-US") : count}${rest}`;
     };
 
-    // A small positive margin lets the value resolve as soon as it is laid out on screen instead
-    // of requiring an extra scroll past the viewport edge (stats above the fold in the Hero).
-    observer = new IntersectionObserver(
+    let frame = 0;
+    const watcher = new IntersectionObserver(
       (entries) => {
         if (!entries.some((entry) => entry.isIntersecting)) return;
-        observer?.disconnect();
-        run();
+        watcher.disconnect();
+        const wait = curtainDelay();
+        const start = performance.now() + (wait && wait + EDGE_MS);
+        const tick = (now: number) => {
+          const progress = Math.min(Math.max(0, now - start) / DURATION_MS, 1);
+          show(Math.round(target * (1 - (1 - progress) ** 3)));
+          if (progress < 1) frame = requestAnimationFrame(tick);
+          else node.textContent = value;
+        };
+        frame = requestAnimationFrame(tick);
       },
-      { rootMargin: "0px 0px 200px 0px" },
+      { threshold: 1 },
     );
-    observer.observe(node);
+    show(0);
+    watcher.observe(node);
 
     return () => {
-      observer?.disconnect();
+      watcher.disconnect();
       cancelAnimationFrame(frame);
+      node.textContent = value;
     };
-  }, [number]);
+  }, [value, cameWithPage]);
 
-  // Tabular numerals so digits occupy a fixed width as they count up —
-  // without this, proportional digits (e.g. "1" vs "8") shift the whole
-  // string's width every frame, which reads as jittery instead of premium.
-  const numericClassName = `tabular-nums ${className ?? ""}`.trim();
-
-  if (number === null) {
-    return (
-      <span ref={ref} className={className}>
-        {suffix}
-      </span>
-    );
-  }
-
+  // Tabular numerals: digits keep one width, so the figure does not jitter while it counts.
   return (
-    <span ref={ref} className={numericClassName}>
-      {prefix}
-      {display}
-      {suffix}
+    <span ref={ref} className={countable ? `tabular-nums ${className}` : className}>
+      {value}
     </span>
   );
 }

@@ -1,18 +1,8 @@
-"use client";
+import { testimonials, type Testimonial } from "@/lib/testimonials";
+import { Marquee } from "./Marquee";
+import { TestimonialCarousel } from "./TestimonialCarousel";
 
-import dynamic from "next/dynamic";
-import { testimonials } from "@/lib/testimonials";
-import { Reveal } from "./Reveal";
-
-// embla-carousel only powers the md:hidden mobile layout below — dynamically
-// import it so desktop viewports (which render the marquee instead) never
-// pull its module into the bundle.
-const MobileTestimonialCarousel = dynamic(
-  () => import("./TestimonialCarousel").then((m) => m.TestimonialCarousel),
-  { ssr: false, loading: () => <div className="h-64 w-full" aria-hidden /> },
-);
-
-export function QuoteCard({ t }: { t: (typeof testimonials)[number] }) {
+function QuoteCard({ t }: { t: Testimonial }) {
   return (
     <div className="flex h-full flex-col p-6">
       <p className="max-w-[60ch] text-sm leading-relaxed text-fog">&ldquo;{t.quote}&rdquo;</p>
@@ -27,27 +17,28 @@ export function QuoteCard({ t }: { t: (typeof testimonials)[number] }) {
 export function Testimonials() {
   return (
     <>
-      {/* Narrow viewports: a swipeable carousel — three columns don't fit,
-          and this reads as a deliberate, premium touch rather than cramped
-          stacked cards. */}
-      <div className="md:hidden">
-        <MobileTestimonialCarousel testimonials={testimonials} />
-      </div>
+      {/* Narrow viewports: a swipeable row — three columns don't fit, and this reads as a
+          deliberate, premium touch rather than cramped stacked cards. */}
+      <TestimonialCarousel className="md:hidden">
+        {testimonials.map((t) => (
+          <li key={t.name} className="w-[88%] shrink-0 snap-start">
+            <QuoteCard t={t} />
+          </li>
+        ))}
+      </TestimonialCarousel>
 
-      {/* md+: a continuous left-to-right marquee instead of a static grid.
-          The track's content is duplicated once so translating -50% loops
-          seamlessly; a mask fades the edges so cards don't hard-cut. */}
-      <Reveal className="hidden md:block">
-        <div className="group relative overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)]">
-          <div className="flex w-max animate-marquee-x gap-6">
-            {[...testimonials, ...testimonials].map((t, i) => (
-              <div key={`${t.name}-${i}`} className="w-[380px] flex-shrink-0">
-                <QuoteCard t={t} />
-              </div>
-            ))}
+      {/* md+: a continuous left-to-right marquee instead of a static grid; a mask fades the edges so
+          cards don't hard-cut. */}
+      <Marquee
+        className="hidden [mask-image:linear-gradient(to_right,transparent,black_5%,black_95%,transparent)] md:block"
+        copyClassName="gap-6 pr-6"
+      >
+        {testimonials.map((t) => (
+          <div key={t.name} className="w-[380px] flex-shrink-0">
+            <QuoteCard t={t} />
           </div>
-        </div>
-      </Reveal>
+        ))}
+      </Marquee>
     </>
   );
 }

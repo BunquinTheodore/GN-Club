@@ -3,6 +3,7 @@
 import Lenis from "lenis";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
+import { isPageLocked } from "@/lib/scrollLock";
 
 /**
  * Eased wheel and trackpad scrolling, and eased jumps for links to a section of this page.
@@ -22,8 +23,10 @@ export function SmoothScroll() {
             autoRaf: true,
             lerp: 0.1,
             allowNestedScroll: true,
-            // Dialogs and menus lock body scroll and scroll themselves.
-            prevent: (node) => node.closest('[role="dialog"], [role="listbox"], [role="menu"]') !== null,
+            // Dialogs and menus hold the page still and scroll themselves. The lock also covers the
+            // backdrop around them, which would otherwise pass the wheel on to the page behind.
+            prevent: (node) =>
+              isPageLocked() || node.closest('[role="dialog"], [role="listbox"], [role="menu"]') !== null,
           });
     };
     start();

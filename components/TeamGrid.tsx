@@ -1,6 +1,5 @@
 "use client";
 
-import { m, useReducedMotion } from "framer-motion";
 import { team } from "@/lib/team";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -21,55 +20,40 @@ import {
 const bios: Record<string, string> = {};
 
 export function TeamGrid() {
-  const reduceMotion = useReducedMotion();
-
   return (
     <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-5">
-      {team.map((member, i) => (
-        // Local reveal instead of the shared <Reveal> wrapper: the team
-        // roster is core About-page content, so each card rests at a
-        // visible-but-unsettled opacity instead of fully invisible, so it
-        // still reads without a live scroll trigger (slow JS, print, a
-        // capture tool, an anchor/landmark jump).
-        <m.div
-          key={member.name}
-          initial={reduceMotion ? false : { opacity: 0.5, y: 12 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "0px" }}
-          transition={{ duration: 0.5, delay: (i % 3) * 0.08, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <HoverCard>
-            <HoverCardTrigger
-              delay={120}
-              closeDelay={80}
-              render={
-                <button
-                  type="button"
-                  className="group flex w-full flex-col items-center rounded-xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:items-start sm:text-left"
-                />
-              }
-            >
-              <Avatar className="size-16 border border-glass-border bg-ink-raised transition-colors duration-200 after:hidden group-hover:border-lime/50 group-focus-visible:border-lime/50">
-                {member.photo && <AvatarImage src={member.photo} alt="" />}
-                <AvatarFallback className="font-display text-lg text-lime">
-                  {member.initials}
-                </AvatarFallback>
-              </Avatar>
-              <p className="mt-3 text-sm font-medium text-fog">{member.name}</p>
-              <p className="text-xs text-fog-dim">{member.role}</p>
-            </HoverCardTrigger>
-            <HoverCardContent
-              className="glass-panel w-64 rounded-2xl p-4 text-fog ring-0 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)]"
-              sideOffset={10}
-            >
-              <p className="font-display text-sm tracking-tight text-fog">{member.name}</p>
-              <p className="mt-0.5 text-xs text-lime">{member.role}</p>
-              <p className="mt-2 text-xs leading-relaxed text-fog-dim">
-                {bios[member.name] ?? "More on this GN Club team member soon."}
-              </p>
-            </HoverCardContent>
-          </HoverCard>
-        </m.div>
+      {team.map((member) => (
+        <HoverCard key={member.name}>
+          <HoverCardTrigger
+            delay={120}
+            closeDelay={80}
+            render={
+              <button
+                type="button"
+                className="group flex w-full flex-col items-center rounded-xl text-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime focus-visible:ring-offset-2 focus-visible:ring-offset-ink sm:items-start sm:text-left"
+              />
+            }
+          >
+            <Avatar className="size-16 border border-glass-border bg-ink-raised transition-colors duration-200 after:hidden group-hover:border-lime/50 group-focus-visible:border-lime/50">
+              {member.photo && <AvatarImage src={member.photo} alt="" />}
+              <AvatarFallback className="font-display text-lg text-lime">
+                {member.initials}
+              </AvatarFallback>
+            </Avatar>
+            <p className="mt-3 text-sm font-medium text-fog">{member.name}</p>
+            <p className="text-xs text-fog-dim">{member.role}</p>
+          </HoverCardTrigger>
+          <HoverCardContent
+            className="glass-panel w-64 rounded-2xl p-4 text-fog ring-0 shadow-[0_18px_40px_-16px_rgba(0,0,0,0.55)]"
+            sideOffset={10}
+          >
+            <p className="font-display text-sm tracking-tight text-fog">{member.name}</p>
+            <p className="mt-0.5 text-xs text-lime">{member.role}</p>
+            <p className="mt-2 text-xs leading-relaxed text-fog-dim">
+              {bios[member.name] ?? "More on this GN Club team member soon."}
+            </p>
+          </HoverCardContent>
+        </HoverCard>
       ))}
     </div>
   );

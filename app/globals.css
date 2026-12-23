@@ -135,77 +135,15 @@ body {
   color: var(--ink);
 }
 
-/* GN Club intro splash, same as GN Academy and GN Labs: the wordmark rises in,
-   a bar fills, then the screen slides up. Pure CSS, so it appears in the
-   server-rendered HTML with no JS/hydration dependency. Lives once in the
-   root layout (not template.tsx), so it never re-plays on client-side
-   route transitions, only on a real page load or hard refresh. */
-.gn-splash {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1rem;
-  background: var(--ink);
-  pointer-events: none;
-  animation: gn-splash-out 0.3s cubic-bezier(0.76, 0, 0.24, 1) 0.5s forwards;
-}
-
-.gn-splash__title {
-  font-family: var(--font-josefin), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 300;
-  font-size: clamp(1.5rem, 2.9vw + 0.9rem, 2.6rem);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--fog);
-  animation: gn-splash-title 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@keyframes gn-splash-title {
-  from {
-    opacity: 0;
-    translate: 0 0.5rem;
-  }
-}
-
-@keyframes gn-splash-out {
-  99% {
-    visibility: visible;
-  }
-  100% {
-    transform: translateY(-100%);
-    visibility: hidden;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gn-splash {
-    animation: gn-splash-out-reduced 0.15s linear 0.1s forwards;
-  }
-  .gn-splash__title {
-    animation: none;
-  }
-}
-
-@keyframes gn-splash-out-reduced {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 .glass-panel {
   background: var(--ink-raised);
   border: 1px solid var(--glass-border);
 }
 
-/* Continuous left-to-right marquee track — the track's own content is
-   duplicated by the caller so translating exactly -50% loops seamlessly.
-   Reduced-motion users get this frozen via the existing global override
-   below (animation-duration forced to ~0). */
+/* Endless strip (components/Marquee.tsx): two copies of the same content side by side, so moving the
+   pair by exactly one copy loops without a seam. A copy is never narrower than the strip, or wide
+   screens would see an empty end. It rests while it is off screen, under the pointer and while
+   something in it has focus. */
 @keyframes marquee-x {
   from {
     transform: translateX(-50%);
@@ -214,12 +152,33 @@ body {
     transform: translateX(0);
   }
 }
-.animate-marquee-x {
+.gn-marquee {
+  container-type: inline-size;
+}
+.gn-marquee-track {
   animation: marquee-x 32s linear infinite;
 }
-.animate-marquee-x:hover,
-.animate-marquee-x:focus-within {
+.gn-marquee-track > * {
+  min-width: 100cqw;
+  justify-content: space-around;
+}
+.gn-marquee[data-resting] > .gn-marquee-track,
+.gn-marquee-track:hover,
+.gn-marquee-track:focus-within {
   animation-play-state: paused;
+}
+
+/* Standing still, everything past the edge would be out of reach, so the strip scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .gn-marquee {
+    overflow-x: auto;
+  }
+  .gn-marquee-track {
+    animation: none;
+  }
+  .gn-marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -242,17 +201,6 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Reveal/PanelReveal/CTASection's scroll-triggered entrances are gated on
-   a live IntersectionObserver (whileInView) firing, which never happens
-   when the page is rendered for print/PDF export rather than scrolled —
-   force every .reveal-el visible in that context. */
-@media print {
-  .reveal-el {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 /* Custom scrollbar — thin, ink track, a subtle lime-tinted thumb. Applied
@@ -353,6 +301,15 @@ html {
     outline: 2px solid var(--lime);
     outline-offset: 3px;
   }
+
+  /* Without JavaScript the closed answers in the FAQ would have no way to open. In this layer, because
+     Tailwind hides [hidden] from here with !important. */
+  @media (scripting: none) {
+    [data-slot="accordion-content"][hidden] {
+      display: block !important;
+      animation: none !important;
+    }
+  }
 }
 /* Type system. Titles: Josefin Sans 300, all caps via CSS. UI text: Poppins.
    Everything else inherits Manrope from body. These rules are unlayered on
@@ -383,94 +340,211 @@ a[class*="rounded-full"],
   font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Eager version of <PanelReveal>: the same fade, slide and 0.97 scale-up, as a CSS animation. */
-@keyframes gn-reveal-in {
-  from {
-    opacity: 0;
-    transform: translate(var(--gn-x, 0), var(--gn-y, 16px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* ---------- Motion ----------
+   One idea runs through the site: the curtain. The loading screen lifts off the first page, and every
+   photo after it is uncovered the same way. Text never waits for an animation. */
 
-.gn-reveal-in {
-  animation: gn-reveal-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gn-reveal-in {
-    animation: none;
-  }
-}
-
-/* Above-the-fold portfolio tile: the same 0.4 to 1 fade and 12px rise the JS version used, running from first paint. */
-@keyframes gn-tile-in {
-  from {
-    opacity: 0.4;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-.gn-tile-in {
-  animation: gn-tile-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gn-tile-in {
-    animation: none;
-  }
-}
-
-/* Route change fade: opacity 0 -> 1 with an 8px rise, 0.35s, running from first paint (see app/template.tsx). */
+/* A page opened from a link comes up quickly. The first page has the loading screen for this
+   (app/template.tsx). */
 @keyframes gn-page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateY(6px);
   }
 }
 
 .gn-page-enter {
-  animation: gn-page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: gn-page-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gn-page-enter {
-    animation: none;
-  }
-}
-
-/* Hero entrance: fade and rise on the compositor, visible from first paint (no JS needed). */
-@keyframes gn-rise {
+/* The first screen follows the loading screen up. Each block sits a little low and settles as the
+   edge passes it, the lowest block first (--wake). It only moves, so it is painted from the start. */
+@keyframes gn-wake {
   from {
-    opacity: 0;
-    transform: translateY(var(--gn-rise-y, 10px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateY(1.75rem);
   }
 }
 
-.gn-rise {
-  animation: gn-rise var(--gn-rise-d, 0.5s) cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
+.gn-wake {
+  animation: gn-wake 0.7s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--gn-loader-exit, 0s) + var(--wake, 0s)) backwards;
+}
+
+.gn-page-enter .gn-wake {
+  animation: none;
+}
+
+/* Photos (components/PhotoCurtain.tsx). ::before is the curtain and ::after its bright bottom edge.
+   data-curtain: "down" is covered, "line" has drawn the edge and waits for the download, "up" lifts. */
+@keyframes gn-photo-edge {
+  from {
+    scale: 0 1;
+  }
+}
+
+@keyframes gn-photo-lift {
+  to {
+    translate: 0 -100%;
+  }
+}
+
+.gn-photo[data-curtain]::before,
+.gn-photo[data-curtain]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gn-photo[data-curtain]::before {
+  background: var(--ink);
+}
+
+.gn-photo[data-curtain="line"]::after,
+.gn-photo[data-curtain="up"]::after {
+  border-bottom: 2px solid var(--lime);
+  transform-origin: left;
+  animation:
+    gn-photo-edge 0.14s ease-out both,
+    gn-photo-lift 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both paused;
+}
+
+.gn-photo[data-curtain="up"]::before {
+  animation: gn-photo-lift 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both;
+}
+
+.gn-photo[data-curtain="up"]::after {
+  animation-play-state: running;
+}
+
+@media print {
+  .gn-photo::before,
+  .gn-photo::after {
+    display: none !important;
+  }
+}
+
+/* Services, work and the event list: pointing at one entry (.gn-spot) turns the others down a little and
+   steps its photo forward. Touch screens have no pointer to follow, so everything simply stays lit there.
+   The short wait keeps the lights steady while the pointer crosses a gap or the page scrolls under it. */
+.gn-spotlight > * {
+  transition: opacity 0.25s ease-out 0.08s, border-color 0.2s ease-out;
+}
+
+@media (hover: hover) {
+  .gn-spotlight:has(> .gn-spot:hover) > :not(:hover, :focus-visible, :has(:focus-visible)) {
+    opacity: 0.6;
+  }
+}
+
+.gn-spotlight:has(> .gn-spot:focus-visible, > .gn-spot :focus-visible) > :not(:hover, :focus-visible, :has(:focus-visible)) {
+  opacity: 0.6;
+}
+
+.gn-spot-photo {
+  position: absolute;
+  inset: 0;
+}
+
+/* Work filters: a short line marks the chosen type. */
+.gn-filter {
+  position: relative;
+  transition: color 0.15s ease-out;
+}
+
+/* One-word types ("Party") are easy to hit as well. */
+.gn-filter::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.5rem;
+}
+
+.gn-filter::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0.55rem;
+  height: 1px;
+  background: currentColor;
+  scale: 0 1;
+  transform-origin: left;
+  transition: scale 0.18s ease-out;
+}
+
+.gn-filter[aria-pressed="true"]::after {
+  scale: 1 1;
+}
+
+@media (min-width: 768px) {
+  .gn-filter::after {
+    bottom: 0;
+  }
+}
+
+/* Darkens a photo behind its caption and nowhere else: sized to the caption (--caption is its height),
+   not to the tile, so a tall tile keeps the top of its photo untouched. */
+.gn-scrim {
+  background: linear-gradient(
+    to top,
+    rgb(8 9 10 / 0.94),
+    rgb(8 9 10 / 0.84) calc(var(--caption, 9rem) * 0.6),
+    rgb(8 9 10 / 0.6) var(--caption, 9rem),
+    transparent calc(var(--caption, 9rem) * 1.6)
+  );
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gn-spot-photo {
+    transition: scale 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .gn-spot:is(:focus-visible, :has(:focus-visible)) .gn-spot-photo {
+    scale: 1.03;
+  }
+  @media (hover: hover) {
+    .gn-spot:hover .gn-spot-photo {
+      scale: 1.03;
+    }
+  }
+}
+
+/* "Our story" on About: the tip of the line stays level with 70% of the window while the years scroll
+   past it, and each dot lights up as the tip reaches it. Without support, the finished line. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gn-story {
+      view-timeline: --gn-story block;
+      view-timeline-inset: auto 30%;
+    }
+    .gn-story-line {
+      animation: gn-story-line linear both;
+      animation-timeline: --gn-story;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+    .gn-story-dot {
+      animation: gn-story-dot linear both;
+      animation-timeline: view(block auto 30%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+  }
+}
+
+@keyframes gn-story-line {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes gn-story-dot {
+  from {
+    background-color: #33373b;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gn-rise {
+  .gn-page-enter,
+  .gn-wake {
     animation: none;
   }
 }
-
 
 /* Liquid metal overlay (components/ui/MetalRing.tsx): only the ring is wanted,
    the button underneath supplies the face and takes the clicks. */
@@ -511,6 +585,19 @@ a[class*="rounded-full"],
   transition: filter 200ms;
 }
 
+/* A press gives a little and comes back. The ring lies on top of the button, so they move as one. */
+.metal-ring {
+  transition: scale 0.12s ease-out;
+}
+
+.metal-ring:has(> :active:not(:disabled)) {
+  scale: 0.97;
+}
+
+.metal-ring > :active {
+  translate: none;
+}
+
 .metal-ring > .bg-lime:hover {
   filter: brightness(1.07);
 }
@@ -536,6 +623,10 @@ a[class*="rounded-full"],
   .gn-step-arrow {
     animation: gn-step-arrow 6s ease-in-out infinite both;
     animation-delay: calc(var(--step) * 1.5s + 0.55s + var(--k) * 0.22s);
+  }
+
+  [data-resting] :is(.gn-step-node, .gn-step-arrow) {
+    animation-play-state: paused;
   }
 }
 
@@ -573,39 +664,245 @@ a[class*="rounded-full"],
   border-color: transparent;
 }
 
-/* GN shared mobile menu: the same motion on every GN site (GN Academy's mobile nav is the reference).
+/* Contact form (components/ContactForm.tsx). At rest the question is the field's placeholder. With an
+   answer, or while one is being written, it stands above it. The field keeps its height either way. */
+.gn-field {
+  position: relative;
+}
+
+.gn-field > :is(input, textarea)[placeholder] {
+  padding-block: 1.0625rem;
+  line-height: 1.25rem;
+  text-overflow: ellipsis;
+  transition: padding 0.15s ease-out, border-color 0.15s ease-out;
+}
+
+.gn-field > :is(input, textarea)[placeholder]:is(:focus, :not(:placeholder-shown)),
+.gn-field[data-filled="true"] [data-slot="select-value"] {
+  padding-block: 1.5rem 0.625rem;
+}
+
+.gn-field > :focus::placeholder {
+  color: transparent;
+}
+
+.gn-field > label {
+  position: absolute;
+  top: 0.55rem;
+  right: 1rem;
+  left: calc(1rem + 1px);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  line-height: 0.875rem;
+  color: var(--fog-dim);
+  pointer-events: none;
+  opacity: 0;
+  translate: 0 0.375rem;
+  transition: opacity 0.15s ease-out, translate 0.15s ease-out;
+}
+
+.gn-field > :is(input, textarea)[placeholder]:is(:focus, :not(:placeholder-shown)) + label,
+.gn-field[data-filled="true"] > label {
+  opacity: 1;
+  translate: none;
+}
+
+/* The message asks a longer question, which takes two lines on a phone. */
+@media (max-width: 639px) {
+  .gn-field > textarea[placeholder]:is(:focus, :not(:placeholder-shown)) {
+    padding-top: 2.5rem;
+  }
+}
+
+/* The browser's own autofill colours are made for white forms. */
+.gn-field > input:autofill {
+  box-shadow: inset 0 0 0 10rem var(--ink-raised);
+  -webkit-text-fill-color: var(--fog);
+  caret-color: var(--fog);
+}
+
+/* Sits in the gap under the field, so nothing below it moves. */
+.gn-field-problem {
+  position: absolute;
+  top: calc(100% + 0.2rem);
+  left: calc(1rem + 1px);
+  font-size: 0.75rem;
+  line-height: 1;
+  color: var(--amber);
+}
+
+.gn-field-problem,
+.gn-notice {
+  animation: gn-notice-in 0.18s ease-out;
+}
+
+@keyframes gn-notice-in {
+  from {
+    opacity: 0;
+    translate: 0 -0.25rem;
+  }
+}
+
+/* A button whose label changes keeps the width of its longest one. */
+.gn-swap {
+  display: grid;
+}
+
+.gn-swap > * {
+  grid-area: 1 / 1;
+  transition: opacity 0.15s ease-out, translate 0.15s ease-out;
+}
+
+.gn-swap > [data-on="false"] {
+  visibility: hidden;
+  opacity: 0;
+  translate: 0 0.375rem;
+}
+
+/* The confirmation takes the form's place inside the same card. The edge that uncovers the photos wipes
+   the form away and leaves the confirmation behind it. */
+.gn-sent {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  padding: inherit;
+  background: var(--ink-raised);
+  animation: gn-sent 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both;
+}
+
+.gn-sent::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 2px solid var(--lime);
+  transform-origin: left;
+  pointer-events: none;
+  animation:
+    gn-photo-edge 0.14s ease-out both,
+    gn-sent-edge 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both;
+}
+
+@keyframes gn-sent {
+  from {
+    clip-path: inset(calc(100% - 2px) 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes gn-sent-edge {
+  from {
+    translate: 0 calc(100% - 2px);
+  }
+  to {
+    translate: 0 -2px;
+  }
+}
+
+/* Sidebar (components/Sidebar.tsx): one marker for the whole nav. Until the script has placed it, the
+   current link draws the same bar itself. */
+.gn-nav-marker,
+.gn-nav:not(:has(> .gn-nav-marker[data-on])) a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  left: 0;
+  width: 2px;
+  height: 1rem;
+  background: var(--lime);
+}
+
+.gn-nav a[data-level="sub"]::before {
+  left: 1rem !important;
+}
+
+.gn-nav-marker {
+  top: -0.5rem;
+  opacity: 0;
+  scale: 1 0;
+  transition: opacity 0.15s ease-out, scale 0.2s ease-out;
+}
+
+.gn-nav-marker[data-on="true"] {
+  opacity: 1;
+  scale: 1 1;
+}
+
+.gn-nav-marker[data-slide="true"] {
+  transition: opacity 0.15s ease-out, scale 0.2s ease-out, translate 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gn-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.24s;
+}
+
+.gn-sub[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.gn-sub > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* GN shared mobile menu. Same pieces as on every GN site (GN Academy's mobile nav is the reference), with
+   shorter times here: the links have to be there when the thumb is.
    .gn-burger: three lines that morph into an X while its button has aria-expanded="true".
    .gn-sheet: panel that unfolds (data-open="true"); its grandchild is capped to the screen and scrolls on short phones.
-   .gn-sheet-item: links that fade and slide in one after another (set --i to the item index). */
+   .gn-sheet-item: links that fade and slide in one after another (set --i to the item index).
+   .gn-sheet-backdrop: turns the page behind the menu down, and takes the tap that closes it. */
 .gn-burger { position: relative; display: block; width: 1.25rem; height: 0.875rem; }
 .gn-burger > span {
   position: absolute; left: 0; top: 0; width: 100%; height: 2px; border-radius: 999px; background: currentColor;
-  transition: top 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.2s cubic-bezier(0.22, 1, 0.36, 1), scale 0.15s ease, opacity 0.15s ease;
 }
 .gn-burger > span:nth-child(2) { top: 6px; }
 .gn-burger > span:nth-child(3) { top: 12px; }
-[aria-expanded="true"] > .gn-burger > span:nth-child(1) { top: 6px; transform: rotate(45deg); }
-[aria-expanded="true"] > .gn-burger > span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-[aria-expanded="true"] > .gn-burger > span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
-.gn-burger-btn { transition: scale 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+[aria-expanded="true"] > .gn-burger > span:nth-child(1) { translate: 0 6px; rotate: 45deg; }
+[aria-expanded="true"] > .gn-burger > span:nth-child(2) { opacity: 0; scale: 0 1; }
+[aria-expanded="true"] > .gn-burger > span:nth-child(3) { translate: 0 -6px; rotate: -45deg; }
+.gn-burger-btn { transition: scale 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .gn-burger-btn:active { scale: 0.9; }
 .gn-sheet {
   display: grid; grid-template-rows: 0fr; visibility: hidden;
-  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.4s;
+  transition: grid-template-rows 0.18s cubic-bezier(0.4, 0, 0.6, 1), visibility 0s linear 0.18s;
 }
-.gn-sheet[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.gn-sheet[data-open="true"] {
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
 .gn-sheet > * { min-height: 0; overflow: hidden; }
 /* The cap sits one level in, so no scrollbar flashes while the outer row unfolds. */
 .gn-sheet > * > * { max-height: calc(100svh - var(--gn-sheet-top, 4rem)); overflow-y: auto; overscroll-behavior: contain; }
 .gn-sheet-item {
-  opacity: 0; translate: -0.75rem 0;
-  transition: opacity 0.3s ease, translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), scale 0.15s ease, color 0.2s ease, background-color 0.2s ease;
+  opacity: 0; translate: -0.5rem 0;
+  transition: opacity 0.12s ease, translate 0.12s ease, color 0.15s ease;
 }
 .gn-sheet[data-open="true"] .gn-sheet-item {
   opacity: 1; translate: 0 0;
-  transition-delay: calc(80ms + var(--i, 0) * 60ms), calc(80ms + var(--i, 0) * 60ms), 0s, 0s, 0s;
+  transition: opacity 0.2s ease-out calc(30ms + var(--i, 0) * 25ms), translate 0.24s cubic-bezier(0.22, 1, 0.36, 1) calc(30ms + var(--i, 0) * 25ms), color 0.15s ease;
 }
-.gn-sheet-item:active { scale: 0.98; }
+.gn-sheet-backdrop {
+  position: fixed; inset: 0; z-index: -1; background: rgb(8 9 10 / 0.7); opacity: 0; visibility: hidden; touch-action: none;
+  transition: opacity 0.18s ease-out, visibility 0s linear 0.18s;
+}
+.gn-sheet-backdrop[data-open="true"] { opacity: 1; visibility: visible; transition: opacity 0.2s ease-out, visibility 0s; }
+/* Without JavaScript nothing could open the menu, so it stands open at the top of the page and scrolls
+   away with it. */
+@media (scripting: none) {
+  header:has(> .gn-sheet) { position: static; }
+  .gn-sheet { grid-template-rows: 1fr; visibility: visible; }
+  .gn-sheet-item { opacity: 1; translate: none; }
+  .gn-burger-btn { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .gn-burger > span, .gn-burger-btn, .gn-sheet, .gn-sheet-item { transition: none !important; }
+  .gn-burger > span, .gn-burger-btn, .gn-sheet, .gn-sheet-item, .gn-sheet-backdrop { transition: none !important; }
 }

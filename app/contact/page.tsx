@@ -2,8 +2,6 @@ import { Metadata } from "next";
 import { ContactForm } from "@/components/ContactForm";
 import { DuotoneImage } from "@/components/DuotoneImage";
 import { GlassPanel } from "@/components/GlassPanel";
-import { PanelReveal } from "@/components/PanelReveal";
-import { ScrollJackTrack, type ScrollJackPanel } from "@/components/ScrollJackTrack";
 import { getMedia } from "@/lib/media";
 import { site } from "@/lib/site";
 
@@ -19,83 +17,73 @@ const steps = [
 ];
 
 export default function ContactPage() {
-  const panels: ScrollJackPanel[] = [
-    {
-      label: "Contact",
-      content: (
-        <section className="relative flex h-full flex-col justify-center overflow-hidden px-6 pb-14 pt-24 sm:pb-16 sm:pt-16 md:min-h-svh md:pt-16 lg:px-10">
-          <DuotoneImage
-            src={getMedia("contact.backdrop")}
-            alt=""
-            className="opacity-30"
-            priority
-            sizes="100vw"
-          />
+  return (
+    <section className="relative flex flex-col justify-center overflow-hidden px-6 pb-14 pt-24 sm:pb-16 sm:pt-16 md:min-h-svh md:pt-16 lg:px-10">
+      <DuotoneImage
+        src={getMedia("contact.backdrop")}
+        alt=""
+        className="opacity-30"
+        priority
+        sizes="100vw"
+      />
 
-          <div className="relative mx-auto w-full max-w-7xl">
-            <PanelReveal>
-              <div className="grid gap-10 md:grid-cols-[0.85fr_1.15fr] md:items-start md:gap-16 lg:gap-24">
-                <div className="text-center md:text-left">
-                  <p className="text-sm font-medium text-fog-dim">Let&apos;s talk</p>
-                  <h1 className="mt-2 text-balance font-display text-4xl leading-[1.05] tracking-tight text-fog sm:text-5xl lg:text-6xl">
-                    Tell us about the event.
-                  </h1>
-                  <p className="mt-4 text-sm text-fog-dim lg:text-base">
-                    Reach us directly at{" "}
-                    <a href={`mailto:${site.contact.email}`} className="text-lime hover:underline">
-                      {site.contact.email}
-                    </a>
-                    , or through the form. We reply personally within one business day.
-                  </p>
+      <div className="relative mx-auto grid w-full max-w-7xl gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start lg:gap-14 min-[90rem]:gap-24">
+        <div className="gn-wake text-center [--wake:0.22s] md:text-left">
+          <p className="text-sm font-medium text-fog-dim">Let&apos;s talk</p>
+          <h1 className="mt-2 text-balance font-display text-4xl leading-[1.05] tracking-tight text-fog sm:text-5xl lg:text-6xl">
+            Tell us about the event.
+          </h1>
+          <p className="mt-4 text-sm text-fog-dim lg:text-base">
+            Reach us directly at{" "}
+            <a href={`mailto:${site.contact.email}`} className="text-lime underline-offset-4 hover:underline active:text-fog">
+              {site.contact.email}
+            </a>
+            , or through the form. We reply personally within one business day.
+          </p>
 
-                  <div className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-fog-dim md:justify-start">
-                    <span>Prefer social?</span>
-                    {site.socials.map((social, i) => (
-                      <span key={social.href}>
-                        <a
-                          href={social.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="text-fog hover:text-lime"
-                        >
-                          {social.label}
-                        </a>
-                        {i < site.socials.length - 1 ? <span className="text-fog-dim/60">,</span> : null}
-                      </span>
-                    ))}
-                  </div>
-
-                  <div className="mt-10 hidden gap-4 md:grid xl:grid-cols-3 xl:gap-6">
-                    {steps.map((s) => (
-                      <div key={s.step}>
-                        <p className="font-display text-sm text-lime">{s.step}</p>
-                        <p className="mt-2 font-display text-sm text-fog">{s.label}</p>
-                        <p className="mt-1 text-xs leading-relaxed text-fog-dim">{s.detail}</p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <GlassPanel className="p-8 sm:p-10 lg:p-12">
-                  <ContactForm />
-                </GlassPanel>
-
-                <div className="grid gap-4 sm:grid-cols-3 md:hidden">
-                  {steps.map((s) => (
-                    <div key={s.step}>
-                      <p className="font-display text-sm text-lime">{s.step}</p>
-                      <p className="mt-2 font-display text-base text-fog">{s.label}</p>
-                      <p className="mt-1 text-sm text-fog-dim">{s.detail}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </PanelReveal>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-fog-dim md:justify-start">
+            <span>Prefer social?</span>
+            {site.socials.map((social, i) => (
+              <span key={social.href}>
+                <a
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  // Easy to hit without moving the line. The last one is a single letter, with room to its right.
+                  className="-my-3.5 -ml-2 inline-block py-3.5 pl-2 text-fog hover:text-lime active:text-lime not-last:-mr-2 not-last:pr-2 last:-mr-8 last:pr-8"
+                >
+                  {social.label}
+                </a>
+                {i < site.socials.length - 1 ? <span className="text-fog-dim/60">,</span> : null}
+              </span>
+            ))}
           </div>
-        </section>
-      ),
-    },
-  ];
 
-  return <ScrollJackTrack panels={panels} />;
+          <div className="mt-10 hidden gap-4 lg:grid xl:grid-cols-3 xl:gap-6">
+            {steps.map((s) => (
+              <div key={s.step}>
+                <p className="font-display text-sm text-lime">{s.step}</p>
+                <p className="mt-2 font-display text-sm text-fog">{s.label}</p>
+                <p className="mt-1 text-xs leading-relaxed text-fog-dim">{s.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <GlassPanel className="gn-wake p-6 [--wake:0.14s] sm:p-10 min-[90rem]:p-12">
+          <ContactForm />
+        </GlassPanel>
+
+        <div className="grid gap-4 sm:grid-cols-3 lg:hidden">
+          {steps.map((s) => (
+            <div key={s.step}>
+              <p className="font-display text-sm text-lime">{s.step}</p>
+              <p className="mt-2 font-display text-base text-fog">{s.label}</p>
+              <p className="mt-1 text-sm text-fog-dim">{s.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }

@@ -1,10 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { DuotoneImage } from "@/components/DuotoneImage";
 import { EventPhotoPlaceholder } from "@/components/EventPhotoPlaceholder";
-import { Reveal } from "@/components/Reveal";
 import { events, type TimelineEvent } from "@/lib/events";
 import { getMedia } from "@/lib/media";
 
@@ -20,8 +17,8 @@ const groups: EventGroup[] = [
 /**
  * Events timeline for /work: every real GN Club event, newest first, split
  * into local and abroad groups, distinct from the full case-study grid above
- * it. Reuses `GlassPanel` for every card surface (no bespoke glass treatment)
- * and `Reveal` for entrance motion, matching the rest of the site.
+ * it. Pointing at an entry with a case study turns its neighbours down, the
+ * same as in the grid (.gn-spotlight in globals.css).
  *
  * Cards sit in a two-column grid from xl up so ~30 entries read as a
  * scannable spread rather than one tall stack. Events without a real photo
@@ -31,18 +28,16 @@ const groups: EventGroup[] = [
 export function EventsTimeline() {
   return (
     <section aria-labelledby="events-timeline-heading">
-      <Reveal>
-        <p className="text-sm font-medium text-fog-dim">Event by event</p>
-        <h2
-          id="events-timeline-heading"
-          className="mt-2 max-w-2xl text-balance font-display text-2xl leading-[1.1] tracking-tight text-fog sm:text-3xl"
-        >
-          The events behind the case studies.
-        </h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-fog-dim">
-          Every tournament, campus talk, meetup, and launch GN Club has run, newest first, at home and abroad. Write-ups fill in as they&apos;re confirmed. Nothing here is guessed.
-        </p>
-      </Reveal>
+      <p className="text-sm font-medium text-fog-dim">Event by event</p>
+      <h2
+        id="events-timeline-heading"
+        className="mt-2 max-w-2xl text-balance font-display text-2xl leading-[1.1] tracking-tight text-fog sm:text-3xl"
+      >
+        The events behind the case studies.
+      </h2>
+      <p className="mt-3 max-w-2xl text-base leading-relaxed text-fog-dim">
+        Every tournament, campus talk, meetup, and launch GN Club has run, newest first, at home and abroad. Write-ups fill in as they&apos;re confirmed. Nothing here is guessed.
+      </p>
 
       <div className="mt-8 flex flex-col gap-10 md:mt-10 md:gap-12">
         {groups.map((group) => (
@@ -59,23 +54,18 @@ function GroupSection({ group }: { group: EventGroup }) {
 
   return (
     <section aria-labelledby={headingId}>
-      <Reveal>
-        <div className="flex items-center gap-4">
-          <h3 id={headingId} className="text-lime font-display text-xl tracking-tight sm:text-2xl">
-            {group.label}
-          </h3>
-          <span className="text-xs font-medium uppercase tracking-[0.12em] text-fog-dim">
-            {count} {count === 1 ? "event" : "events"}
-          </span>
-        </div>
-      </Reveal>
+      <div className="flex items-center gap-4">
+        <h3 id={headingId} className="text-lime font-display text-xl tracking-tight sm:text-2xl">
+          {group.label}
+        </h3>
+        <span className="text-xs font-medium uppercase tracking-[0.12em] text-fog-dim">
+          {count} {count === 1 ? "event" : "events"}
+        </span>
+      </div>
 
-      <div className="mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
-        {group.items.map((event, i) => (
-          // Delay cycles across the two columns so it never grows with index.
-          <Reveal key={event.slug ?? event.title} delay={(i % 2) * 0.06} className="h-full">
-            <TimelineCard event={event} />
-          </Reveal>
+      <div className="gn-spotlight mt-4 grid grid-cols-1 gap-4 xl:grid-cols-2">
+        {group.items.map((event) => (
+          <TimelineCard key={event.slug ?? event.title} event={event} />
         ))}
       </div>
     </section>
@@ -95,16 +85,12 @@ function TimelineCard({ event }: { event: TimelineEvent }) {
         }`}
       >
         {/* Scaled independently of the frame so the border/radius stays crisp */}
-        <div
-          className={`absolute inset-0 ${
-            hasCaseStudy ? "transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.06]" : ""
-          }`}
-        >
+        <div className="gn-spot-photo">
           {event.slot ? (
             <DuotoneImage
               src={getMedia(event.slot)}
               alt={event.title}
-              sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, 100vw"
+              sizes="(min-width: 1024px) 192px, (min-width: 640px) 160px, calc(100vw - 48px)"
             />
           ) : (
             <EventPhotoPlaceholder size="sm" />
@@ -123,9 +109,9 @@ function TimelineCard({ event }: { event: TimelineEvent }) {
         <p className="mt-1.5 text-sm leading-relaxed text-fog-dim">{event.summary}</p>
 
         {hasCaseStudy && (
-          <span className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-medium text-lime transition-transform duration-300 ease-out group-hover:translate-x-0.5">
+          <span className="mt-3 inline-flex w-fit items-center gap-1 text-sm font-medium text-lime">
             View full case study
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={2} />
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-1" strokeWidth={2} />
           </span>
         )}
       </div>
@@ -137,7 +123,7 @@ function TimelineCard({ event }: { event: TimelineEvent }) {
   return (
     <Link
       href={`/work/${event.slug}`}
-      className="group block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-lime"
+      className="gn-spot group block h-full rounded-2xl outline-none focus-visible:ring-2 focus-visible:ring-lime"
       aria-label={`View ${event.title} case study`}
     >
       {card}

@@ -2,11 +2,9 @@ import type { Metadata } from "next";
 import { Josefin_Sans, Manrope, Poppins } from "next/font/google";
 import "./globals.css";
 import dynamic from "next/dynamic";
-import { DynamicToaster as Toaster } from "@/components/DynamicToaster";
 import { ClickSoundProvider } from "@/components/ClickSoundProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { MotionProvider } from "@/components/motion/MotionProvider";
-import { SplashScreen } from "@/components/SplashScreen";
+import { GnLoader } from "@/components/gn/gn-loader";
 import { cn } from "@/lib/utils";
 
 // Sidebar and footer are server-rendered as usual but hydrate in their own time-sliced tasks instead
@@ -52,7 +50,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       className={cn("h-full", "antialiased", josefin.variable, manrope.variable, poppins.variable, "font-sans")}
     >
       <body className="min-h-full md:pl-[260px]">
-        <SplashScreen />
+        <GnLoader />
         <SmoothScroll />
         <a
           href="#main"
@@ -60,14 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <Sidebar />
-          <div className="flex min-h-full flex-col">
-            <main id="main" className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </MotionProvider>
-        <Toaster />
+        <Sidebar />
+        <div className="flex min-h-full flex-col">
+          <main id="main" className="flex-1">{children}</main>
+          <Footer />
+        </div>
         <ClickSoundProvider />
       </body>
     </html>
