@@ -7,6 +7,9 @@ type PageProps = {
   params: Promise<{ slug: string }>;
 };
 
+// Every page is built ahead of time. Any other address is a 404 straight away, without rendering or storing anything.
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   return portfolio.map((p) => ({ slug: p.slug }));
 }
