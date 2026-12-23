@@ -38,13 +38,13 @@ export function Footer() {
         <a
           href={`mailto:${site.contact.email}`}
           aria-label={`Email ${site.contact.email}`}
-          className="inline-flex items-center gap-2 transition-colors duration-200 hover:text-lime"
+          className="-m-3.5 inline-flex items-center gap-2 p-3.5 transition-colors duration-200 hover:text-lime active:text-lime"
         >
           <Mail className="h-4 w-4" aria-hidden />
           <span className="hidden sm:inline">{site.contact.email}</span>
         </a>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-7">
           {site.socials.map((s) => {
             const Icon = socialIcons[s.label];
             return (
@@ -54,7 +54,7 @@ export function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={s.label}
-                className="-m-3 flex items-center justify-center p-3 text-fog-dim transition-colors duration-200 hover:text-lime"
+                className="-m-3.5 flex items-center justify-center p-3.5 text-fog-dim transition-colors duration-200 hover:text-lime active:text-lime"
               >
                 {Icon ? <Icon className="h-4 w-4" aria-hidden /> : s.label}
               </a>

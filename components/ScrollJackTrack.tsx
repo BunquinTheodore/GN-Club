@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -16,16 +16,15 @@ import {
   useSpring,
   useTransform,
 } from "framer-motion";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
-import { HorizontalScrollViewportContext } from "@/components/HorizontalScroll";
+import { isPageLocked } from "@/lib/scrollLock";
 
 export type ScrollJackPanel = {
   /** Shown as the pagination dot's aria-label — keep it short. */
   label: string;
   content: ReactNode;
 };
-
-const PAGINATION_DOT_COLOR_ACTIVE = "var(--lime)";
 
 function emptySubscribe() {
   return () => {};
@@ -41,83 +40,25 @@ function useIsMounted(): boolean {
 }
 
 /**
- * Guards a fresh visit to this page against landing mid-track instead of at
- * the top.
+ * Keeps a page opened from the preview dialog (see PortfolioDialog) at its top.
  *
- * Case-study/service pages are opened from a preview Dialog (see
- * PortfolioGrid) that applies Base UI's scroll lock while it's open. That
- * lock restores the *document's* scroll position — captured when the dialog
- * opened, from whatever the referring page (home, /work) was scrolled to —
- * once the dialog finishes its close transition. Because the whole previous
- * page (including the dialog) unmounts as part of navigating away, that
- * restore doesn't fire until after Next.js has already committed the new
- * route and reset scroll to 0, so it silently snaps the *new* page back down
- * to the old page's scroll offset a couple hundred ms later. On a normal
- * page that's a small, easy-to-miss jump; on a tall pinned ScrollJackTrack
- * (2-4x viewport height) that same offset lands mid-pan, typically on the
- * gallery panel, looking like the link ignored the "go to top" expectation
- * entirely.
+ * The dialog locks page scroll while it is open. Where the browser has no scrollbar-gutter, taking that
+ * lock off also puts back the scroll position of the page the dialog was opened on, and that happens a
+ * moment after the new page is already up: the visitor would land somewhere in the middle of the track.
  *
- * We can't fix the timing of a third-party scroll lock we don't own, so
- * instead we watch for it: force scroll to 0 on mount, then keep watching
- * for just over a second. If scroll drifts away from 0 *and* the visitor
- * hasn't actually scrolled/panned themselves in the meantime, that drift can
- * only be the stray restore landing late — snap it back. A visitor who
- * genuinely scrolled is left alone. The reset is an instant `scrollTop`
- * assignment rather than an eased scroll: animating "back" to the top a beat
- * after landing mid-page would look worse than the bug it's fixing.
+ * The lock is still in place when the new page mounts, so that is the only case to look out for: wait
+ * for it to go, then return to the top once. Every other visit is left alone, so the back button and
+ * a reload keep their place.
  */
 function useLandOnTop() {
-  useEffect(() => {
-    if (typeof window === "undefined") return;
+  useLayoutEffect(() => {
+    if (!isPageLocked()) return;
 
-    let interacted = false;
-    const markInteracted = () => {
-      interacted = true;
-    };
-    const opts: AddEventListenerOptions = { passive: true };
-    window.addEventListener("wheel", markInteracted, opts);
-    window.addEventListener("touchmove", markInteracted, opts);
-    window.addEventListener("keydown", markInteracted);
-    // Dragging the native scrollbar thumb doesn't fire wheel/touchmove/
-    // keydown, so without this the poll below fights a legitimate
-    // scrollbar drag for up to 1.2s. pointerdown only fires from a real
-    // input device, never from our own programmatic `snapToTop()` scroll,
-    // so it's safe to treat as genuine interaction.
-    window.addEventListener("pointerdown", markInteracted);
-
-    function snapToTop() {
-      document.documentElement.scrollTop = 0;
-      document.body.scrollTop = 0;
-    }
-    snapToTop();
-
-    // Poll for ~3s rather than checking once at a fixed delay — the exact
-    // timing of the stray restore isn't something we control, and 1.2s
-    // measured too tight in practice: instrumenting window.scrollY across
-    // repeated real navigations showed the restore sometimes landing after
-    // that cutoff (worse under dev-mode/HMR overhead), which let it slip
-    // through the old window and land the track mid-pan. A visitor who
-    // actually wants to scroll within 3s of arriving cancels this via the
-    // `interacted` flag on their first wheel/touch/key/pointerdown, so the
-    // wider margin costs nothing for a genuine scroll.
-    const start = performance.now();
-    let frameId = requestAnimationFrame(function tick() {
-      if (!interacted && window.scrollY !== 0) {
-        snapToTop();
-      }
-      if (!interacted && performance.now() - start < 3000) {
-        frameId = requestAnimationFrame(tick);
-      }
+    let frame = requestAnimationFrame(function check() {
+      if (isPageLocked()) frame = requestAnimationFrame(check);
+      else window.scrollTo(0, 0);
     });
-
-    return () => {
-      cancelAnimationFrame(frameId);
-      window.removeEventListener("wheel", markInteracted);
-      window.removeEventListener("touchmove", markInteracted);
-      window.removeEventListener("keydown", markInteracted);
-      window.removeEventListener("pointerdown", markInteracted);
-    };
+    return () => cancelAnimationFrame(frame);
   }, []);
 }
 
@@ -145,9 +86,7 @@ type ScrollJackTrackProps = {
  *
  * Falls back to a plain vertical stack on mobile, reduced-motion, or a
  * single panel, so touch scrolling and screen readers never fight a
- * transform-driven track. Scoped to whichever page renders it — this does
- * not affect the shared <HorizontalScroll> (used elsewhere as a plain
- * vertical stack).
+ * transform-driven track.
  */
 export function ScrollJackTrack({ panels, className = "", background }: ScrollJackTrackProps) {
   const isDesktop = useMediaQuery("(min-width: 768px)");
@@ -161,7 +100,13 @@ export function ScrollJackTrack({ panels, className = "", background }: ScrollJa
   if (!useJack) {
     return (
       <div className={`relative flex flex-col ${className}`}>
-        {background && <div className="absolute inset-0 z-0">{background}</div>}
+        {/* Held at one screen while the panels scroll over it. Stretched over the whole stack, the photo
+            was magnified until nothing in it could be made out. */}
+        {background && (
+          <div className="absolute inset-0 z-0">
+            <div className="sticky top-0 h-svh">{background}</div>
+          </div>
+        )}
         <div className="relative z-10 flex flex-col">
           {panels.map((panel, i) => (
             <div key={i} className="w-full">
@@ -173,7 +118,11 @@ export function ScrollJackTrack({ panels, className = "", background }: ScrollJa
     );
   }
 
-  return <Track panels={panels} className={className} background={background} />;
+  return (
+    <MotionProvider>
+      <Track panels={panels} className={className} background={background} />
+    </MotionProvider>
+  );
 }
 
 // Extra scroll distance appended after the last panel's nominal position,
@@ -196,7 +145,6 @@ function Track({
   background?: ReactNode;
 }) {
   const trackRef = useRef<HTMLDivElement>(null);
-  const viewportRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
 
   const panelsVh = panels.length * 100;
@@ -255,40 +203,46 @@ function Track({
       style={{ height: `${trackVh}vh` }}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      role="region"
       aria-label="Horizontal scroll section"
     >
       {/* Sticky pinned viewport: stays fixed on screen for the whole tall
           track below, while `x` pans its contents horizontally as the user
-          scrolls vertically past the track. */}
-      <div ref={viewportRef} className="sticky top-0 h-screen overflow-hidden">
+          scrolls vertically past the track. Clipped rather than hidden, so
+          focusing a link in another panel cannot scroll it out of line. */}
+      <div className="sticky top-0 h-screen overflow-clip">
         {/* Single persistent background layer for the whole pinned viewport
             — sits behind every panel so the hero photo stays visually
             continuous as the track pans, instead of each panel re-rendering
             its own copy at a different (fading) opacity. */}
         {background && <div className="absolute inset-0 z-0">{background}</div>}
-        <HorizontalScrollViewportContext.Provider value={viewportRef}>
-          <m.div className="relative z-10 flex h-full" style={{ x, willChange: "transform" }}>
-            {panels.map((panel, i) => (
-              <PanelFrame key={i}>{panel.content}</PanelFrame>
-            ))}
-          </m.div>
-        </HorizontalScrollViewportContext.Provider>
-      </div>
+        <m.div className="relative z-10 flex h-full" style={{ x, willChange: "transform" }}>
+          {panels.map((panel, i) => (
+            // Tabbing into a panel that is off to the side brings it into view.
+            <PanelFrame key={i} onFocus={() => i !== activeIndex && goToIndex(i)}>
+              {panel.content}
+            </PanelFrame>
+          ))}
+        </m.div>
 
-      <div className="pointer-events-none fixed bottom-6 left-1/2 z-50 flex -translate-x-1/2 gap-2">
-        {panels.map((panel, i) => (
-          <button
-            key={i}
-            type="button"
-            onClick={() => goToIndex(i)}
-            aria-label={`Go to ${panel.label}`}
-            className="pointer-events-auto h-1.5 rounded-full transition-all duration-300"
-            style={{
-              width: i === activeIndex ? "1.5rem" : "0.375rem",
-              background: i === activeIndex ? PAGINATION_DOT_COLOR_ACTIVE : "rgba(255,255,255,0.25)",
-            }}
-          />
-        ))}
+        <div className="absolute inset-x-0 bottom-2 z-20 mx-auto flex w-fit">
+          {panels.map((panel, i) => (
+            <button
+              key={i}
+              type="button"
+              onClick={() => goToIndex(i)}
+              aria-label={`Go to ${panel.label}`}
+              aria-current={i === activeIndex ? "true" : undefined}
+              className="group flex h-11 min-w-6 items-center justify-center rounded-md px-1 outline-offset-0"
+            >
+              <span
+                className={`h-1.5 rounded-full transition-[width,background-color] duration-200 ease-out ${
+                  i === activeIndex ? "w-6 bg-lime" : "w-1.5 bg-white/30 group-hover:bg-white/70"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
@@ -315,7 +269,7 @@ function Track({
  * whole component exists for. Removed; panels now stay flush at opacity 1
  * so nothing exposes the shared background layer between them.
  */
-function PanelFrame({ children }: { children: ReactNode }) {
+function PanelFrame({ children, onFocus }: { children: ReactNode; onFocus: () => void }) {
   return (
     // w-full (not w-screen) so each panel's actual rendered width matches
     // the pinned viewport's real width — the viewport is a normal block
@@ -325,6 +279,8 @@ function PanelFrame({ children }: { children: ReactNode }) {
     // percentage of the row's own (correctly-sized) box, then undershot
     // by the difference on every step, worse with each panel — by the
     // last panel on a page with several, it was visibly cropped.
-    <div className="h-full w-full flex-shrink-0 overflow-hidden">{children}</div>
+    <div className="h-full w-full flex-shrink-0 overflow-clip" onFocus={onFocus}>
+      {children}
+    </div>
   );
 }

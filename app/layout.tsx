@@ -4,7 +4,6 @@ import "./globals.css";
 import dynamic from "next/dynamic";
 import { ClickSoundProvider } from "@/components/ClickSoundProvider";
 import { SmoothScroll } from "@/components/SmoothScroll";
-import { MotionProvider } from "@/components/motion/MotionProvider";
 import { GnLoader } from "@/components/gn/gn-loader";
 import { cn } from "@/lib/utils";
 
@@ -59,13 +58,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
-        <MotionProvider>
-          <Sidebar />
-          <div className="flex min-h-full flex-col">
-            <main id="main" className="flex-1">{children}</main>
-            <Footer />
-          </div>
-        </MotionProvider>
+        <Sidebar />
+        <div className="flex min-h-full flex-col">
+          <main id="main" className="flex-1">{children}</main>
+          <Footer />
+        </div>
         <ClickSoundProvider />
       </body>
     </html>

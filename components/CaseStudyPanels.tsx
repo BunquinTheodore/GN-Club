@@ -1,15 +1,11 @@
-"use client";
-
-import { useRef, useState } from "react";
 import Link from "next/link";
-import { animate, m, useReducedMotion } from "framer-motion";
 import { ArrowLeft } from "lucide-react";
 import type { CaseStudy } from "@/lib/portfolio";
 import { getMedia } from "@/lib/media";
+import { CountUpValue } from "@/components/CountUpValue";
 import { DuotoneImage } from "@/components/DuotoneImage";
 import { PersistentPanelBackground } from "@/components/PersistentPanelBackground";
 import { ScrollJackTrack, type ScrollJackPanel } from "@/components/ScrollJackTrack";
-import { PanelReveal } from "@/components/PanelReveal";
 import { EventPhotoPlaceholder } from "@/components/EventPhotoPlaceholder";
 
 type CaseStudyPanelsProps = {
@@ -72,46 +68,6 @@ function chunkGallery(slots: string[], size: number): string[][] {
   return chunks;
 }
 
-/**
- * Result value with a lightweight count-up: parses a leading numeric run
- * (allowing commas, e.g. "2,400") and animates it in once the tile scrolls
- * into view, preserving any surrounding text ("350+", "3 days"). Values
- * with no leading digits (e.g. "TBD", "Recurring") or that are clock
- * times ("11:00 AM to 7:00 PM") just render as-is.
- * Skips the animation under prefers-reduced-motion.
- */
-function StatValue({ value, className }: { value: string; className?: string }) {
-  const match = value.match(/^([\d,]+)(?![\d:])(.*)$/);
-  const reducedMotion = useReducedMotion();
-  const [display, setDisplay] = useState(reducedMotion || !match ? value : `0${match[2]}`);
-  const animated = useRef(false);
-
-  if (!match) {
-    return <p className={className}>{value}</p>;
-  }
-
-  const target = parseInt(match[1].replace(/,/g, ""), 10);
-  const suffix = match[2];
-
-  return (
-    <m.p
-      className={className}
-      onViewportEnter={() => {
-        if (animated.current || reducedMotion) return;
-        animated.current = true;
-        animate(0, target, {
-          duration: 1.4,
-          ease: [0.16, 1, 0.3, 1],
-          onUpdate: (v) => setDisplay(`${Math.round(v).toLocaleString()}${suffix}`),
-        });
-      }}
-      viewport={{ once: true, margin: "0px" }}
-    >
-      {display}
-    </m.p>
-  );
-}
-
 export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
   const { slot } = caseStudy;
   const panels: ScrollJackPanel[] = [
@@ -125,12 +81,12 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
               tiles sitting on top of it. This darkens specifically behind
               the text/stat column without further flattening the photo
               itself. */}
-          <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink" />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/55 via-ink/25 to-ink/55" />
           <div className="relative mx-auto w-full max-w-6xl">
-            <PanelReveal>
+            <div className="gn-wake [--wake:0.22s]">
               <Link
                 href="/work"
-                className="inline-flex items-center gap-1.5 text-sm text-fog-dim transition-colors hover:text-lime"
+                className="-my-3 inline-flex items-center gap-1.5 rounded-sm py-3 text-sm text-fog-dim transition-colors hover:text-lime active:text-lime"
               >
                 <ArrowLeft className="h-3.5 w-3.5" />
                 Back to work
@@ -143,26 +99,16 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
               </div>
               <h1 className="mt-3 text-balance font-display text-4xl leading-[1.05] tracking-tight text-fog sm:text-5xl">{caseStudy.title}</h1>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-fog-dim">{caseStudy.description}</p>
-            </PanelReveal>
+            </div>
 
-            <PanelReveal delay={0.08} className="mt-8">
-              <div className="grid gap-4 sm:grid-cols-3 sm:gap-6">
-                {caseStudy.results.map((result, i) => (
-                  <m.div
-                    key={result.label}
-                    initial={{ opacity: 0, scale: 0.92, y: 10 }}
-                    whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                    viewport={{ once: true, margin: "0px" }}
-                    transition={{ duration: 0.5, delay: i * 0.1, ease: [0.16, 1, 0.3, 1] }}
-                  >
-                    <div>
-                      <StatValue value={result.value} className="text-lime font-display text-3xl tabular-nums" />
-                      <p className="mt-1 text-sm text-fog-dim">{result.label}</p>
-                    </div>
-                  </m.div>
-                ))}
-              </div>
-            </PanelReveal>
+            <div className="gn-wake mt-8 grid gap-4 [--wake:0.12s] sm:grid-cols-3 sm:gap-6">
+              {caseStudy.results.map((result) => (
+                <div key={result.label}>
+                  <CountUpValue value={result.value} className="block text-lime font-display text-3xl" />
+                  <p className="mt-1 text-sm text-fog-dim">{result.label}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
       ),
@@ -182,25 +128,23 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
           <div className="absolute inset-0 bg-ink/55" />
           <div className="relative mx-auto w-full max-w-7xl">
             <div className="grid gap-x-16 gap-y-10 md:grid-cols-2">
-              <PanelReveal>
+              <div>
                 <h2 className="font-display text-xl tracking-tight text-fog sm:text-2xl">The challenge</h2>
                 <p className="mt-3 text-base leading-relaxed text-fog-dim sm:text-lg">{caseStudy.challenge}</p>
-              </PanelReveal>
-              <PanelReveal delay={0.08}>
+              </div>
+              <div>
                 <h2 className="font-display text-xl tracking-tight text-fog sm:text-2xl">Our approach</h2>
                 <p className="mt-3 text-base leading-relaxed text-fog-dim sm:text-lg">{caseStudy.approach}</p>
-              </PanelReveal>
+              </div>
             </div>
             {/* No gallery panel exists without confirmed photos (see
                 chunkGallery below), so say so honestly here instead of
                 ending the track with no sign of imagery at all. Kept to a
                 short strip so this panel still fits one viewport. */}
             {caseStudy.gallery.length === 0 && (
-              <PanelReveal delay={0.16} className="mt-10">
-                <div className="relative h-24 overflow-hidden rounded-2xl border border-glass-border sm:h-28">
-                  <EventPhotoPlaceholder size="sm" tag={caseStudy.tag} />
-                </div>
-              </PanelReveal>
+              <div className="relative mt-10 h-24 overflow-hidden rounded-2xl border border-glass-border sm:h-28">
+                <EventPhotoPlaceholder size="sm" tag={caseStudy.tag} />
+              </div>
             )}
           </div>
         </section>
@@ -230,43 +174,37 @@ export function CaseStudyPanels({ caseStudy }: CaseStudyPanelsProps) {
               the cut into the gallery doesn't read as a different page. */}
           <div className="absolute inset-0 bg-ink/45" />
           <div className="relative mx-auto w-full max-w-7xl">
-            <PanelReveal>
-              <h2 className="font-display text-xl tracking-tight text-fog sm:text-2xl">
-                Gallery
-              </h2>
-              <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
-                {slots.map((slot, i) => {
-                  const globalIndex = chunkIndex * GALLERY_ROW_SIZE + i;
-                  return (
-                    <div
-                      key={`${slot}-${globalIndex}`}
-                      // These tiles hold designed marketing graphics (headings,
-                      // badges, QR codes) rather than photography, so any crop
-                      // risks slicing off text. The Mazal set's source files are
-                      // all a uniform 940x788 canvas — aspect-[235/197] matches
-                      // that exactly (940/788 reduced), so object-cover below
-                      // scales without cropping instead of forcing a mismatched
-                      // 4:3 box. Other case studies' galleries are real event
-                      // photography, art-directed to crop via `positions`
-                      // above, so they keep the original 4:3 tile.
-                      className={
-                        slot.startsWith("mazal.")
-                          ? "group relative aspect-[235/197] overflow-hidden rounded-2xl border border-glass-border transition-colors duration-300 hover:border-lime/40"
-                          : "group relative aspect-[4/3] overflow-hidden rounded-2xl border border-glass-border transition-colors duration-300 hover:border-lime/40"
-                      }
-                    >
-                      <div className="absolute inset-0 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.03]">
-                        <DuotoneImage
-                          src={getMedia(slot)}
-                          alt={`${caseStudy.title} photo ${globalIndex + 1}`}
-                          position={positions[slot]}
-                        />
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </PanelReveal>
+            <h2 className="font-display text-xl tracking-tight text-fog sm:text-2xl">
+              Gallery
+            </h2>
+            <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 md:grid-cols-3 md:gap-4">
+              {slots.map((slot, i) => {
+                const globalIndex = chunkIndex * GALLERY_ROW_SIZE + i;
+                return (
+                  <div
+                    key={`${slot}-${globalIndex}`}
+                    // These tiles hold designed marketing graphics (headings,
+                    // badges, QR codes) rather than photography, so any crop
+                    // risks slicing off text. The Mazal set's source files are
+                    // all a uniform 940x788 canvas — aspect-[235/197] matches
+                    // that exactly (940/788 reduced), so object-cover below
+                    // scales without cropping instead of forcing a mismatched
+                    // 4:3 box. Other case studies' galleries are real event
+                    // photography, art-directed to crop via `positions`
+                    // above, so they keep the original 4:3 tile.
+                    className={`relative overflow-hidden rounded-2xl border border-glass-border ${
+                      slot.startsWith("mazal.") ? "aspect-[235/197]" : "aspect-[4/3]"
+                    }`}
+                  >
+                    <DuotoneImage
+                      src={getMedia(slot)}
+                      alt={`${caseStudy.title} photo ${globalIndex + 1}`}
+                      position={positions[slot]}
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </section>
       ),

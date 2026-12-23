@@ -1,31 +1,52 @@
 "use client";
 
-import { testimonials } from "@/lib/testimonials";
-import { QuoteCard } from "./Testimonials";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselPrevious,
-  CarouselNext,
-} from "@/components/ui/carousel";
+import { useRef, type ReactNode } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-// Split out of Testimonials.tsx so embla-carousel can be dynamically
-// imported (this component is only ever mounted on md:hidden viewports).
-export function TestimonialCarousel({ testimonials: items }: { testimonials: typeof testimonials }) {
+/**
+ * Swipeable row of quotes for phones. The swipe is the browser's own (scroll snap), so the quotes are
+ * in the page's HTML and work without JavaScript. The two buttons go round at either end.
+ */
+export function TestimonialCarousel({ children, className = "" }: { children: ReactNode; className?: string }) {
+  const row = useRef<HTMLUListElement>(null);
+
+  function turn(direction: 1 | -1) {
+    const node = row.current;
+    if (!node?.firstElementChild) return;
+    const slide = node.firstElementChild.clientWidth;
+    const end = node.scrollWidth - node.clientWidth;
+    const wanted = node.scrollLeft + direction * slide;
+    const left = wanted > end + slide / 2 ? 0 : wanted < -slide / 2 ? end : wanted;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollTo({ left, behavior: still ? "auto" : "smooth" });
+  }
+
   return (
-    <Carousel opts={{ align: "start", loop: true }} className="w-full">
-      <CarouselContent>
-        {items.map((t) => (
-          <CarouselItem key={t.name} className="basis-[88%]">
-            <QuoteCard t={t} />
-          </CarouselItem>
-        ))}
-      </CarouselContent>
+    <div role="group" aria-roledescription="carousel" className={className}>
+      <ul ref={row} className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain">
+        {children}
+      </ul>
       <div className="mt-6 flex justify-center gap-3">
-        <CarouselPrevious className="static h-10 w-10 translate-x-0 translate-y-0" />
-        <CarouselNext className="static h-10 w-10 translate-x-0 translate-y-0" />
+        <TurnButton label="Previous slide" onClick={() => turn(-1)}>
+          <ChevronLeft className="size-4" aria-hidden />
+        </TurnButton>
+        <TurnButton label="Next slide" onClick={() => turn(1)}>
+          <ChevronRight className="size-4" aria-hidden />
+        </TurnButton>
       </div>
-    </Carousel>
+    </div>
+  );
+}
+
+function TurnButton({ label, onClick, children }: { label: string; onClick: () => void; children: ReactNode }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      onClick={onClick}
+      className="flex size-11 items-center justify-center rounded-full border border-glass-border text-fog transition-[background-color,scale] duration-150 hover:bg-glass-strong active:scale-95"
+    >
+      {children}
+    </button>
   );
 }

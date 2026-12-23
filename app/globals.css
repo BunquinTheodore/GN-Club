@@ -140,10 +140,10 @@ body {
   border: 1px solid var(--glass-border);
 }
 
-/* Continuous left-to-right marquee track — the track's own content is
-   duplicated by the caller so translating exactly -50% loops seamlessly.
-   Reduced-motion users get this frozen via the existing global override
-   below (animation-duration forced to ~0). */
+/* Endless strip (components/Marquee.tsx): two copies of the same content side by side, so moving the
+   pair by exactly one copy loops without a seam. A copy is never narrower than the strip, or wide
+   screens would see an empty end. It rests while it is off screen, under the pointer and while
+   something in it has focus. */
 @keyframes marquee-x {
   from {
     transform: translateX(-50%);
@@ -152,12 +152,33 @@ body {
     transform: translateX(0);
   }
 }
-.animate-marquee-x {
+.gn-marquee {
+  container-type: inline-size;
+}
+.gn-marquee-track {
   animation: marquee-x 32s linear infinite;
 }
-.animate-marquee-x:hover,
-.animate-marquee-x:focus-within {
+.gn-marquee-track > * {
+  min-width: 100cqw;
+  justify-content: space-around;
+}
+.gn-marquee[data-resting] > .gn-marquee-track,
+.gn-marquee-track:hover,
+.gn-marquee-track:focus-within {
   animation-play-state: paused;
+}
+
+/* Standing still, everything past the edge would be out of reach, so the strip scrolls by hand. */
+@media (prefers-reduced-motion: reduce) {
+  .gn-marquee {
+    overflow-x: auto;
+  }
+  .gn-marquee-track {
+    animation: none;
+  }
+  .gn-marquee-track > [aria-hidden="true"] {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -180,17 +201,6 @@ body {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-/* Reveal/PanelReveal/CTASection's scroll-triggered entrances are gated on
-   a live IntersectionObserver (whileInView) firing, which never happens
-   when the page is rendered for print/PDF export rather than scrolled —
-   force every .reveal-el visible in that context. */
-@media print {
-  .reveal-el {
-    opacity: 1 !important;
-    transform: none !important;
-  }
 }
 
 /* Custom scrollbar — thin, ink track, a subtle lime-tinted thumb. Applied
@@ -291,6 +301,15 @@ html {
     outline: 2px solid var(--lime);
     outline-offset: 3px;
   }
+
+  /* Without JavaScript the closed answers in the FAQ would have no way to open. In this layer, because
+     Tailwind hides [hidden] from here with !important. */
+  @media (scripting: none) {
+    [data-slot="accordion-content"][hidden] {
+      display: block !important;
+      animation: none !important;
+    }
+  }
 }
 /* Type system. Titles: Josefin Sans 300, all caps via CSS. UI text: Poppins.
    Everything else inherits Manrope from body. These rules are unlayered on
@@ -321,42 +340,21 @@ a[class*="rounded-full"],
   font-family: var(--font-poppins), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Eager version of <PanelReveal>: the same fade, slide and 0.97 scale-up, as a CSS animation. */
-@keyframes gn-reveal-in {
-  from {
-    opacity: 0;
-    transform: translate(var(--gn-x, 0), var(--gn-y, 16px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
+/* ---------- Motion ----------
+   One idea runs through the site: the curtain. The loading screen lifts off the first page, and every
+   photo after it is uncovered the same way. Text never waits for an animation. */
 
-.gn-reveal-in {
-  animation: gn-reveal-in 0.5s cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .gn-reveal-in {
-    animation: none;
-  }
-}
-
-/* Route change fade: opacity 0 -> 1 with an 8px rise, 0.35s, running from first paint (see app/template.tsx). */
+/* A page opened from a link comes up quickly. The first page has the loading screen for this
+   (app/template.tsx). */
 @keyframes gn-page-enter {
   from {
     opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
+    transform: translateY(6px);
   }
 }
 
 .gn-page-enter {
-  animation: gn-page-enter 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: gn-page-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* The first screen follows the loading screen up. Each block sits a little low and settles as the
@@ -375,17 +373,54 @@ a[class*="rounded-full"],
   animation: none;
 }
 
-/* The bright edge the curtain leaves by. */
+/* Photos (components/PhotoCurtain.tsx). ::before is the curtain and ::after its bright bottom edge.
+   data-curtain: "down" is covered, "line" has drawn the edge and waits for the download, "up" lifts. */
 @keyframes gn-photo-edge {
   from {
     scale: 0 1;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .gn-page-enter,
-  .gn-wake {
-    animation: none;
+@keyframes gn-photo-lift {
+  to {
+    translate: 0 -100%;
+  }
+}
+
+.gn-photo[data-curtain]::before,
+.gn-photo[data-curtain]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.gn-photo[data-curtain]::before {
+  background: var(--ink);
+}
+
+.gn-photo[data-curtain="line"]::after,
+.gn-photo[data-curtain="up"]::after {
+  border-bottom: 2px solid var(--lime);
+  transform-origin: left;
+  animation:
+    gn-photo-edge 0.14s ease-out both,
+    gn-photo-lift 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both paused;
+}
+
+.gn-photo[data-curtain="up"]::before {
+  animation: gn-photo-lift 0.34s cubic-bezier(0.6, 0, 0.15, 1) 0.14s both;
+}
+
+.gn-photo[data-curtain="up"]::after {
+  animation-play-state: running;
+}
+
+@media print {
+  .gn-photo::before,
+  .gn-photo::after {
+    display: none !important;
   }
 }
 
@@ -471,28 +506,45 @@ a[class*="rounded-full"],
   }
 }
 
-/* Hero entrance: fade and rise on the compositor, visible from first paint (no JS needed). */
-@keyframes gn-rise {
-  from {
-    opacity: 0;
-    transform: translateY(var(--gn-rise-y, 10px));
-  }
-  to {
-    opacity: 1;
-    transform: none;
+/* "Our story" on About: the tip of the line stays level with 70% of the window while the years scroll
+   past it, and each dot lights up as the tip reaches it. Without support, the finished line. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .gn-story {
+      view-timeline: --gn-story block;
+      view-timeline-inset: auto 30%;
+    }
+    .gn-story-line {
+      animation: gn-story-line linear both;
+      animation-timeline: --gn-story;
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
+    .gn-story-dot {
+      animation: gn-story-dot linear both;
+      animation-timeline: view(block auto 30%);
+      animation-range: entry-crossing 0% entry-crossing 100%;
+    }
   }
 }
 
-.gn-rise {
-  animation: gn-rise var(--gn-rise-d, 0.5s) cubic-bezier(0.16, 1, 0.3, 1) var(--gn-delay, 0s) both;
+@keyframes gn-story-line {
+  from {
+    scale: 1 0;
+  }
+}
+
+@keyframes gn-story-dot {
+  from {
+    background-color: #33373b;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .gn-rise {
+  .gn-page-enter,
+  .gn-wake {
     animation: none;
   }
 }
-
 
 /* Liquid metal overlay (components/ui/MetalRing.tsx): only the ring is wanted,
    the button underneath supplies the face and takes the clicks. */
@@ -571,6 +623,10 @@ a[class*="rounded-full"],
   .gn-step-arrow {
     animation: gn-step-arrow 6s ease-in-out infinite both;
     animation-delay: calc(var(--step) * 1.5s + 0.55s + var(--k) * 0.22s);
+  }
+
+  [data-resting] :is(.gn-step-node, .gn-step-arrow) {
+    animation-play-state: paused;
   }
 }
 

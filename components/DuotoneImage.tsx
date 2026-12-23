@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { NearViewport } from "./NearViewport";
+import { PhotoCurtain } from "./PhotoCurtain";
 
 type DuotoneImageProps = {
   src: string;
@@ -51,9 +52,9 @@ export function DuotoneImage({ src, alt, className = "", priority, sizes, positi
   );
 
   return (
-    <div className={`absolute inset-0 overflow-hidden bg-ink ${className}`}>
+    <PhotoCurtain photo={src} className={className}>
       {/* Priority images load straight away; everything else waits until it is near the viewport. */}
       {priority ? photo : <NearViewport>{photo}</NearViewport>}
-    </div>
+    </PhotoCurtain>
   );
 }
