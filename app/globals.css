@@ -449,6 +449,19 @@ a[class*="rounded-full"],
   transition: filter 200ms;
 }
 
+/* A press gives a little and comes back. The ring lies on top of the button, so they move as one. */
+.metal-ring {
+  transition: scale 0.12s ease-out;
+}
+
+.metal-ring:has(> :active:not(:disabled)) {
+  scale: 0.97;
+}
+
+.metal-ring > :active {
+  translate: none;
+}
+
 .metal-ring > .bg-lime:hover {
   filter: brightness(1.07);
 }
@@ -511,39 +524,107 @@ a[class*="rounded-full"],
   border-color: transparent;
 }
 
-/* GN shared mobile menu: the same motion on every GN site (GN Academy's mobile nav is the reference).
+/* Sidebar (components/Sidebar.tsx): one marker for the whole nav. Until the script has placed it, the
+   current link draws the same bar itself. */
+.gn-nav-marker,
+.gn-nav:not(:has(> .gn-nav-marker[data-on])) a[aria-current]::before {
+  content: "";
+  position: absolute;
+  top: calc(50% - 0.5rem);
+  left: 0;
+  width: 2px;
+  height: 1rem;
+  background: var(--lime);
+}
+
+.gn-nav a[data-level="sub"]::before {
+  left: 1rem !important;
+}
+
+.gn-nav-marker {
+  top: -0.5rem;
+  opacity: 0;
+  scale: 1 0;
+  transition: opacity 0.15s ease-out, scale 0.2s ease-out;
+}
+
+.gn-nav-marker[data-on="true"] {
+  opacity: 1;
+  scale: 1 1;
+}
+
+.gn-nav-marker[data-slide="true"] {
+  transition: opacity 0.15s ease-out, scale 0.2s ease-out, translate 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.gn-sub {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows 0.24s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.24s;
+}
+
+.gn-sub[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.gn-sub > * {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* GN shared mobile menu. Same pieces as on every GN site (GN Academy's mobile nav is the reference), with
+   shorter times here: the links have to be there when the thumb is.
    .gn-burger: three lines that morph into an X while its button has aria-expanded="true".
    .gn-sheet: panel that unfolds (data-open="true"); its grandchild is capped to the screen and scrolls on short phones.
-   .gn-sheet-item: links that fade and slide in one after another (set --i to the item index). */
+   .gn-sheet-item: links that fade and slide in one after another (set --i to the item index).
+   .gn-sheet-backdrop: turns the page behind the menu down, and takes the tap that closes it. */
 .gn-burger { position: relative; display: block; width: 1.25rem; height: 0.875rem; }
 .gn-burger > span {
   position: absolute; left: 0; top: 0; width: 100%; height: 2px; border-radius: 999px; background: currentColor;
-  transition: top 0.3s cubic-bezier(0.22, 1, 0.36, 1), transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+  transition: translate 0.2s cubic-bezier(0.22, 1, 0.36, 1), rotate 0.2s cubic-bezier(0.22, 1, 0.36, 1), scale 0.15s ease, opacity 0.15s ease;
 }
 .gn-burger > span:nth-child(2) { top: 6px; }
 .gn-burger > span:nth-child(3) { top: 12px; }
-[aria-expanded="true"] > .gn-burger > span:nth-child(1) { top: 6px; transform: rotate(45deg); }
-[aria-expanded="true"] > .gn-burger > span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-[aria-expanded="true"] > .gn-burger > span:nth-child(3) { top: 6px; transform: rotate(-45deg); }
-.gn-burger-btn { transition: scale 0.2s ease, background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease; }
+[aria-expanded="true"] > .gn-burger > span:nth-child(1) { translate: 0 6px; rotate: 45deg; }
+[aria-expanded="true"] > .gn-burger > span:nth-child(2) { opacity: 0; scale: 0 1; }
+[aria-expanded="true"] > .gn-burger > span:nth-child(3) { translate: 0 -6px; rotate: -45deg; }
+.gn-burger-btn { transition: scale 0.12s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease; }
 .gn-burger-btn:active { scale: 0.9; }
 .gn-sheet {
   display: grid; grid-template-rows: 0fr; visibility: hidden;
-  transition: grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s linear 0.4s;
+  transition: grid-template-rows 0.18s cubic-bezier(0.4, 0, 0.6, 1), visibility 0s linear 0.18s;
 }
-.gn-sheet[data-open="true"] { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.gn-sheet[data-open="true"] {
+  grid-template-rows: 1fr; visibility: visible;
+  transition: grid-template-rows 0.28s cubic-bezier(0.22, 1, 0.36, 1), visibility 0s;
+}
 .gn-sheet > * { min-height: 0; overflow: hidden; }
 /* The cap sits one level in, so no scrollbar flashes while the outer row unfolds. */
 .gn-sheet > * > * { max-height: calc(100svh - var(--gn-sheet-top, 4rem)); overflow-y: auto; overscroll-behavior: contain; }
 .gn-sheet-item {
-  opacity: 0; translate: -0.75rem 0;
-  transition: opacity 0.3s ease, translate 0.3s cubic-bezier(0.22, 1, 0.36, 1), scale 0.15s ease, color 0.2s ease, background-color 0.2s ease;
+  opacity: 0; translate: -0.5rem 0;
+  transition: opacity 0.12s ease, translate 0.12s ease, color 0.15s ease;
 }
 .gn-sheet[data-open="true"] .gn-sheet-item {
   opacity: 1; translate: 0 0;
-  transition-delay: calc(80ms + var(--i, 0) * 60ms), calc(80ms + var(--i, 0) * 60ms), 0s, 0s, 0s;
+  transition: opacity 0.2s ease-out calc(30ms + var(--i, 0) * 25ms), translate 0.24s cubic-bezier(0.22, 1, 0.36, 1) calc(30ms + var(--i, 0) * 25ms), color 0.15s ease;
 }
-.gn-sheet-item:active { scale: 0.98; }
+.gn-sheet-backdrop {
+  position: fixed; inset: 0; z-index: -1; background: rgb(8 9 10 / 0.7); opacity: 0; visibility: hidden; touch-action: none;
+  transition: opacity 0.18s ease-out, visibility 0s linear 0.18s;
+}
+.gn-sheet-backdrop[data-open="true"] { opacity: 1; visibility: visible; transition: opacity 0.2s ease-out, visibility 0s; }
+/* Without JavaScript nothing could open the menu, so it stands open at the top of the page and scrolls
+   away with it. */
+@media (scripting: none) {
+  header:has(> .gn-sheet) { position: static; }
+  .gn-sheet { grid-template-rows: 1fr; visibility: visible; }
+  .gn-sheet-item { opacity: 1; translate: none; }
+  .gn-burger-btn { display: none; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .gn-burger > span, .gn-burger-btn, .gn-sheet, .gn-sheet-item { transition: none !important; }
+  .gn-burger > span, .gn-burger-btn, .gn-sheet, .gn-sheet-item, .gn-sheet-backdrop { transition: none !important; }
 }
