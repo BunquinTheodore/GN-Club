@@ -47,7 +47,7 @@ it("sends the message with the token that was collected when the visitor started
   const response = await form.contactFetch("/api/contact", init);
   assert.equal(response.status, 200);
   assert.deepEqual(calls.map(({ url, post, at }) => [url, post, at]), [["/api/contact", false, 0], ["/api/contact", true, 20_000]]);
-  assert.deepEqual(sent()[0].body, { name: "Ana", token: "token-1", website: "" });
+  assert.deepEqual(sent()[0].body, { name: "Ana", token: "token-1", website: "", failures: 0 });
 });
 
 it("waits until the token is old enough for the server", async () => {
@@ -82,6 +82,18 @@ it("does not keep trying, and hands any other answer to the form", async () => {
   await tick(3_500);
   assert.equal((await limited).status, 429);
   assert.equal(sent().length, 3);
+});
+
+it("tells the server when sending failed before, so that the next try can go through", async () => {
+  answers = [502, 403, 502, 200];
+  for (const failures of [0, 1, 2]) {
+    form.prepareToken();
+    await tick(10_000);
+    const response = form.contactFetch("/api/contact", init);
+    await tick(3_500);
+    await response;
+    assert.equal(sent().at(-1).body.failures, failures);
+  }
 });
 
 it("uses a new token for every message", async () => {

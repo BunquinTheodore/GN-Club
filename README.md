@@ -109,7 +109,7 @@ No custom port is configured anywhere in the repo (`package.json`, `next.config.
 
 **Limits**
 - One network: five messages in ten minutes. Everyone together: thirty in ten minutes. This count lives in the memory of one server, so it is there to stop a burst.
-- One network: twenty emails a day, on all servers together. Resend keeps this count for us (idempotency keys).
+- One network: at most twenty emails a day, on all servers together. Resend keeps this count for us (idempotency keys).
 - To stop a flood before it reaches the site, add a firewall rule in Vercel: the project > Firewall > Configure > New Rule. If `Request Path` `Equals` `/api/contact`, then `Rate Limit`, `Fixed Window`, 600 seconds, 20 requests, key `IP Address`, action `Too Many Requests (429)`. Save, then Review Changes > Publish.
 
 **What a page may load** is listed by host in `next.config.ts`. A new embed, video host or analytics script has to be added there first; `npm test` says what is missing.

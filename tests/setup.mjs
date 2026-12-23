@@ -38,7 +38,8 @@ globalThis.fetch = (input, init) => {
 
 /**
  * A local stand-in for Resend, following its documentation on idempotency keys: the same key with the same email gives the
- * first answer again and sends nothing, the same key with another email is refused. Set `mode` to make it fail.
+ * first answer again and sends nothing, the same key with another email is refused. Set `mode` to make it fail. Whether a
+ * failed request uses up its key is not documented, so here it does, which is the harder case.
  */
 export async function startEmailService() {
   const service = { sent: [], calls: 0, mode: "ok", keys: new Map() };
@@ -48,16 +49,16 @@ export async function startEmailService() {
     service.calls++;
     const answer = (status, content) => response.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(content));
     if (service.mode === "silent") return;
-    if (service.mode !== "ok") return answer(500, { statusCode: 500, name: service.mode, message: "Detail that stays on the server" });
 
     const key = request.headers["idempotency-key"];
     const known = service.keys.get(key);
     if (known && known.body !== body) return answer(409, { statusCode: 409, name: "invalid_idempotent_request", message: "Key in use" });
-    if (known) return answer(200, { id: known.id });
-    const id = `email-${service.sent.length + 1}`;
-    if (key) service.keys.set(key, { body, id });
-    service.sent.push({ ...JSON.parse(body), key, authorization: request.headers.authorization });
-    answer(200, { id });
+    if (known) return answer(...known.answer);
+    const failure = service.mode !== "ok" && { statusCode: 500, name: service.mode, message: "Detail that stays on the server" };
+    const first = failure ? [500, failure] : [200, { id: `email-${service.sent.length + 1}` }];
+    if (key) service.keys.set(key, { body, answer: first });
+    if (!failure) service.sent.push({ ...JSON.parse(body), key, authorization: request.headers.authorization });
+    answer(...first);
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   process.env.RESEND_BASE_URL = `http://127.0.0.1:${server.address().port}`;

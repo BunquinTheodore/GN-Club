@@ -9,6 +9,7 @@ const TEAM_INBOX = site.contact.email;
 const TEN_MINUTES = 10 * 60 * 1000;
 const DAY = 24 * 60 * 60 * 1000;
 const EMAILS_PER_DAY = 20;
+const MAX_TRIES = 8;
 const SEND_TIMEOUT_MS = 8_000;
 
 // Every visitor gets a token of their own.
@@ -38,17 +39,22 @@ type Email = ReturnType<typeof inquiryEmail>;
  *
  * Resend does the counting, because our own memory does not reach across servers: it accepts one email for each
  * idempotency key and remembers the key for a day. A network has EMAILS_PER_DAY keys a day, so once those are used no
- * server can send more for it. The email picks its first key, which is why a repeat ends up at the same one.
+ * server can send more for it. Every email tries the keys in an order of its own: a repeat ends up at the same key, and
+ * people who share a connection rarely get in each other's way while there are keys left.
+ *
+ * `failures` is how often the form was told that sending failed. Resend does not say whether a failed request uses up its
+ * key, so the next try gets another order.
  */
-async function deliver(apiKey: string, network: string | null, email: Email): Promise<"sent" | "full" | "failed"> {
+async function deliver(apiKey: string, network: string | null, email: Email, failures: number): Promise<"sent" | "full" | "failed"> {
   const resend = new Resend(apiKey);
   const from = process.env.RESEND_FROM?.trim() || "GN Club Website <onboarding@resend.dev>";
   const signal = AbortSignal.timeout(SEND_TIMEOUT_MS);
   const today = Math.floor(Date.now() / DAY);
-  const first = createHash("sha256").update(JSON.stringify(email)).digest().readUInt32BE();
+  // The order comes from a fingerprint, one of its 32 bytes for each slot.
+  const fingerprint = createHash("sha256").update(JSON.stringify([email, failures])).digest();
+  const slots = [...Array(EMAILS_PER_DAY).keys()].sort((a, b) => fingerprint[a] - fingerprint[b]);
 
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const slot = (first + attempt * 7) % EMAILS_PER_DAY;
+  for (const slot of slots.slice(0, MAX_TRIES)) {
     const idempotencyKey = network ? sign(apiKey, "daily slot", `${network} ${today} ${slot}`) : randomUUID();
     const options = { idempotencyKey, signal };
     const { error } = await resend.emails.send({ from, to: TEAM_INBOX, ...email }, options);
@@ -101,7 +107,8 @@ export async function POST(request: Request) {
   if (!take([`token ${tokenId}`, 1, TOKEN_MAX_AGE_MS])) return reject("Please try again", 403);
   if (!take([`messages ${network}`, 5, TEN_MINUTES], ["messages from everyone", 30, TEN_MINUTES])) return tooMany(TEN_MINUTES);
 
-  const result = await deliver(apiKey, network, inquiryEmail(inquiry));
+  const failures = typeof payload.failures === "number" ? payload.failures : 0;
+  const result = await deliver(apiKey, network, inquiryEmail(inquiry), failures);
   if (result === "full") return tooMany(DAY - (Date.now() % DAY));
   return result === "sent" ? answer({ ok: true }) : reject("Failed to send message", 502);
 }

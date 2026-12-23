@@ -290,8 +290,8 @@ describe("how often", () => {
   it("holds across servers: one address reaches the inbox at most twenty times a day", async () => {
     const ip = "198.51.100.10";
     for (let n = 0; n < 60; n++) await send(inquiry(n), { ip, on: await startServer() });
-    assert.ok(service.sent.length > 10 && service.sent.length <= 20, `${service.sent.length} arrived`);
-    assert.ok(service.calls <= 60 * 4);
+    assert.ok(service.sent.length >= 18 && service.sent.length <= 20, `${service.sent.length} arrived`);
+    assert.ok(service.calls <= 60 * 8);
     const refused = await send(inquiry(61), { ip, on: await startServer() });
     if (refused.status !== 200) assert.equal(refused.status, 429);
 
@@ -300,6 +300,15 @@ describe("how often", () => {
     mock.timers.tick(24 * 60 * 60 * 1000);
     assert.equal((await send(inquiry(63), { ip, on: await startServer() })).status, 200, "and so can they, the next day");
     assert.equal(service.sent.length, before + 2);
+  });
+
+  it("lets everybody through on a busy shared connection until most of the twenty are used", async () => {
+    for (let place = 1; place <= 6; place++) {
+      for (let n = 1; n <= 12; n++) {
+        const { status } = await send(inquiry(place * 100 + n), { ip: `198.51.100.${100 + place}`, on: await startServer() });
+        assert.equal(status, 200, `message ${n} from connection ${place}`);
+      }
+    }
   });
 
   it("delivers the same message once, however often it is sent", async () => {
@@ -327,6 +336,23 @@ it("a message with the hidden field filled in is not sent", async () => {
 });
 
 describe("when something is wrong on our side", () => {
+  it("still takes the message when the visitor tries again", async () => {
+    const log = mock.method(console, "error", () => {});
+    const ip = newVisitor();
+    service.mode = "internal_server_error";
+    assert.equal((await send({ failures: 0 }, { ip })).status, 502);
+    service.mode = "ok";
+    assert.equal((await send({ failures: 1 }, { ip })).status, 200);
+    assert.equal(service.sent.length, 1);
+    log.mock.restore();
+  });
+
+  it("does not trip over an odd count of earlier failures", async () => {
+    for (const failures of ["1", null, {}, "[".repeat(9_000) + "]".repeat(9_000), JSON.parse("[".repeat(9_000) + "]".repeat(9_000))]) {
+      assert.equal((await send({ failures })).status, 200);
+    }
+  });
+
   it("says so without details, and never logs what the visitor typed", async () => {
     const log = mock.method(console, "error", () => {});
     try {

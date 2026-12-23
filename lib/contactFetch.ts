@@ -5,6 +5,8 @@
 const TOKEN_READY_MS = 3_200;
 
 let token: Promise<{ value?: string; readyAt: number }> | null = null;
+/** How often the server said it could not send a message from this page (see deliver() in app/api/contact/route.ts). */
+let failures = 0;
 
 async function loadToken() {
   const response = await fetch("/api/contact", { cache: "no-store", signal: AbortSignal.timeout(10_000) });
@@ -29,11 +31,13 @@ async function send(url: string, init: RequestInit & { body: string }) {
   const wait = readyAt - performance.now();
   if (wait > 0) await new Promise((resolve) => setTimeout(resolve, wait));
   const website = document.querySelector<HTMLInputElement>('input[name="website"]')?.value;
-  return fetch(url, { ...init, body: JSON.stringify({ ...JSON.parse(init.body), token: value, website }) });
+  return fetch(url, { ...init, body: JSON.stringify({ ...JSON.parse(init.body), token: value, website, failures }) });
 }
 
 export async function contactFetch(url: string, init: RequestInit & { body: string }) {
-  const response = await send(url, init);
+  let response = await send(url, init);
   // The token can be too old when the page was open for hours. A new one settles that without bothering the visitor.
-  return response.status === 403 ? send(url, init) : response;
+  if (response.status === 403) response = await send(url, init);
+  if (response.status === 502) failures++;
+  return response;
 }
