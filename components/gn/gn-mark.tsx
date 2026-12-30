@@ -11,5 +11,5 @@ interface GnMarkProps {
 
 /** The original GN Club logo, with the large "CLUB". The same component ships on all five GN sites; only the file and the name differ. */
 export function GnMark({ alt = "GN Club", className = "", priority = false }: GnMarkProps) {
-  return <Image src="/brand/gn-club-original.png" alt={alt} width={374} height={266} priority={priority} className={`gn-mark ${className}`} />;
+  return <Image src="/brand/gn-club-original-2.png" alt={alt} width={374} height={266} priority={priority} unoptimized className={`gn-mark ${className}`} />;
 }
