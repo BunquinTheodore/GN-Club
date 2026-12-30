@@ -60,7 +60,7 @@ There is no `/404`, `/privacy`, or `/terms` page (Next's default not-found is us
 ## 5. What's missing / known gaps
 
 **Placeholder / unfinished content (explicitly flagged in code comments)**
-- `lib/stats.ts:7` — the four homepage hero stats ("150+ Events produced," "40+ Brand partners," "3 Countries covered," "12 Years running") are explicitly commented as placeholder numbers, not confirmed GN Club figures, yet render as real, animated facts.
+- `lib/stats.ts:7` — the four homepage hero stats ("150+ Events produced," "40+ Brand partners," "7 Countries covered," "4 Years running") render as real, animated facts. The 7 countries and 4 years come from the owner; 150+ and 40+ are still unconfirmed placeholders.
 - `lib/portfolio.ts:16,44-48` — the "GN Club Lifestyle: Pickleball Edition" case study's `challenge`/`approach` fields read as unfinished ("Full case study write up in progress... A full breakdown of the production scope is coming soon"), not final client copy.
 - `lib/team.ts:8` — team member roles are explicitly commented as "placeholder titles carried over from the previous roster."
 - `lib/faq.ts:7` — FAQ answers are explicitly commented as placeholder copy awaiting real pricing-and-policy answers.
@@ -148,7 +148,7 @@ Every background-image and background-color/gradient treatment on the site was r
 ### 2026-12-23: Photo curtain, contact form and phone menu
 
 - Photos open with the loading screen's own gesture, once each, in under half a second. The old fade-ups are gone: without JavaScript they hid two thirds of the home page.
-- The cover photo has the old GN Club logo printed into it. The current logo now sits exactly over it (`components/CoverPhoto.tsx`). A clean original of the photo would be better.
+- The cover photo has a low resolution GN Club logo printed into it. The sharp original logo sits exactly over it (`components/CoverPhoto.tsx`). A clean original of the photo would be better.
 - Contact form reports every state in place, keeps what was typed, and works down to small tablets.
 - One marker slides through the sidebar. The phone menu holds the page still and gives it back.
 - Pointing at a service or an event turns its neighbours down a little. The work preview no longer lets the page scroll behind it.

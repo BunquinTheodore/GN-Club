@@ -4,11 +4,11 @@ export type Stat = {
 };
 
 /**
- * Placeholder numbers — swap in GN Club's real figures whenever they're ready.
+ * Years and countries come from GN Club. Events and brand partners are still placeholders.
  */
 export const stats: Stat[] = [
   { value: "150+", label: "Events produced" },
   { value: "40+", label: "Brand partners" },
-  { value: "12", label: "Years running" },
-  { value: "3", label: "Countries covered" },
+  { value: "4", label: "Years running" },
+  { value: "7", label: "Countries covered" },
 ];

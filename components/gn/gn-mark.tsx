@@ -9,7 +9,7 @@ interface GnMarkProps {
   priority?: boolean;
 }
 
-/** The GN master logo. The same component ships on all five GN sites; only the file and the name differ. */
+/** The original GN Club logo, with the large "CLUB". The same component ships on all five GN sites; only the file and the name differ. */
 export function GnMark({ alt = "GN Club", className = "", priority = false }: GnMarkProps) {
-  return <Image src="/brand/gn-club.svg" alt={alt} width={1834} height={1345} priority={priority} className={`gn-mark ${className}`} />;
+  return <Image src="/brand/gn-club-original.png" alt={alt} width={374} height={266} priority={priority} className={`gn-mark ${className}`} />;
 }
