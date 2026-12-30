@@ -2,8 +2,8 @@ import "./gn-loader.css";
 
 /**
  * GN loading screen. The same component ships on GN Academy, Club, Labs, Media and Ventures; only WORD differs.
- * The artwork comes from the GN master logo (public/brand/gn-club.svg), so the loader, the header, the tab icon and
- * the link preview all show one and the same mark. Motion and timing live in gn-loader.css. No client JavaScript.
+ * The artwork comes from the GN master logo (public/brand/gn-club.svg), like the tab icon and the link preview.
+ * The GN Club header and cover show the original logo instead. Motion and timing live in gn-loader.css. No client JavaScript.
  *
  * Mount it once in the root layout, outside {children}: client-side navigation then never replays it.
  */

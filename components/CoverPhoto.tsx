@@ -10,9 +10,9 @@ type CoverPhotoProps = {
 };
 
 /**
- * The cover photo (public/hero-cover.jpg, 1640x518) has an older GN Club logo printed into its centre.
+ * The cover photo (public/hero-cover.jpg, 1640x518) has a low resolution GN Club logo printed into its centre.
  * The inner box always covers the frame at the photo's own ratio, so whatever is placed in it stays on
- * the same spot of the photo at every window size: here, the current logo exactly over the old one.
+ * the same spot of the photo at every window size: here, the sharp logo exactly over the printed one.
  * With a clean original of the photo this can go back to a plain <Image>.
  *
  * Fills its nearest positioned ancestor, which must have a height.
