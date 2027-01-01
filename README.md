@@ -4,6 +4,12 @@
 
 This is the public marketing website for **GN Club**, an event-activation and full-production company based in the Philippines that builds activations, conferences, product launches, livestreams, and community events for tech and Web3 brands, in the Philippines and globally. The site pitches GN Club's in-house, one-team production model (strategy, build, staffing, video, digital, and merch all run internally, not brokered out) to prospective enterprise/Web3 clients, and funnels them to a contact form. It is a single-brand site (not a multi-tenant or CMS-driven platform) — all content is currently hardcoded in TypeScript data files under `lib/`.
 
+This repo also contains a second, standalone site: **`studio/`** is the GN Club Studio subdomain
+(`proposal.gnclubs.events`) — a separate Next.js app and Vercel project (`gn-club-studio`) with its own
+copies of the content (`studio/lib/`) and photos (`studio/public/`), so edit both. It is styled after the Fabrica template. It deploys via the
+matrix in `.github/workflows/deploy.yml` (needs a `VERCEL_PROJECT_ID_STUDIO` repo variable and
+`RESEND_API_KEY` on the Vercel project). See `studio/README.md`.
+
 ## 2. Stack
 
 - **Framework**: Next.js `16.3.4` (App Router), React `19.2.8`, TypeScript `^5`.

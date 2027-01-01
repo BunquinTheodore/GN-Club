@@ -46,3 +46,7 @@ next-env.d.ts
 
 .vercel
 .env*.local
+
+# local AI-tool settings (per-machine, never shared)
+.claude/
+.codex/
