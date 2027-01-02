@@ -68,6 +68,15 @@
   transform: translateX(-50%);
 }
 
+/* The planking man floats at the top left, above the others. */
+.plank {
+  position: absolute;
+  top: 6%;
+  left: 0.3%;
+  width: min(24.5%, 60vh);
+  height: auto;
+}
+
 .say {
   padding: clamp(20px, 2vw, 34px) var(--gutter) clamp(32px, 3.4vw, 54px);
 }
@@ -136,6 +145,12 @@
     width: 101vw;
     transform: translateX(-50%);
   }
+
+  /* The logo fills the top of a phone, so he floats just under it. */
+  .plank {
+    top: 47%;
+    width: min(54%, 300px);
+  }
 }
 
 /* A phone on its side: the whole scene fits under the bar. */
@@ -163,6 +178,10 @@
   animation:
     rise 0.9s cubic-bezier(0.2, 1.2, 0.35, 1) backwards,
     breathe 3.6s 0.9s ease-in-out infinite;
+}
+
+.plank {
+  animation: bob 5.5s ease-in-out infinite;
 }
 
 .title {

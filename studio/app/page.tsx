@@ -4,6 +4,7 @@ import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Tape } from "@/components/Tape";
 import { Work } from "@/components/Work";
+import { Scribble } from "@/components/Scribble";
 import { SeenWith } from "@/components/SeenWith";
 import { Services } from "@/components/Services";
 import { LogoStrip, Why } from "@/components/Why";
@@ -24,6 +25,7 @@ export default function Home() {
         <Tape />
         <Statement />
         <Work />
+        <Scribble />
         <SeenWith />
         <Services />
         <Why />

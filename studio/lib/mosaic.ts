@@ -1,10 +1,13 @@
 /**
  * The hero's wall of event photos: rows of slanted tiles drift past in turn left and right, and now and then a tile flips
- * between a photo and its poster version.
+ * from an event picture to a person's reaction, or back.
  */
 
 /** Two sheets with the same event photos in the same order, as photos and as posters. */
 const SHEETS = { small: ["wall-photo-2-small", "wall-poster-2-small"], large: ["wall-photo-2", "wall-poster-2"] };
+/** The reaction faces a tile turns into, on sheets of their own with the same number of columns. */
+const FACE_SHEETS = { small: "faces-react-small", large: "faces-react" };
+const FACE_COUNT = 26;
 const SHEET_COLUMNS = 10;
 const PHOTOS = 60;
 
@@ -27,10 +30,14 @@ type Flip = { row: number; column: number; count: number; start: number };
 
 const startsAsPoster = (row: number, column: number) => (((column * 7 + row * 5) % 9) + 9) % 9 < 4;
 
+/** Some tiles show a face from the start, so the mix is there before anything has flipped. */
+const startsAsFace = (row: number, column: number) => (((column * 3 + row * 2) % 7) + 7) % 7 < 2;
+
 export function startMosaic(canvas: HTMLCanvasElement) {
   const context = canvas.getContext("2d");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const sheets = SHEETS[matchMedia("(max-width: 700px)").matches ? "small" : "large"].map((name) => {
+  const dress = matchMedia("(max-width: 700px)").matches ? "small" : "large";
+  const sheets = [...SHEETS[dress], FACE_SHEETS[dress]].map((name) => {
     const image = new Image();
     image.onload = build;
     image.src = `/images/crowd/${name}.webp`;
@@ -68,7 +75,7 @@ export function startMosaic(canvas: HTMLCanvasElement) {
     if (size <= 0 || !sheets.every((sheet) => sheet.complete && sheet.naturalWidth)) return;
     // Cutting is the slow part, and dragging a window edge mostly leaves the tile size as it was.
     if (tiles[0]?.[0].height !== size) {
-      tiles = sheets.map((sheet) => Array.from({ length: PHOTOS }, (_, photo) => cutTile(sheet, photo, size)));
+      tiles = sheets.map((sheet, index) => Array.from({ length: index === 2 ? FACE_COUNT : PHOTOS }, (_, photo) => cutTile(sheet, photo, size)));
     }
     draw();
   }
@@ -89,24 +96,27 @@ export function startMosaic(canvas: HTMLCanvasElement) {
     for (let row = 0; row * pitch < height; row++) {
       const { offset, first, last } = inView(row);
       for (let column = first; column <= last; column++) {
-        const { poster, scale } = sideOf(row, column);
+        const { face, scale } = sideOf(row, column);
         const photo = (row % rows) * photosPerRow + (((column % photosPerRow) + photosPerRow) % photosPerRow);
+        const picture = face
+          ? tiles[2][(((row * 11 + column * 5) % FACE_COUNT) + FACE_COUNT) % FACE_COUNT]
+          : tiles[startsAsPoster(row, column) ? 1 : 0][photo];
         const x = column * pitch - offset + (tileWidth * (1 - scale)) / 2;
-        context.drawImage(tiles[poster ? 1 : 0][photo], x, row * pitch, tileWidth * scale, size);
+        context.drawImage(picture, x, row * pitch, tileWidth * scale, size);
       }
     }
   }
 
-  /** Which side of a tile shows, and how wide it is while it turns. */
+  /** Whether a tile shows a face or its event picture, and how wide it is while it turns. */
   function sideOf(row: number, column: number) {
     const flip = flips.get(`${row}:${column}`);
-    const before = startsAsPoster(row, column);
-    if (!flip) return { poster: before, scale: 1 };
+    const before = startsAsFace(row, column);
+    if (!flip) return { face: before, scale: 1 };
     const after = flip.count % 2 ? !before : before;
     const progress = (time - flip.start) / FLIP_SECONDS;
-    if (progress >= 1) return { poster: after, scale: 1 };
-    if (progress < 0) return { poster: !after, scale: 1 };
-    return { poster: progress < 0.5 ? !after : after, scale: Math.abs(Math.cos(progress * Math.PI)) };
+    if (progress >= 1) return { face: after, scale: 1 };
+    if (progress < 0) return { face: !after, scale: 1 };
+    return { face: progress < 0.5 ? !after : after, scale: Math.abs(Math.cos(progress * Math.PI)) };
   }
 
   function flip(row: number, column: number, delay: number) {
