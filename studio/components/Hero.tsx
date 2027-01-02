@@ -35,9 +35,9 @@ export function Hero() {
 
 /** Phones get a tighter crop with fewer, larger people. */
 function Crowd() {
-  const phone = getImageProps({ src: "/images/crowd/crowd-phone.webp", alt: "", width: 1300, height: 763, sizes: "101vw" }).props;
+  const phone = getImageProps({ src: "/images/crowd/crowd-phone-fun.webp", alt: "", width: 1300, height: 763, sizes: "101vw" }).props;
   const wide = getImageProps({
-    src: "/images/crowd/crowd-wide.webp",
+    src: "/images/crowd/crowd-wide-fun.webp",
     alt: "",
     width: 3000,
     height: 579,

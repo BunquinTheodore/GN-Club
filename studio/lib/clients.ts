@@ -7,14 +7,12 @@ export type Client = {
 };
 
 export const clients: Client[] = [
-  { name: "GN Media", logo: "/images/brands/gn-media-logo.jpg" },
-  { name: "GN Ventures", logo: "/images/brands/gn-ventures-logo.jpg" },
-  { name: "MAZAL", logo: "/images/brands/mazal-liquid-metal.webp" },
-  { name: "Chainlink", logo: "/images/brands/chainlink-logo.png", light: true },
+  { name: "Bitunix", logo: "/images/brands/bitunix-logo.png" },
   { name: "LBank", logo: "/images/brands/lbank-logo.png" },
   { name: "OKX Wallet", logo: "/images/brands/okx-wallet-logo.png" },
   { name: "PizzaDAO", logo: "/images/brands/pizzadao-logo.png" },
+  { name: "WOCEE", logo: "/images/brands/wocee-logo.png", light: true },
+  { name: "BingX", logo: "/images/brands/bingx-logo.png", light: true },
   { name: "FundedXYZ", logo: "/images/brands/fundedxyz-logo.svg" },
   { name: "Trade Paradex", logo: "/images/brands/paradex-logo.svg" },
-  { name: "Worldbex", logo: "/images/brands/worldbex-logo.png" },
 ];

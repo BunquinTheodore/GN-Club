@@ -4,7 +4,7 @@
  */
 
 /** Two sheets with the same event photos in the same order, as photos and as posters. */
-const SHEETS = { small: ["wall-photo-small", "wall-poster-small"], large: ["wall-photo", "wall-poster"] };
+const SHEETS = { small: ["wall-photo-2-small", "wall-poster-2-small"], large: ["wall-photo-2", "wall-poster-2"] };
 const SHEET_COLUMNS = 10;
 const PHOTOS = 60;
 
