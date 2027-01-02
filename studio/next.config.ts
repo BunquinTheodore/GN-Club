@@ -46,6 +46,8 @@ const nextConfig: NextConfig = {
     ];
   },
   images: {
+    // Sharper than the default of 75. These are photos of people, where the extra weight shows.
+    qualities: [88],
     // Only our own /public pictures go through the image service. Picture names are plain: letters, digits, dash and
     // underscore.
     localPatterns: [{ pathname: "/+([a-zA-Z0-9_./-]).+([a-zA-Z0-9])", search: "" }],
