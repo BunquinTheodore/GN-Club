@@ -67,7 +67,7 @@ export function Contact() {
           </p>
           <a
             href={`mailto:${site.contact.email}`}
-            className="inline-block break-all text-lg font-extrabold text-lime underline underline-offset-4"
+            className="inline-flex min-h-11 items-center break-all text-lg font-extrabold text-lime underline underline-offset-4"
           >
             {site.contact.email}
           </a>

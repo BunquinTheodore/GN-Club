@@ -7,6 +7,8 @@
   --cyan: #05bee6;
   --sun: #fcd323;
   --violet: #4b22f4;
+  --pink: #ff4fae;
+  --orange: #ff7a1a;
 }
 
 @theme inline {
@@ -16,6 +18,8 @@
   --color-cyan: var(--cyan);
   --color-sun: var(--sun);
   --color-violet: var(--violet);
+  --color-pink: var(--pink);
+  --color-orange: var(--orange);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
 }
@@ -36,7 +40,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 64px; /* the height of the top bar */
+  scroll-margin-top: 4rem; /* the height of the top bar */
 }
 
 section:focus {
@@ -60,7 +64,7 @@ section:focus {
     padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
   }
   .section {
-    padding-block: clamp(4.5rem, 9vw, 9rem);
+    padding-block: clamp(6rem, 12vw, 12rem);
   }
 
   /* The type scale. Nothing on the page is set outside these sizes and the body text. */
@@ -186,5 +190,80 @@ section:focus {
     animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* Very large monitors: everything is sized in rem, so the whole page scales up together. */
+@media (min-width: 2200px) and (min-height: 1100px) {
+  html {
+    font-size: 125%;
+  }
+}
+@media (min-width: 3200px) and (min-height: 1100px) {
+  html {
+    font-size: 150%;
+  }
+}
+
+/* Small phones: tighten the logo and copy so both buttons show on the first screen. */
+@media (max-width: 389px) and (max-height: 699px) {
+  #top > :first-child {
+    min-height: 0;
+  }
+  #top > :first-child > button {
+    margin-block: 1rem;
+    width: 12rem;
+  }
+  #top .btn {
+    font-size: 0.9375rem;
+  }
+}
+@media (max-width: 389px) and (max-height: 699px) {
+  #top > .wrap {
+    padding-block: 1rem;
+  }
+  #top > .wrap p {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+  }
+  #top .btn {
+    padding-inline: 0.875rem;
+  }
+  #top > .wrap > div {
+    margin-top: 0;
+    gap: 0.75rem;
+  }
+}
+
+/* Phones held sideways: the logo and the words sit side by side. */
+@media (orientation: landscape) and (max-height: 500px) {
+  #top {
+    flex-direction: row;
+  }
+  #top > :first-child {
+    width: 40%;
+    flex: none;
+  }
+  #top > .wrap {
+    width: 60%;
+    align-self: center;
+    padding-block: 1rem;
+  }
+  #top .hero-title {
+    font-size: min(6vw, 11svh);
+  }
+  #top > .wrap > div {
+    margin-top: 0.75rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  #top > .wrap p {
+    font-size: 0.9375rem;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) and (min-width: 768px) {
+  #top .hero-title {
+    font-size: min(4vw, 11svh);
   }
 }

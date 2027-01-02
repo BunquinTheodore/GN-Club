@@ -43,7 +43,7 @@ export function Nav() {
           <ul className="hidden items-center gap-8 md:flex">
             {site.nav.map((item) => (
               <li key={item.href}>
-                <a href={item.href} className="font-bold transition-colors hover:text-lime">
+                <a href={item.href} className="inline-flex min-h-11 min-w-11 items-center justify-center font-bold transition-colors hover:text-lime">
                   {item.label}
                 </a>
               </li>
@@ -79,7 +79,7 @@ export function Nav() {
           </nav>
           <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-bold">
             {site.socials.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">
+              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center">
                 {s.label}
               </a>
             ))}
