@@ -183,10 +183,6 @@ header#top .burst {
   background: var(--sun);
 }
 
-footer {
-  border-top: 10px dashed var(--paper);
-}
-
 @media (max-width: 1000px) {
   #work,
   #services,

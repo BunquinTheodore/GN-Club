@@ -18,7 +18,7 @@ export function Footer() {
           </li>
         </ul>
         <p>
-          © {new Date().getFullYear()} {site.name}, Manila, Philippines
+          © {new Date().getFullYear()} {site.name}, Manila, Philippines. Design concept, not the live site.
         </p>
       </div>
     </footer>

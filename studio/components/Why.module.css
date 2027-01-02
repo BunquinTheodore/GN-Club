@@ -11,17 +11,17 @@
 }
 
 .figures li {
-  text-align: center;
-  font-size: clamp(16px, 1.8vw, 34px);
+  font-size: clamp(14px, 1.9vw, 30px);
   font-weight: 800;
   line-height: 1.15;
 }
 
+/* The figures are printed as large as their column allows. */
 .figures b {
   display: block;
-  padding: 0.06em 0 0.07em;
-  font: italic 900 clamp(72px, 11vw, 190px) / 0.8 var(--face);
-  letter-spacing: 0.015em;
+  margin-bottom: 0.08em;
+  font: italic 900 clamp(110px, 25vw, 430px) / 0.86 var(--font-archivo), "Arial Black", sans-serif;
+  font-stretch: 125%;
 }
 
 .figures li:nth-child(1) b {
@@ -29,7 +29,7 @@
 }
 
 .figures li:nth-child(2) b {
-  color: #e0248a;
+  color: #ec2f98;
 }
 
 .reasons {
