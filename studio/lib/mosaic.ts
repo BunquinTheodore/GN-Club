@@ -4,7 +4,7 @@
  */
 
 /** Two sheets with the same event photos in the same order, as photos and as posters. */
-const SHEETS = { small: ["wall-photo-2-small", "wall-poster-2-small"], large: ["wall-photo-2", "wall-poster-2"] };
+const SHEETS = { small: ["wall-photo-3-small", "wall-poster-3-small"], large: ["wall-photo-3", "wall-poster-3"] };
 /** The reaction faces a tile turns into, on sheets of their own with the same number of columns. */
 const FACE_SHEETS = { small: "faces-react-small", large: "faces-react" };
 const FACE_COUNT = 26;

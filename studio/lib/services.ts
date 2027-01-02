@@ -32,9 +32,9 @@ export const services: Service[] = [
       "Roadshow Presentations",
     ],
     photos: [
-      { src: "/images/services/drive-work-3.jpg", alt: "Crowd posing together at a Trading Battle Grounds event" },
-      { src: "/images/services/drive-activations-gallery-2.jpg", alt: "Attendees gathered in front of the event stage screens" },
-      { src: "/images/services/naos-activations.jpg", alt: "Guests and a camera crew on the activation floor" },
+      { src: "/images/services/party-selfie.jpg", alt: "Friends crowding into a group selfie at the pizza party" },
+      { src: "/images/services/naos-team.jpg", alt: "A large group posing together in front of the CJC Race backdrop" },
+      { src: "/images/services/table-crew.jpg", alt: "Friends posing together around a cafe table" },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const services: Service[] = [
     ],
     photos: [
       { src: "/images/services/wocee-01-nexus-stage.jpg", alt: "The Nexus Stage set with lighting truss and screens" },
-      { src: "/images/services/coinfest-bali-03-fundedxyz-booth.jpg", alt: "FundedXYZ exhibit booth with screen and signage" },
+      { src: "/images/services/battlegrounds-set.jpg", alt: "Trading Battlegrounds stage backdrop and screens" },
     ],
   },
   {
