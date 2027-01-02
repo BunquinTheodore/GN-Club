@@ -67,3 +67,14 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* The band of logos runs sideways. One step is the gap between two logos, so the loop has no seam. */
+.strip image {
+  animation: run 4s linear infinite;
+}
+
+@keyframes run {
+  to {
+    translate: -290px 0;
+  }
+}
