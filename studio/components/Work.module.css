@@ -79,7 +79,7 @@
   margin-top: 16px;
   font: italic 900 clamp(20px, 1.75vw, 40px) / 1.02 var(--face);
   font-stretch: 118%;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.015em;
   text-wrap: balance;
 }
 
@@ -108,7 +108,7 @@
     margin-top: 10px;
     font-size: min(18px, 4.9vw);
     font-stretch: 96%;
-    letter-spacing: -0.03em;
+    letter-spacing: 0.015em;
   }
 
   .kind {
@@ -140,23 +140,3 @@
   clip-path: polygon(0 0, 100% 0, 10% 100%);
 }
 
-.burst {
-  position: absolute;
-  top: clamp(34px, 4vw, 70px);
-  right: var(--gutter);
-  display: grid;
-  place-items: center;
-  width: clamp(130px, 14vw, 230px);
-  aspect-ratio: 1;
-  background: var(--sun);
-  color: var(--ink);
-  font-size: clamp(24px, 2.6vw, 44px);
-  rotate: 8deg;
-  clip-path: polygon(50% 0, 60% 17%, 79% 9%, 79% 30%, 100% 33%, 86% 49%, 99% 67%, 78% 69%, 78% 91%, 60% 82%, 49% 100%, 39% 82%, 20% 91%, 21% 70%, 0 66%, 14% 50%, 1% 33%, 22% 30%, 21% 9%, 40% 17%);
-}
-
-@media (max-width: 1000px) {
-  .burst {
-    display: none;
-  }
-}

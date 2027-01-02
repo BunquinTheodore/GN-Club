@@ -1,3 +1,4 @@
+import { Burst } from "@/components/Burst";
 import { EventCard } from "@/components/EventCard";
 import { featuredEvents } from "@/lib/portfolio";
 import styles from "./Work.module.css";
@@ -8,12 +9,10 @@ const COLORS = ["lime", "pink", "cyan", "sun", "lime", "lime", "pink", "cyan", "
 export function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className={`section ${styles.work}`}>
+      <Burst text="pow!" color="cyan" />
       <h2 id="work-title" className="display heading">
         we threw these
       </h2>
-      <span aria-hidden="true" className={`display ${styles.burst}`}>
-        sino g?
-      </span>
       <p className={styles.hint}>Tap any photo to turn it into a gig poster.</p>
       <ul className={styles.wall}>
         {featuredEvents.map((event, index) => (

@@ -1,3 +1,4 @@
+import { Burst } from "@/components/Burst";
 import Image from "next/image";
 import { team } from "@/lib/team";
 import styles from "./Crew.module.css";
@@ -5,6 +6,7 @@ import styles from "./Crew.module.css";
 export function Crew() {
   return (
     <section id="team" aria-labelledby="crew-title" className={`section ${styles.crew}`}>
+      <Burst text="zap!" color="pink" />
       <h2 id="crew-title" className="display heading">
         the crew
       </h2>

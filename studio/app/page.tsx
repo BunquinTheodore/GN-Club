@@ -1,4 +1,5 @@
 import { Motion } from "@/components/Motion";
+import { Statement } from "@/components/Statement";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Tape } from "@/components/Tape";
@@ -21,6 +22,7 @@ export default function Home() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <Tape />
+        <Statement />
         <Work />
         <SeenWith />
         <Services />

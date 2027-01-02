@@ -27,7 +27,7 @@
   padding-right: 0.5em;
   font: italic 900 clamp(24px, 3vw, 42px) / 1 var(--face);
   font-stretch: 125%;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.015em;
 }
 
 .track img {

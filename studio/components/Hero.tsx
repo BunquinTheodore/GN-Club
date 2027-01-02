@@ -1,4 +1,5 @@
 import { getImageProps } from "next/image";
+import { Burst } from "@/components/Burst";
 import { Logo } from "@/components/Logo";
 import { Mosaic } from "@/components/Mosaic";
 import { site } from "@/lib/site";
@@ -14,6 +15,7 @@ export function Hero() {
         <Crowd />
       </Mosaic>
       <div className={styles.say}>
+        <Burst text="sino g?" color="sun" />
         <h1 className={`display ${styles.title}`}>events that move your community</h1>
         <div className={styles.row}>
           <p>{site.positioning}</p>

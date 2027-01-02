@@ -49,7 +49,7 @@
   color: var(--paper);
   font: italic 900 clamp(20px, 2.4vw, 52px) / 1.02 var(--face);
   font-stretch: 118%;
-  letter-spacing: -0.04em;
+  letter-spacing: 0.015em;
   text-wrap: balance;
   clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
 }

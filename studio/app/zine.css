@@ -1,0 +1,256 @@
+/* The comic zine layer: printed type, torn and crumpled paper, sunbursts, checkerboard and sound effect stickers. */
+
+/* The comic face has one weight. Nothing may fake a bold or a slant from it. */
+html {
+  font-synthesis: none;
+}
+
+.section {
+  background-blend-mode: normal;
+}
+
+.section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("/images/textures/paper.webp") 0 0 / 600px 600px;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
+}
+
+/* Each sheet is torn along its top, over a white rim, and laps the one above. */
+#work,
+#services,
+[aria-labelledby="why-title"],
+[aria-labelledby="faq-title"] {
+  margin-top: -16px;
+  box-shadow: inset 0 24px 0 var(--paper);
+  clip-path: polygon(0.00% 15px, 1.67% 7px, 3.33% 12px, 5.00% 5px, 6.67% 10px, 8.33% 6px, 10.00% 6px, 11.67% 7px, 13.33% 13px, 15.00% 14px, 16.67% 3px, 18.33% 13px, 20.00% 2px, 21.67% 7px, 23.33% 3px, 25.00% 2px, 26.67% 16px, 28.33% 4px, 30.00% 10px, 31.67% 3px, 33.33% 8px, 35.00% 10px, 36.67% 3px, 38.33% 15px, 40.00% 14px, 41.67% 14px, 43.33% 14px, 45.00% 15px, 46.67% 12px, 48.33% 5px, 50.00% 1px, 51.67% 5px, 53.33% 2px, 55.00% 1px, 56.67% 10px, 58.33% 4px, 60.00% 12px, 61.67% 8px, 63.33% 11px, 65.00% 5px, 66.67% 14px, 68.33% 5px, 70.00% 7px, 71.67% 14px, 73.33% 3px, 75.00% 8px, 76.67% 1px, 78.33% 15px, 80.00% 11px, 81.67% 15px, 83.33% 1px, 85.00% 15px, 86.67% 4px, 88.33% 16px, 90.00% 9px, 91.67% 11px, 93.33% 5px, 95.00% 4px, 96.67% 4px, 98.33% 9px, 100.00% 2px, 100% 100%, 0 100%);
+}
+
+[aria-labelledby="seen-title"],
+#team,
+#contact,
+.say-band {
+  margin-top: -16px;
+  box-shadow: inset 0 24px 0 var(--paper);
+  clip-path: polygon(0.00% 13px, 1.67% 12px, 3.33% 12px, 5.00% 8px, 6.67% 1px, 8.33% 3px, 10.00% 15px, 11.67% 3px, 13.33% 11px, 15.00% 14px, 16.67% 2px, 18.33% 14px, 20.00% 14px, 21.67% 16px, 23.33% 15px, 25.00% 12px, 26.67% 7px, 28.33% 5px, 30.00% 12px, 31.67% 14px, 33.33% 7px, 35.00% 5px, 36.67% 7px, 38.33% 14px, 40.00% 9px, 41.67% 6px, 43.33% 10px, 45.00% 12px, 46.67% 6px, 48.33% 12px, 50.00% 7px, 51.67% 4px, 53.33% 6px, 55.00% 16px, 56.67% 16px, 58.33% 10px, 60.00% 14px, 61.67% 15px, 63.33% 4px, 65.00% 11px, 66.67% 3px, 68.33% 8px, 70.00% 9px, 71.67% 13px, 73.33% 15px, 75.00% 8px, 76.67% 4px, 78.33% 8px, 80.00% 3px, 81.67% 11px, 83.33% 9px, 85.00% 9px, 86.67% 9px, 88.33% 12px, 90.00% 6px, 91.67% 12px, 93.33% 1px, 95.00% 5px, 96.67% 9px, 98.33% 4px, 100.00% 12px, 100% 100%, 0 100%);
+}
+
+#services,
+#team {
+  background-image: repeating-conic-gradient(from 0deg at 50% 0, rgb(255 255 255 / 0.2) 0 6deg, transparent 6deg 12deg);
+}
+
+.checks {
+  height: 24px;
+  background: conic-gradient(var(--paper) 25%, var(--ink) 0 50%, var(--paper) 0 75%, var(--ink) 0) 0 0 / 24px 24px;
+}
+
+.burst {
+  position: absolute;
+  top: clamp(34px, 5vw, 90px);
+  right: var(--gutter);
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: clamp(92px, 14vw, 220px);
+  aspect-ratio: 1.15;
+  color: var(--ink);
+  font: 400 clamp(22px, 3.4vw, 56px) / 0.9 var(--face);
+  text-align: center;
+  rotate: -8deg;
+  isolation: isolate;
+  pointer-events: none;
+  animation: burst-beat 2.4s ease-in-out infinite;
+}
+
+.burst::before,
+.burst::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 59% 20%, 75% 5%, 75% 27%, 98% 20%, 85% 40%, 100% 52%, 82% 61%, 95% 82%, 72% 76%, 69% 100%, 55% 81%, 40% 98%, 33% 77%, 9% 87%, 20% 63%, 0 52%, 18% 40%, 4% 20%, 28% 27%, 27% 4%, 42% 21%);
+}
+
+.burst::after {
+  inset: 7px 8px;
+  z-index: -1;
+  background: var(--burst, var(--sun));
+}
+
+@keyframes burst-beat {
+  50% {
+    scale: 1.09;
+    rotate: 5deg;
+  }
+}
+
+/* Landing */
+header#top > div {
+  position: relative;
+  isolation: isolate;
+}
+
+header#top p {
+  padding: 12px 18px 14px;
+  border: 4px solid var(--ink);
+  background: var(--sun);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 7px 7px 0 var(--cyan);
+}
+
+header#top h1 {
+  text-shadow: 0.05em 0.05em 0 var(--violet);
+}
+
+header#top .burst {
+  top: 14px;
+}
+
+/* The statement */
+.say-band {
+  background: var(--ink);
+  color: var(--paper);
+  text-align: center;
+}
+
+.say-band p {
+  max-width: 20em;
+  margin-inline: auto;
+  font-size: clamp(38px, 6.4vw, 118px);
+  line-height: 1.08;
+}
+
+.say-band em {
+  font-style: normal;
+}
+
+.say-band img {
+  display: inline-block;
+  width: 1.5em;
+  height: 1em;
+  margin-inline: 0.12em;
+  border: 3px solid var(--paper);
+  object-fit: cover;
+  vertical-align: -0.1em;
+  rotate: -5deg;
+}
+
+.say-band img:nth-of-type(even) {
+  rotate: 4deg;
+}
+
+/* Numbers sit in starbursts. */
+[aria-labelledby="why-title"] ul[aria-label] li {
+  text-align: center;
+}
+
+[aria-labelledby="why-title"] ul[aria-label] li b {
+  display: grid;
+  place-items: center;
+  width: clamp(92px, 17vw, 270px);
+  aspect-ratio: 1.15;
+  margin: 0 auto 8px;
+  padding: 0;
+  background: var(--violet);
+  color: var(--paper);
+  font: 400 clamp(46px, 7vw, 124px) / 1 var(--face);
+  clip-path: polygon(50% 0, 59% 20%, 75% 5%, 75% 27%, 98% 20%, 85% 40%, 100% 52%, 82% 61%, 95% 82%, 72% 76%, 69% 100%, 55% 81%, 40% 98%, 33% 77%, 9% 87%, 20% 63%, 0 52%, 18% 40%, 4% 20%, 28% 27%, 27% 4%, 42% 21%);
+}
+
+[aria-labelledby="why-title"] ul[aria-label] li:nth-child(2) b {
+  background: #e0248a;
+  color: var(--paper);
+}
+
+[aria-labelledby="why-title"] ul[aria-label] li:nth-child(3) b {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Crew cards */
+#team li {
+  padding: 14px 10px 20px;
+  border: 5px solid var(--ink);
+  background: repeating-conic-gradient(from 0deg at 50% 45%, rgb(255 255 255 / 0.35) 0 7deg, transparent 7deg 15deg) var(--cyan);
+  box-shadow: 10px 10px 0 var(--ink);
+}
+
+#team li:nth-child(3n + 2) {
+  background-color: var(--pink);
+}
+
+#team li:nth-child(3n) {
+  background-color: var(--lime);
+}
+
+/* Questions as comic cards */
+[aria-labelledby="faq-title"] {
+  background-color: var(--pink);
+  color: var(--ink);
+  --focus: var(--violet);
+  --shadow: var(--paper);
+}
+
+[aria-labelledby="faq-title"] details {
+  margin-bottom: 16px;
+  padding-inline: 20px;
+  border: 4px solid var(--ink);
+  border-radius: 16px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 6px 6px 0 var(--ink);
+}
+
+[aria-labelledby="faq-title"] details[open] {
+  background: var(--sun);
+}
+
+footer {
+  border-top: 10px dashed var(--paper);
+}
+
+@media (max-width: 1000px) {
+  #work,
+  #services,
+  #team,
+  [aria-labelledby="why-title"],
+  [aria-labelledby="faq-title"] {
+    padding-top: 118px;
+  }
+
+  .burst {
+    top: 30px;
+  }
+
+  header#top .burst {
+    display: none;
+  }
+}
+
+header#top h1 {
+  font-size: clamp(46px, min(8.6vw, 14vh), 168px);
+}
+
+[aria-labelledby="seen-title"] li span {
+  font-size: clamp(22px, 2.8vw, 46px);
+}
+
+@media (min-width: 1001px) {
+  /* Above the buttons and beside the questions, not on top of them. */
+  header#top .burst {
+    top: -96px;
+  }
+
+  [aria-labelledby="faq-title"] .burst {
+    top: auto;
+    bottom: 40px;
+    right: auto;
+    left: 14vw;
+  }
+}

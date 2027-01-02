@@ -13,7 +13,7 @@
   /** The keyboard focus ring. Violet sections change it to paper. */
   --focus: var(--violet);
   /** The heading typeface (the same family as the text, at its widest and heaviest). */
-  --face: var(--font-archivo), "Arial Black", sans-serif;
+  --face: var(--font-bangers), "Arial Black", sans-serif;
   --plus: polygon(38% 0, 62% 0, 62% 38%, 100% 38%, 100% 62%, 62% 62%, 62% 100%, 38% 100%, 38% 62%, 0 62%, 0 38%, 38% 38%);
 }
 
@@ -62,7 +62,7 @@
     font-stretch: 125%;
     font-weight: 900;
     font-style: italic;
-    letter-spacing: -0.045em;
+    letter-spacing: 0.015em;
     line-height: 0.9;
     text-wrap: balance;
   }
@@ -87,7 +87,7 @@
     color: var(--ink);
     font: italic 900 1.18em/1 var(--face);
     font-stretch: 125%;
-    letter-spacing: -0.03em;
+    letter-spacing: 0.015em;
     white-space: nowrap;
     clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
     transition: transform 0.15s;

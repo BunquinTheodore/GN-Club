@@ -20,7 +20,7 @@
   display: block;
   padding: 0.06em 0 0.07em;
   font: italic 900 clamp(72px, 11vw, 190px) / 0.8 var(--face);
-  letter-spacing: -0.08em;
+  letter-spacing: 0.015em;
 }
 
 .figures li:nth-child(1) b {
