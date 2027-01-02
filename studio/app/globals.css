@@ -1,269 +1,136 @@
 @import "tailwindcss";
 
 :root {
-  --black: #000000;
-  --white: #ffffff;
-  --lime: #caf14a;
-  --cyan: #05bee6;
-  --sun: #fcd323;
-  --violet: #4b22f4;
-  --pink: #ff4fae;
-  --orange: #ff7a1a;
+  --lime: #c0fd71;
+  --ink: #0d110c;
+  --paper: #f6f8f2;
+  --violet: #4a20f0;
+  --cyan: #0ec1df;
+  --sun: #f6d964;
+  --pink: #ff7ac6;
+  --gutter: max(4vw, 16px);
+  --nav-height: 68px;
+  /** The keyboard focus ring. Violet sections change it to paper. */
+  --focus: var(--violet);
+  /** The heading typeface (the same family as the text, at its widest and heaviest). */
+  --face: var(--font-archivo), "Arial Black", sans-serif;
+  --plus: polygon(38% 0, 62% 0, 62% 38%, 100% 38%, 100% 62%, 62% 62%, 62% 100%, 38% 100%, 38% 62%, 0 62%, 0 38%, 38% 38%);
 }
 
-@theme inline {
-  --color-black: var(--black);
-  --color-white: var(--white);
-  --color-lime: var(--lime);
-  --color-cyan: var(--cyan);
-  --color-sun: var(--sun);
-  --color-violet: var(--violet);
-  --color-pink: var(--pink);
-  --color-orange: var(--orange);
-  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
-}
+@layer base {
+  html {
+    overflow-x: clip;
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-height) + 4px);
+  }
 
-html.lenis,
-html.lenis body {
-  height: auto;
-}
+  body {
+    overflow-x: clip;
+    color-scheme: light;
+    background: var(--ink);
+    color: var(--ink);
+    font: 500 clamp(17px, 1vw, 24px) / 1.5 var(--font-archivo), Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
 
-body {
-  background: var(--black);
-  color: var(--white);
-}
+  button,
+  summary {
+    cursor: pointer;
+  }
 
-::selection {
-  background: var(--lime);
-  color: var(--black);
-}
+  :focus-visible {
+    outline: 4px solid var(--focus);
+    outline-offset: 3px;
+  }
 
-section[id] {
-  scroll-margin-top: 4rem; /* the height of the top bar */
-}
-
-section:focus {
-  outline: none !important;
-  box-shadow: none !important;
-}
-
-/* A white ring inside a dark one shows on every background colour. */
-:focus-visible {
-  outline: 3px solid var(--white) !important;
-  outline-offset: 2px;
-  box-shadow: 0 0 0 7px var(--black) !important;
+  /* A section that received focus from a link to it is not a control. */
+  [tabindex="-1"]:focus-visible {
+    outline: none;
+  }
 }
 
 @layer components {
-  /* One grid for every section: same side margins, same widest width, same space above and below. */
-  .wrap {
-    margin-inline: auto;
-    width: 100%;
-    max-width: 105rem;
-    padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
-  }
+  /* Every section: space above and below, one gutter left and right. */
   .section {
-    padding-block: clamp(6rem, 12vw, 12rem);
+    position: relative;
+    padding: clamp(56px, 8vw, 120px) var(--gutter);
   }
 
-  /* The type scale. Nothing on the page is set outside these sizes and the body text. */
-  .display,
-  .t-section,
-  .t-title {
-    font-family: var(--font-display);
+  /* The heading face: wide, heavy, slanted. */
+  .display {
+    font-family: var(--face);
+    font-stretch: 125%;
     font-weight: 900;
-    letter-spacing: -0.02em;
-    text-transform: lowercase;
-    font-stretch: 100%;
-  }
-  .t-section {
-    font-size: clamp(2.75rem, 8vw, 8.5rem);
+    font-style: italic;
+    letter-spacing: -0.045em;
     line-height: 0.9;
     text-wrap: balance;
   }
-  .t-title {
-    font-size: clamp(1.5rem, 2.6vw, 2.75rem);
-    line-height: 1;
+
+  .heading {
+    margin-left: -0.04em;
+    font-size: min(13.2vw, 50px);
   }
-  .t-lead {
-    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
-    font-weight: 700;
-    line-height: 1.3;
-  }
-  @media (min-width: 768px) {
-    .display,
-    .t-section,
-    .t-title {
-      font-stretch: 125%;
+
+  @media (min-width: 472px) {
+    .heading {
+      font-size: clamp(50px, 10.6vw, 168px);
     }
   }
 
   .btn {
     display: inline-flex;
-    min-height: 3.5rem;
     align-items: center;
-    justify-content: center;
-    gap: 0.5rem;
-    padding: 0.875rem clamp(1.125rem, 2vw, 1.75rem);
-    border-radius: 14px;
-    font-size: 1.125rem;
-    font-weight: 800;
-    color: var(--black);
-    transition:
-      transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
-      background-color 0.15s;
+    min-height: 56px;
+    padding: 0 30px 3px;
+    background: var(--lime);
+    color: var(--ink);
+    font: italic 900 1.18em/1 var(--face);
+    font-stretch: 125%;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+    transition: transform 0.15s;
   }
-  .btn:hover {
-    transform: scaleX(1.05);
-  }
+
   .btn:active {
-    transform: scale(1.06, 0.92);
+    transform: scale(0.97);
   }
 
-  /* Photos on the events wall: the others sink into the violet while one is picked. */
-  .wall-photo {
-    transition:
-      opacity 0.3s,
-      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-  }
   @media (hover: hover) {
-    .wall:has(button:hover) button:not(:hover) .wall-photo {
-      opacity: 0.25;
-    }
-    .wall button:hover .wall-photo {
-      transform: scale(1.05);
+    .btn:hover {
+      transform: translateY(-4px) rotate(-1.5deg);
     }
   }
 
-  /* Services: narrow letters at rest, wide for the one on show. */
-  .service-name {
-    font-stretch: 65%;
-    letter-spacing: 0;
-    transition: font-stretch 0.45s cubic-bezier(0.2, 1.1, 0.3, 1);
-  }
-  .service-name.is-open {
-    font-stretch: 100%;
-  }
-  @media (hover: hover) {
-    .service-name:not(.is-open):hover {
-      font-stretch: 82%;
-    }
+  /* The slanted edges cut off a ring drawn outside the button, so this one sits inside. */
+  .btn:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: -13px;
   }
 
-  /* The figures in "why gn club" are stretched by scrolling. Without motion they are simply wide. */
-  @media (prefers-reduced-motion: reduce) {
-    .figure {
-      font-stretch: 150% !important;
-    }
+  .skip {
+    position: fixed;
+    top: 6px;
+    left: var(--gutter);
+    z-index: 30;
+    transform: translateY(-200%);
   }
 
-  /* The crew strip: the portrait under the pointer stretches, its neighbours give way. */
-  @media (min-width: 768px) {
-    .strip > li {
-      flex: 1 1 0;
-      min-width: 0;
-      transition: flex-grow 0.6s cubic-bezier(0.2, 1.1, 0.3, 1);
-    }
-    .strip > li:hover {
-      flex-grow: 1.6;
-    }
+  .skip:focus {
+    transform: none;
   }
-}
-
-/* One entrance, for the headline: it stretches open. */
-@keyframes stretch-in {
-  from {
-    font-stretch: 50%;
-    opacity: 0;
-  }
-}
-.stretch-in {
-  animation: stretch-in 0.9s cubic-bezier(0.2, 1.2, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0s !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    animation: none !important;
+    transition: none !important;
   }
-}
 
-/* Very large monitors: everything is sized in rem, so the whole page scales up together. */
-@media (min-width: 2200px) and (min-height: 1100px) {
   html {
-    font-size: 125%;
-  }
-}
-@media (min-width: 3200px) and (min-height: 1100px) {
-  html {
-    font-size: 150%;
-  }
-}
-
-/* Small phones: tighten the logo and copy so both buttons show on the first screen. */
-@media (max-width: 389px) and (max-height: 699px) {
-  #top > :first-child {
-    min-height: 0;
-  }
-  #top > :first-child > button {
-    margin-block: 1rem;
-    width: 12rem;
-  }
-  #top .btn {
-    font-size: 0.9375rem;
-  }
-}
-@media (max-width: 389px) and (max-height: 699px) {
-  #top > .wrap {
-    padding-block: 1rem;
-  }
-  #top > .wrap p {
-    margin-top: 0.75rem;
-    font-size: 0.9375rem;
-  }
-  #top .btn {
-    padding-inline: 0.875rem;
-  }
-  #top > .wrap > div {
-    margin-top: 0;
-    gap: 0.75rem;
-  }
-}
-
-/* Phones held sideways: the logo and the words sit side by side. */
-@media (orientation: landscape) and (max-height: 500px) {
-  #top {
-    flex-direction: row;
-  }
-  #top > :first-child {
-    width: 40%;
-    flex: none;
-  }
-  #top > .wrap {
-    width: 60%;
-    align-self: center;
-    padding-block: 1rem;
-  }
-  #top .hero-title {
-    font-size: min(6vw, 11svh);
-  }
-  #top > .wrap > div {
-    margin-top: 0.75rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.75rem;
-  }
-  #top > .wrap p {
-    font-size: 0.9375rem;
-  }
-}
-@media (orientation: landscape) and (max-height: 500px) and (min-width: 768px) {
-  #top .hero-title {
-    font-size: min(4vw, 11svh);
+    scroll-behavior: auto !important;
   }
 }

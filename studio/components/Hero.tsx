@@ -1,34 +1,52 @@
-import { LogoStage } from "@/components/LogoStage";
+import { getImageProps } from "next/image";
+import { Logo } from "@/components/Logo";
+import { Mosaic } from "@/components/Mosaic";
+import { site } from "@/lib/site";
+import styles from "./Hero.module.css";
+
+const PHONE = "(max-width: 700px)";
 
 export function Hero() {
   return (
-    <section id="top" className="flex min-h-svh flex-col pt-16">
-      <LogoStage className="min-h-[36svh] flex-1 md:min-h-[52svh]" logoClassName="my-[min(4rem,7svh)] w-[min(68vw,36rem,80svh-14rem)] min-w-44" />
-      <div className="wrap py-8 md:py-20">
-        {/* Kept short of the full width, so the words have room around them. */}
-        <h1 className="hero-title display -ml-[0.03em] whitespace-nowrap text-[12.8vw] leading-none md:text-[min(5.8vw,6.25rem)]">
-          <span className="stretch-in block">
-            events that <br className="md:hidden" />
-            move<span className="md:hidden"> your</span>
-          </span>
-          <span className="stretch-in block [animation-delay:120ms]">
-            <span className="hidden md:inline">your </span>community
-          </span>
-        </h1>
-        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-8">
-          <p className="max-w-lg text-lg font-medium leading-snug">
-            One in house team plans, builds and runs your event, from the first brief to the last cable packed.
-          </p>
-          <div className="flex shrink-0 flex-wrap gap-3">
-            <a href="#contact" className="btn bg-lime hover:bg-sun">
+    <header id="top" className={styles.hero}>
+      <Mosaic className={styles.art}>
+        <Logo sticker className={styles.logo} />
+        <Crowd />
+      </Mosaic>
+      <div className={styles.say}>
+        <h1 className={`display ${styles.title}`}>events that move your community</h1>
+        <div className={styles.row}>
+          <p>{site.positioning}</p>
+          <div className={styles.buttons}>
+            <a className="btn" href="#contact">
               Plan an event
             </a>
-            <a href="#work" className="btn bg-white hover:bg-sun">
+            <a className="btn" href="#work">
               See our events
             </a>
           </div>
         </div>
       </div>
-    </section>
+    </header>
+  );
+}
+
+/** Phones get a tighter crop with fewer, larger people. */
+function Crowd() {
+  const phone = getImageProps({ src: "/images/crowd/crowd-phone.webp", alt: "", width: 1300, height: 763, sizes: "101vw" }).props;
+  const wide = getImageProps({
+    src: "/images/crowd/crowd-wide.webp",
+    alt: "",
+    width: 3000,
+    height: 579,
+    sizes: "max(100.4vw, 1290px)",
+    loading: "eager",
+    fetchPriority: "high",
+  }).props;
+  return (
+    <picture>
+      <source media={PHONE} srcSet={phone.srcSet} sizes={phone.sizes} width={1300} height={763} />
+      <img {...wide} alt="" className={styles.crowd} draggable={false} />
+    </picture>
   );
 }

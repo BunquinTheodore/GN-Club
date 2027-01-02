@@ -1,26 +1,38 @@
 import { site } from "@/lib/site";
-import { LogoStage } from "@/components/LogoStage";
+import styles from "./Footer.module.css";
+
+/** The colours of the logo's frame, one rounded frame inside the other. */
+const frames = [
+  { x: 80, y: -10, width: 1440, height: 640, fill: "#fcd321" },
+  { x: 180, y: 9, width: 1240, height: 602, fill: "#c9f24c" },
+  { x: 270, y: 27, width: 1060, height: 566, fill: "#8ceb9c" },
+  { x: 350, y: 43, width: 900, height: 534, fill: "#3be7e5" },
+  { x: 415, y: 56, width: 770, height: 508, fill: "#06bee8" },
+];
 
 export function Footer() {
   return (
-    <footer className="bg-black">
-      <LogoStage className="min-h-[70svh]" logoClassName="my-16 w-[min(72vw,44rem,70svh)] min-w-52" />
-      <div className="wrap flex flex-col gap-6 py-10 font-bold md:flex-row md:items-center md:justify-between">
-        <ul className="flex flex-wrap gap-x-6">
-          {site.socials.map((s) => (
-            <li key={s.label}>
-              <a href={s.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 min-w-11 items-center hover:text-lime">
-                {s.label}
+    <footer className={styles.footer}>
+      <svg className={styles.frames} viewBox="0 0 1600 620" preserveAspectRatio="xMidYMid slice" role="img" aria-label="GN Club">
+        {frames.map((frame) => (
+          <rect key={frame.x} rx="62" {...frame} />
+        ))}
+        <image href="/brand/gn-club-logo.svg" x="465" y="68" width="670" height="483" />
+      </svg>
+      <div className={styles.line}>
+        <ul>
+          {site.socials.map(({ label, href }) => (
+            <li key={label}>
+              <a href={href} target="_blank" rel="noopener noreferrer">
+                {label}
               </a>
             </li>
           ))}
           <li>
-            <a href={site.mainSite} className="inline-flex min-h-11 min-w-11 items-center hover:text-lime">
-              gnclubs.events
-            </a>
+            <a href={site.mainSite}>gnclubs.events</a>
           </li>
         </ul>
-        <p className="text-white/70">
+        <p>
           © {new Date().getFullYear()} {site.name}, Manila, Philippines
         </p>
       </div>

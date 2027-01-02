@@ -9,9 +9,9 @@ matrix in the repo's `.github/workflows/deploy.yml`. The main site (`gn-club`) i
 ## Stack
 
 - Next.js 16.5.3 (App Router, Turbopack), React 19.2, TypeScript
-- Tailwind CSS v4 (design tokens in `app/globals.css`)
-- framer-motion (logo, stretching figures, dialog), lenis (smooth scroll)
-- lucide-react icons, Anybody (headings) and Figtree (text) via `next/font/google`
+- Tailwind CSS v4 for the reset and utilities (design tokens and shared classes in `app/globals.css`)
+- CSS Modules next to each component
+- Archivo via `next/font/google`, with its width and weight axes, for headings and text
 - Resend for the contact form (`app/api/contact/`, HMAC token + rate limits, copied from the main site)
 
 ## Run it
@@ -27,31 +27,31 @@ npm run build      # production build
 
 ## Design system
 
-Colours, in `app/globals.css`: black, white, lime `#caf14a`, cyan `#05bee6` and sun `#fcd323` (from
-the logo's frame), plus violet `#4b22f4`. Each section is one solid colour.
+Colours, in `app/globals.css`: ink `#0d110c`, paper `#f6f8f2`, lime `#c0fd71`, violet `#4a20f0`, cyan `#0ec1df`,
+sun `#f6d964` and pink `#ff7ac6`. Each section is one solid colour.
 
-Every section uses `.section` (space above and below) and `.wrap` (side margins, widest width). Type
-comes from one scale: `.t-section`, `.t-title`, `.t-lead` and body text. `.display` is the heading
-typeface on its own, and stretching its letters is the shared motion. `.btn` is the button.
+Shared classes: `.section` (space and side margins), `.display` (the wide slanted heading face), `.heading` (section
+heading size) and `.btn`. Cut corners and slanted edges are `clip-path` polygons.
 
-The logo is the original artwork traced to vectors (`lib/logo.ts`, `components/Logo.tsx`).
+The logo is the original artwork as a vector in `public/brand/`, also as a sticker with a white edge.
 
 ## Page structure (`app/page.tsx` order)
 
 | Section | File | Content source |
 |---|---|---|
-| Top bar and phone menu | `Nav` | `lib/site.ts` |
-| Logo with rippling frames, headline | `Hero`, `LogoStage` | in the file |
-| Events wall and popup | `Work`, `ProjectDialog` | `lib/portfolio.ts` |
-| Brands | `Crew` (`Brands`) | `lib/clients.ts` |
+| Top bar | `Nav` | `lib/site.ts` |
+| Moving faces, logo, sticker crowd, headline | `Hero`, `Mosaic`, `lib/mosaic.ts` | `lib/site.ts`, `public/images/crowd/` |
+| Running tape | `Tape` | in the file |
+| Event wall, photo or poster | `Work`, `EventCard` | `lib/portfolio.ts`, `public/images/events/` |
+| Brands | `SeenWith` | `lib/clients.ts` |
 | Services | `Services` | `lib/services.ts` |
 | Why GN Club, with the figures | `Why` | in the file, owner-confirmed: 4 years, 7 countries |
-| Team | `Crew` | `lib/team.ts` |
+| Crew | `Crew` | `lib/team.ts` |
 | Questions | `Faq` | `lib/faq.ts` |
-| Contact form | `Contact` | `lib/services.ts`, `lib/site.ts` |
-| Footer, with the logo again | `Footer`, `LogoStage` | `lib/site.ts` |
+| Contact form | `Contact`, `ContactForm` | `lib/services.ts`, `lib/site.ts` |
+| Footer | `Footer` | `lib/site.ts` |
 
-Motion is turned down under `prefers-reduced-motion`.
+Under `prefers-reduced-motion` the faces and the tape stand still. The faces also pause while they are off screen.
 
 ## Deploy
 

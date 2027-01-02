@@ -100,7 +100,7 @@ export async function POST(request: Request) {
   const tokenId = checkToken(apiKey, payload.token);
   if (!tokenId) return reject("Please try again", 403);
 
-  // "website" is the hidden field of components/Contact.tsx: a visitor never sees it, so a visitor never fills it in.
+  // "website" is the hidden field of components/ContactForm.tsx: a visitor never sees it, so a visitor never fills it in.
   const inquiry = payload.website ? null : parseInquiry(payload);
   if (!inquiry) return reject("Missing or invalid fields", 400);
 
