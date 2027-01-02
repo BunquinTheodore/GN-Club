@@ -6,12 +6,11 @@ export function Statement() {
   return (
     <>
       <div className="checks" aria-hidden="true" />
-      <section aria-label="What we throw" className="section say-band">
+      <section aria-label="What we do in one line" className="section say-band">
         <p className="display">
-          we throw <em style={{ color: "var(--lime)" }}>fun runs</em>, {snap("/images/events/bull-vs-bear-crew.jpg")} trading
-          battles, <em style={{ color: "var(--cyan)" }}>meetups</em>, product launches,{" "}
-          <em style={{ color: "var(--pink)" }}>pizza parties</em>, {snap("/images/events/pizza-party.jpg")} pickleball and{" "}
-          <em style={{ color: "var(--sun)" }}>concerts</em>. {snap("/images/events/pickleball.jpg")} sino g?
+          we throw <em style={{ color: "var(--lime)" }}>events</em> {snap("/images/events/bull-vs-bear-crew.jpg")} people{" "}
+          {snap("/images/events/pizza-party.jpg")} say <em style={{ color: "var(--pink)" }}>yes</em> to.{" "}
+          {snap("/images/events/pickleball.jpg")} sino g?
         </p>
       </section>
       <div className="checks" aria-hidden="true" />
