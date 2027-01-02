@@ -11,7 +11,7 @@ export const clients: Client[] = [
   { name: "GN Ventures", logo: "/images/brands/gn-ventures-logo.jpg" },
   { name: "MAZAL", logo: "/images/brands/mazal-liquid-metal.webp" },
   { name: "Chainlink", logo: "/images/brands/chainlink-logo.png", light: true },
-  { name: "LBank" },
+  { name: "LBank", logo: "/images/brands/lbank-logo.png" },
   { name: "OKX Wallet" },
   { name: "PizzaDAO", logo: "/images/brands/pizzadao-logo.png" },
   { name: "FundedXYZ", logo: "/images/brands/fundedxyz-logo.svg" },
