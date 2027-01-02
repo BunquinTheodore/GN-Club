@@ -3,18 +3,20 @@ import { Plus } from "lucide-react";
 
 export function Faq() {
   return (
-    <section id="faq" className="bg-white px-4 py-16 text-black md:px-8 md:py-24">
-      <h2 className="display text-[clamp(3rem,11vw,11rem)]">ask away</h2>
-      <div className="mt-10 border-t-[3px] border-black">
-        {faq.map((item) => (
-          <details key={item.question} name="faq" className="group border-b-[3px] border-black">
-            <summary className="flex cursor-pointer list-none items-center justify-between gap-4 py-6 text-xl font-extrabold md:text-3xl [&::-webkit-details-marker]:hidden">
-              {item.question}
-              <Plus aria-hidden className="size-7 shrink-0 transition-transform duration-300 group-open:rotate-45" />
-            </summary>
-            <p className="max-w-2xl pb-6 text-lg leading-relaxed">{item.answer}</p>
-          </details>
-        ))}
+    <section id="faq" className="section bg-white text-black">
+      <div className="wrap grid gap-x-6 gap-y-10 lg:grid-cols-12">
+        <h2 className="t-section lg:col-span-5">ask away</h2>
+        <div className="lg:col-span-7">
+          {faq.map((item) => (
+            <details key={item.question} name="faq" className="group">
+              <summary className="t-lead flex cursor-pointer list-none items-start justify-between gap-6 py-4 !font-extrabold hover:text-violet [&::-webkit-details-marker]:hidden">
+                {item.question}
+                <Plus aria-hidden className="mt-0.5 size-7 shrink-0 transition-transform duration-300 group-open:rotate-45" />
+              </summary>
+              <p className="max-w-2xl pb-6 pr-12 text-lg leading-relaxed">{item.answer}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   );
