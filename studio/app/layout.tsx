@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   // A design proposal: not for search engines while gnclubs.events is the live site.
   robots: { index: false, follow: false },
   openGraph: { title, description: site.bioShort, siteName: "GN Club", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#0d110c" };
