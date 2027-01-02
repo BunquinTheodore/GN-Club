@@ -1,35 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4f4f2;
-  --ink: #0a0a0a;
-  --ink-soft: #161616;
-  --card: #ffffff;
-  --sub: #7a7a76;
-  --line: #e3e3e0;
-  --line-dark: rgba(255, 255, 255, 0.12);
-  --lime: #c6f24e;
-  --radius-panel: 28px;
-  --radius-card: 20px;
+  --black: #000000;
+  --white: #ffffff;
+  --lime: #caf14a;
+  --cyan: #05bee6;
+  --sun: #fcd323;
+  --pink: #ff4fae;
+  --violet: #4b22f4;
 }
 
 @theme inline {
-  --color-paper: var(--paper);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-card: var(--card);
-  --color-sub: var(--sub);
-  --color-line: var(--line);
-  --color-line-dark: var(--line-dark);
+  --color-black: var(--black);
+  --color-white: var(--white);
   --color-lime: var(--lime);
-  --color-amber: #fbbf24;
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius-panel: var(--radius-panel);
-  --radius-card: var(--radius-card);
-}
-
-html {
-  scroll-behavior: smooth;
+  --color-cyan: var(--cyan);
+  --color-sun: var(--sun);
+  --color-pink: var(--pink);
+  --color-violet: var(--violet);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
 }
 
 html.lenis,
@@ -37,107 +27,111 @@ html.lenis body {
   height: auto;
 }
 
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
-}
-
 body {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--black);
+  color: var(--white);
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--lime);
+  color: var(--black);
 }
 
-/* Slim scrollbar on the light page. */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--paper);
-}
-::-webkit-scrollbar-thumb {
-  background: #cfcfcb;
-  border: 3px solid var(--paper);
-  border-radius: 8px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #a8a8a3;
-}
-
-:focus-visible {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* The ink ring cannot be seen on the dark panels. */
-.bg-ink :focus-visible {
-  outline-color: var(--lime);
-}
-
-.bg-ink .bg-card :focus-visible {
-  outline-color: var(--ink);
-}
-
-/* Anchored sections clear the fixed nav. */
 section[id] {
-  scroll-margin-top: 92px;
+  scroll-margin-top: 72px;
 }
 
-/* Grayscale photo treatment — Fabrica's monochrome imagery. */
+section:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* A white ring inside a dark one shows on every background colour. */
+:focus-visible {
+  outline: 3px solid var(--white) !important;
+  outline-offset: 2px;
+  box-shadow: 0 0 0 7px var(--black) !important;
+}
+
 @layer components {
-  .photo-mono {
-    filter: grayscale(1) contrast(1.04);
+  .display {
+    font-family: var(--font-display);
+    font-weight: 900;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    text-transform: lowercase;
+    font-stretch: 100%;
+  }
+  @media (min-width: 768px) {
+    .display {
+      font-stretch: 125%;
+    }
+  }
+
+  /* Chunky button with a hard shadow that presses in. */
+  .btn {
+    display: inline-flex;
+    min-height: 3.25rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    border: 3px solid var(--black);
+    border-radius: 14px;
+    font-weight: 800;
+    color: var(--black);
+    box-shadow: 5px 5px 0 var(--shadow, var(--black));
+    transition:
+      transform 0.15s,
+      box-shadow 0.15s;
+  }
+  .btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 var(--shadow, var(--black));
+  }
+  .btn:active {
+    transform: translate(5px, 5px);
+    box-shadow: 0 0 0 var(--shadow, var(--black));
   }
 }
 
-/* Client strip + testimonial marquee. */
-@keyframes gn-marquee {
+/* One orchestrated entrance: the headline stretches open, the logo drops in. */
+@keyframes stretch-in {
   from {
-    transform: translateX(0);
+    font-stretch: 50%;
+    opacity: 0;
+    transform: translateY(0.4em);
   }
+}
+.stretch-in {
+  animation: stretch-in 1s cubic-bezier(0.2, 1.3, 0.3, 1) both;
+}
+
+@keyframes drop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4) rotate(-14deg);
+  }
+}
+.drop-in {
+  animation: drop-in 0.9s cubic-bezier(0.2, 1.5, 0.35, 1) both;
+}
+
+@keyframes frame-run {
   to {
-    transform: translateX(-50%);
+    stroke-dashoffset: -1000;
   }
 }
-
-.gn-marquee {
-  animation: gn-marquee 38s linear infinite;
-}
-
-.gn-marquee:hover {
-  animation-play-state: paused;
-}
-
-/* Subtle film grain on the big dark panels, like the Framer original. */
-.grain {
-  position: relative;
-}
-
-.grain::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  opacity: 0.5;
-  mix-blend-mode: overlay;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+.frame-run {
+  animation: frame-run 7s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  .gn-marquee {
-    animation: none;
-  }
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }

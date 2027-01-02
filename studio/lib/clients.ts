@@ -18,6 +18,4 @@ export const clients: Client[] = [
   { name: "FundedXYZ" },
   { name: "Trade Paradex" },
   { name: "Worldbex" },
-  { name: "Studio One" },
-  { name: "Founders Summit" },
 ];

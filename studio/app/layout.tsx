@@ -1,35 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Anybody, Figtree } from "next/font/google";
 import { site } from "@/lib/site";
-import { SmoothScroll } from "@/components/motion";
+import { Motion } from "@/components/motion";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
+const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display-face" });
+const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
+
+const title = "GN Club | Events that move your community";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://proposal.gnclubs.events"),
-  title: "GN Club Studio | Event Production, Activations & Community Experiences",
+  title,
   description: site.bio,
   // A design proposal: not for search engines while gnclubs.events is the live site.
   robots: { index: false, follow: false },
-  openGraph: {
-    title: "GN Club Studio | Event Production, Activations & Community Experiences",
-    description: site.bioShort,
-    siteName: "GN Club Studio",
-    type: "website",
-  },
+  openGraph: { title, description: site.bioShort, siteName: "GN Club", type: "website" },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#0a0a0a",
-};
+export const viewport: Viewport = { themeColor: "#000000" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="bg-paper font-sans text-ink antialiased">
-        {children}
-        <SmoothScroll />
+    <html lang="en" className={`${display.variable} ${body.variable}`}>
+      <body className="font-sans antialiased">
+        <Motion>{children}</Motion>
       </body>
     </html>
   );

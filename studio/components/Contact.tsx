@@ -10,15 +10,13 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { ArrowUpRight, Loader2 } from "lucide-react";
+import { Loader2 } from "lucide-react";
 import { contactFetch as fetch, prepareToken } from "@/lib/contactFetch"; // adds the form token
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
-import { SectionTag, PillLink } from "@/components/marks";
-import { Reveal } from "@/components/motion";
 
 const fieldClass =
-  "w-full rounded-xl border border-white/15 bg-white/5 px-4 py-3.5 text-base text-white placeholder:text-white/40 outline-none transition-colors hover:border-white/30 focus:border-lime/70 aria-invalid:border-amber/70 md:text-sm";
+  "w-full rounded-xl border-2 border-white/25 bg-black px-4 py-3.5 text-base text-white placeholder:text-white/60 outline-none transition-colors hover:border-white/50 focus:border-lime aria-invalid:border-sun";
 
 const REQUEST_TIMEOUT_MS = 20_000;
 const EMAIL = /^[^\s@<>(),;:"]+@[^\s@<>(),;:"]+\.[^\s@<>(),;:"]+$/;
@@ -59,47 +57,23 @@ const never = () => () => {};
 
 export function Contact() {
   return (
-    <section id="contact" className="px-2.5 pt-24 sm:px-3 md:pt-32">
-      <div className="grain rounded-panel bg-ink px-5 py-16 md:px-12 md:py-24">
-        <Reveal>
-          <SectionTag dark>Contact</SectionTag>
-        </Reveal>
-        <div className="mt-10 grid gap-14 md:mt-16 lg:grid-cols-2">
-          <div>
-            <Reveal delay={0.05}>
-              <h2 className="text-[clamp(4rem,10vw,9rem)] font-semibold leading-[0.9] tracking-[-0.05em] text-white">
-                Let&apos;s talk.
-              </h2>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <div className="mt-8 max-w-md">
-                <p className="text-lg font-medium leading-snug tracking-tight text-white">
-                  Have a production in mind?
-                </p>
-                <p className="mt-3 text-[15px] leading-relaxed text-white/60">
-                  Tell us about the event you&apos;re planning and we&apos;ll come back with a scope, a timeline,
-                  and a team that runs it end to end.
-                </p>
-                <div className="mt-8 space-y-2 text-[15px]">
-                  <a href={`mailto:${site.contact.email}`} className="group inline-flex items-center gap-2 font-medium text-white">
-                    {site.contact.email}
-                    <ArrowUpRight className="size-4 text-white/50 transition-colors group-hover:text-lime" />
-                  </a>
-                  <p className="text-white/60">Manila, Philippines, and wherever the next production is.</p>
-                </div>
-                <div className="mt-10">
-                  <PillLink href={`mailto:${site.contact.email}`} dark>
-                    Talk to us
-                  </PillLink>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-          <Reveal delay={0.12}>
-            <div className="rounded-card bg-ink-soft p-6 md:p-8">
-              <ContactForm />
-            </div>
-          </Reveal>
+    <section id="contact" className="bg-violet px-4 py-16 md:px-8 md:py-24">
+      <h2 className="display text-[clamp(3rem,11vw,11rem)]">let&apos;s throw one</h2>
+      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
+        <div className="max-w-md">
+          <p className="text-xl font-bold leading-snug md:text-2xl">
+            Tell us about the event you&apos;re planning and we&apos;ll come back with a scope, a timeline, and a team
+            that runs it end to end.
+          </p>
+          <a
+            href={`mailto:${site.contact.email}`}
+            className="mt-6 inline-block break-all text-lg font-extrabold text-lime underline underline-offset-4"
+          >
+            {site.contact.email}
+          </a>
+        </div>
+        <div className="rounded-3xl bg-black p-5 md:p-8">
+          <ContactForm />
         </div>
       </div>
     </section>
@@ -218,16 +192,16 @@ function ContactForm() {
             </Field>
           </div>
           <Field name="service" label="What do you need help with?" problem={problems.service}>
-            <select id="service" name="service" required defaultValue="" aria-invalid={Boolean(problems.service)} aria-describedby={problems.service && "service-problem"} className={`${fieldClass} appearance-none invalid:text-white/40`}>
+            <select id="service" name="service" required defaultValue="" aria-invalid={Boolean(problems.service)} aria-describedby={problems.service && "service-problem"} className={`${fieldClass} appearance-none invalid:text-white/60`}>
               <option value="" disabled>
                 What do you need help with?
               </option>
               {services.map((s) => (
-                <option key={s.slug} value={s.title} className="text-ink">
+                <option key={s.slug} value={s.title} className="bg-white text-black">
                   {s.title}
                 </option>
               ))}
-              <option value="Something else" className="text-ink">
+              <option value="Something else" className="bg-white text-black">
                 Something else
               </option>
             </select>
@@ -250,7 +224,7 @@ function ContactForm() {
           type="submit"
           disabled={!ready}
           aria-disabled={sending}
-          className={`inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-lime px-6 text-sm font-medium text-ink transition-colors hover:bg-[#d7ff66] sm:w-auto ${sending ? "cursor-progress" : ""}`}
+          className={`btn w-full bg-lime [--shadow:var(--pink)] sm:w-auto ${sending ? "cursor-progress" : ""}`}
         >
           {status.step === "writing" && "Send message"}
           {away && (
@@ -263,7 +237,7 @@ function ContactForm() {
         </button>
 
         <noscript>
-          <p className="text-xs text-amber">
+          <p className="text-xs text-sun">
             This form needs JavaScript. Without it, please email {site.contact.email}.
           </p>
         </noscript>
@@ -312,7 +286,7 @@ function Field({ name, label, problem, children }: { name: string; label: string
       </label>
       {children}
       {problem && (
-        <p id={`${name}-problem`} className="mt-1.5 text-xs text-amber">
+        <p id={`${name}-problem`} className="mt-1.5 text-xs text-sun">
           {problem}
         </p>
       )}
@@ -329,9 +303,9 @@ function Confirmation({ email, onAnother }: { email: string; onAnother: () => vo
   }, []);
 
   return (
-    <div className="rounded-card border border-white/10 bg-ink p-8">
+    <div className="py-4">
       <div ref={panel} tabIndex={-1} role="status" className="outline-none">
-        <h3 className="text-3xl font-medium tracking-tight text-white">Message sent.</h3>
+        <h3 className="display text-3xl text-white">Message sent.</h3>
         <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/60">
           We read every inquiry personally. Expect a reply within one business day, at{" "}
           <span className="break-words text-white">{email}</span>.
