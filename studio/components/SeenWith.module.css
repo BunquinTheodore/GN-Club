@@ -41,6 +41,28 @@
   background: #fff;
 }
 
+/* A white logo turned black for a white panel. */
+.ink {
+  filter: brightness(0);
+}
+
+/* Two to a row: the third pair moves up so dark and light still take turns. */
+@media (max-width: 699px) {
+  .wall li:nth-child(5),
+  .wall li:nth-child(6) {
+    order: 1;
+  }
+
+  .wall li:nth-child(3),
+  .wall li:nth-child(4) {
+    order: 2;
+  }
+
+  .wall li:nth-child(n + 7) {
+    order: 3;
+  }
+}
+
 .wall span {
   max-width: 100%;
   font-size: clamp(17px, 2vw, 34px);
