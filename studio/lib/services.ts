@@ -33,7 +33,7 @@ export const services: Service[] = [
     ],
     photos: [
       { src: "/images/services/party-selfie.jpg", alt: "Friends crowding into a group selfie at the pizza party" },
-      { src: "/images/services/naos-team.jpg", alt: "A large group posing together in front of the CJC Race backdrop" },
+      { src: "/images/services/cjc-crowd.jpg", alt: "A large crowd posing together in front of the CJC Race backdrop" },
       { src: "/images/services/table-crew.jpg", alt: "Friends posing together around a cafe table" },
     ],
   },
@@ -44,6 +44,7 @@ export const services: Service[] = [
     items: ["3D Virtual Production and Management", "Live/Prerecorded Streaming", "Hybrid Event"],
     photos: [
       { src: "/images/services/drive-online.jpg", alt: "Crew member in a headset at the streaming control desk" },
+      { src: "/images/services/crew-in-arena.jpg", alt: "Three GN Club crew members posing in the arena" },
       { src: "/images/services/bull-vs-bear-run-02-live-commentary.jpg", alt: "Commentator speaking into a microphone beside traders at laptops" },
     ],
   },
@@ -66,6 +67,7 @@ export const services: Service[] = [
     photos: [
       { src: "/images/services/drive-wocee-videographer.jpg", alt: "Videographer filming a stage from the audience" },
       { src: "/images/services/drive-video-gallery-2.jpg", alt: "Camera screen framing the stage during a show" },
+      { src: "/images/services/crew-portrait.jpg", alt: "Attendee laughing beside the lit GN Club sign" },
     ],
   },
   {
@@ -76,6 +78,7 @@ export const services: Service[] = [
     photos: [
       { src: "/images/services/drive-logistics-gallery-3.jpg", alt: "Row of laptops set up and running at a long event table" },
       { src: "/images/services/drive-logistics.jpg", alt: "Competition tables and screens set up in the venue" },
+      { src: "/images/services/race-arena.jpg", alt: "Players at their desks facing three screens at a CJC Race event" },
     ],
   },
   {
