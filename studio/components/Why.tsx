@@ -4,9 +4,9 @@ import styles from "./Why.module.css";
 
 /** Owner-confirmed figures, plus the number of services listed on this page. */
 const figures = [
-  { value: 4, label: "years running" },
-  { value: 7, label: "countries" },
-  { value: services.length, label: "services, one team" },
+  { value: 4, label: "Years Running" },
+  { value: 7, label: "Countries" },
+  { value: services.length, label: "Services, One Team" },
 ];
 
 const reasons = [

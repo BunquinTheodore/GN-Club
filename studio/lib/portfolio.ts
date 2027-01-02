@@ -9,8 +9,8 @@ export type EventPhoto = {
 export const featuredEvents: EventPhoto[] = [
   { title: "WOCEE 2026", kind: "Consumer Electronics Expo", image: "wocee" },
   { title: "2026 Global Pizza Party", kind: "Community and meetup", image: "pizza-party" },
-  { title: "GN Club Lifestyle: Pickleball Edition", kind: "Community activation", image: "pickleball" },
-  { title: "LBank Coffee Consensus: Aster", kind: "Community and meetup", image: "coffee-aster-table" },
+  { title: "GN Club Lifestyle: Pickleball Edition", kind: "Community activation", image: "pickleball-3" },
+  { title: "LBank Coffee Consensus: Aster", kind: "Community and meetup", image: "coffee-aster-table-3" },
   { title: "CJC Race Launch", kind: "Product launch", image: "cjc-race-launch" },
   { title: "LBank Coffee Consensus: Las Piñas", kind: "Community and meetup", image: "coffee-las-pinas-table" },
   { title: "OKX Trading Battlegrounds", kind: "Trading and esports", image: "okx-battlegrounds" },

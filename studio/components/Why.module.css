@@ -11,6 +11,7 @@
 }
 
 .figures li {
+  text-align: center;
   font-size: clamp(16px, 1.8vw, 34px);
   font-weight: 800;
   line-height: 1.15;

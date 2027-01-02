@@ -91,6 +91,14 @@
   text-wrap: pretty;
 }
 
+@media (min-width: 1000px) {
+  .row p {
+    max-width: none;
+    font-size: min(1.12em, 1.55vw);
+    white-space: nowrap;
+  }
+}
+
 .buttons {
   display: flex;
   flex-wrap: wrap;
