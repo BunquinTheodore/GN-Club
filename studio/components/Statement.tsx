@@ -8,9 +8,9 @@ export function Statement() {
       <div className="checks" aria-hidden="true" />
       <section aria-label="What we do in one line" className="section say-band">
         <p className="display">
-          we throw <em style={{ color: "var(--lime)" }}>events</em> {snap("/images/events/bull-vs-bear-crew.jpg")} people{" "}
-          {snap("/images/events/pizza-party.jpg")} say <em style={{ color: "var(--pink)" }}>yes</em> to.{" "}
-          {snap("/images/events/pickleball.jpg")} sino g?
+          we bring <em style={{ color: "var(--lime)" }}>life</em> {snap("/images/events/bull-vs-bear-crew.jpg")} and{" "}
+          <em style={{ color: "var(--cyan)" }}>energy</em> {snap("/images/events/pizza-party.jpg")} to your{" "}
+          <em style={{ color: "var(--pink)" }}>brands</em>. {snap("/images/events/pickleball.jpg")} sino g?
         </p>
       </section>
       <div className="checks" aria-hidden="true" />
