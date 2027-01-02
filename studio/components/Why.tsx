@@ -59,7 +59,7 @@ export function LogoStrip() {
   return (
     <svg className={styles.strip} viewBox="0 0 3600 250" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
       {STRIP_LOGOS.map((x) => (
-        <image key={x} href="/brand/gn-club-logo.svg" x={x} y="35" width="250" height="180" />
+        <image key={x} href="/brand/gn-club-sticker.svg" x={x} y="35" width="250" height="180" />
       ))}
     </svg>
   );

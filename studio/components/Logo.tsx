@@ -9,7 +9,7 @@ type LogoProps = {
 };
 
 /** The original GN Club artwork in its frame, as a vector. */
-export function Logo({ className, alt = "", sticker = false, lazy = false }: LogoProps) {
+export function Logo({ className, alt = "", sticker = true, lazy = false }: LogoProps) {
   const [src, width, height] = sticker
     ? ["/brand/gn-club-sticker.svg", 1284, 938]
     : ["/brand/gn-club-logo.svg", 1240, 894];

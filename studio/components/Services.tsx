@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import type { MouseEvent } from "react";
 import { services } from "@/lib/services";
 import styles from "./Services.module.css";
@@ -32,6 +33,18 @@ export function Services() {
                   <li key={item}>{item}</li>
                 ))}
               </ul>
+              <div className={styles.photos}>
+                {service.photos.map((photo) => (
+                  <figure key={photo.src}>
+                    <Image
+                      src={photo.src}
+                      alt={photo.alt}
+                      fill
+                      sizes="(max-width: 600px) 92vw, (max-width: 1100px) 45vw, 30vw"
+                    />
+                  </figure>
+                ))}
+              </div>
             </div>
           </details>
         ))}

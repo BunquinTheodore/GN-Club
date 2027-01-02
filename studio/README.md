@@ -43,8 +43,8 @@ The logo is the original artwork as a vector in `public/brand/`, also as a stick
 | Moving event photos, logo, sticker crowd, headline | `Hero`, `Mosaic`, `lib/mosaic.ts` | `lib/site.ts`, `public/images/crowd/` |
 | Running tape | `Tape` | in the file |
 | Event wall, photo or poster | `Work`, `EventCard` | `lib/portfolio.ts`, `public/images/events/` |
-| Brands | `SeenWith` | `lib/clients.ts` |
-| Services | `Services` | `lib/services.ts` |
+| Brands | `SeenWith` | `lib/clients.ts`, `public/images/brands/` |
+| Services | `Services` | `lib/services.ts`, `public/images/services/` |
 | Why GN Club, with the figures | `Why` | in the file, owner-confirmed: 4 years, 7 countries |
 | Crew | `Crew` | `lib/team.ts` |
 | Questions | `Faq` | `lib/faq.ts` |

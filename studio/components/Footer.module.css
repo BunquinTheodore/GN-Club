@@ -4,20 +4,13 @@
   --focus: var(--lime);
 }
 
-.frames {
-  display: block;
-  width: 100%;
-  height: clamp(230px, 40vw, 1040px);
-  background: #ff7b1c;
-}
-
 .line {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 12px 30px;
-  padding: 30px var(--gutter) 36px;
+  padding: 12px var(--gutter);
 }
 
 .line ul {
@@ -40,31 +33,3 @@
   color: var(--lime);
 }
 
-/* The rings of the frame pulse outwards from the logo. */
-.frames rect {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: pulse 3s ease-in-out infinite;
-}
-
-.frames rect:nth-of-type(1) {
-  animation-delay: 0.6s;
-}
-
-.frames rect:nth-of-type(2) {
-  animation-delay: 0.45s;
-}
-
-.frames rect:nth-of-type(3) {
-  animation-delay: 0.3s;
-}
-
-.frames rect:nth-of-type(4) {
-  animation-delay: 0.15s;
-}
-
-@keyframes pulse {
-  50% {
-    scale: 1.05;
-  }
-}

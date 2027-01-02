@@ -122,6 +122,42 @@
   }
 }
 
+/* Comic print: dots in one corner of each section, paper grain over everything, headings printed with an offset. */
+.section {
+  isolation: isolate;
+}
+
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(currentColor 2px, transparent 2.6px) 0 0 / 15px 15px;
+  mask-image: linear-gradient(225deg, #000, transparent 42%), linear-gradient(45deg, #000, transparent 30%);
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 25;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.09;
+  pointer-events: none;
+}
+
+.heading {
+  text-shadow: 0.05em 0.05em 0 var(--shadow, var(--pink));
+}
+
+#services,
+#team,
+[aria-labelledby="why-title"] {
+  --shadow: var(--paper);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

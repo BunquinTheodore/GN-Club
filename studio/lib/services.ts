@@ -1,8 +1,14 @@
+export type Photo = {
+  src: string;
+  alt: string;
+};
+
 export type Service = {
   slug: string;
   title: string;
   blurb: string;
   items: string[];
+  photos: Photo[];
 };
 
 /** Same eight services as the main site, trimmed for the accordion rows. */
@@ -25,18 +31,31 @@ export const services: Service[] = [
       "Parties",
       "Roadshow Presentations",
     ],
+    photos: [
+      { src: "/images/services/drive-work-3.jpg", alt: "Crowd posing together at a Trading Battle Grounds event" },
+      { src: "/images/services/drive-activations-gallery-2.jpg", alt: "Attendees gathered in front of the event stage screens" },
+      { src: "/images/services/naos-activations.jpg", alt: "Guests and a camera crew on the activation floor" },
+    ],
   },
   {
     slug: "online-events",
     title: "Online Events",
     blurb: "Studio grade virtual production for audiences who never leave their seat.",
     items: ["3D Virtual Production and Management", "Live/Prerecorded Streaming", "Hybrid Event"],
+    photos: [
+      { src: "/images/services/drive-online.jpg", alt: "Crew member in a headset at the streaming control desk" },
+      { src: "/images/services/bull-vs-bear-run-02-live-commentary.jpg", alt: "Commentator speaking into a microphone beside traders at laptops" },
+    ],
   },
   {
     slug: "digital",
     title: "Digital",
     blurb: "The web, app, and marketing layer behind every activation.",
     items: ["Website development", "Digital marketing", "App design and development", "Augmented reality"],
+    photos: [
+      { src: "/images/services/drive-digital.jpg", alt: "Laptop showing a trading chart at an event table" },
+      { src: "/images/services/drive-digital-gallery-2.jpg", alt: "Participants on laptops under a live chart screen" },
+    ],
   },
   {
     slug: "video-production",
@@ -44,12 +63,20 @@ export const services: Service[] = [
     blurb:
       "Capturing and cutting the story while it's still happening: from live coverage to a dedicated studio shoot.",
     items: ["Shooting", "Same Day Edit", "Animation", "Video Editing", "Photo Ops"],
+    photos: [
+      { src: "/images/services/drive-wocee-videographer.jpg", alt: "Videographer filming a stage from the audience" },
+      { src: "/images/services/drive-video-gallery-2.jpg", alt: "Camera screen framing the stage during a show" },
+    ],
   },
   {
     slug: "logistics",
     title: "Logistics",
     blurb: "The quiet infrastructure that keeps an event on schedule.",
     items: ["Data Processing", "Corporate Courier Servicing"],
+    photos: [
+      { src: "/images/services/drive-logistics-gallery-3.jpg", alt: "Row of laptops set up and running at a long event table" },
+      { src: "/images/services/drive-logistics.jpg", alt: "Competition tables and screens set up in the venue" },
+    ],
   },
   {
     slug: "fabrication-and-build",
@@ -63,17 +90,30 @@ export const services: Service[] = [
       "Manpower Deployment",
       "Speaker Booking",
     ],
+    photos: [
+      { src: "/images/services/wocee-01-nexus-stage.jpg", alt: "The Nexus Stage set with lighting truss and screens" },
+      { src: "/images/services/coinfest-bali-03-fundedxyz-booth.jpg", alt: "FundedXYZ exhibit booth with screen and signage" },
+    ],
   },
   {
     slug: "studio-and-podcast",
     title: "Studio & Podcast Production",
     blurb: "A dedicated studio space for brand shoots, podcast recording, and photoshoot sessions.",
     items: ["Studio Shoot", "Podcast Recording & Photoshoot"],
+    photos: [
+      { src: "/images/services/naos-studio.jpg", alt: "Host holding a microphone beside studio equipment" },
+      { src: "/images/services/naos-stage.jpg", alt: "Host speaking into a microphone in front of a backdrop" },
+    ],
   },
   {
     slug: "brand-merchandising",
     title: "Brand Merchandising",
     blurb: "Custom apparel and shirt printing to put a brand on every attendee.",
     items: ["Custom Merch Design", "Shirt Printing", "Bulk Fulfillment"],
+    photos: [
+      { src: "/images/services/drive-work-4.jpg", alt: "Group holding printed event shirts" },
+      { src: "/images/services/drive-merch-gallery-2.jpg", alt: "Guests showing printed shirts at CJC Race" },
+      { src: "/images/services/drive-merch.jpg", alt: "Group holding a branded jacket" },
+    ],
   },
 ];
