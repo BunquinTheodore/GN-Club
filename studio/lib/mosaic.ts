@@ -1,12 +1,12 @@
 /**
- * The hero's wall of event faces: rows of slanted tiles drift past in turn left and right, and now and then a tile flips
+ * The hero's wall of event photos: rows of slanted tiles drift past in turn left and right, and now and then a tile flips
  * between a photo and its poster version.
  */
 
-/** Two sheets with the same faces in the same order, as photos and as posters. */
-const SHEETS = { small: ["faces-photo-small", "faces-poster-small"], large: ["faces-photo", "faces-poster"] };
+/** Two sheets with the same event photos in the same order, as photos and as posters. */
+const SHEETS = { small: ["wall-photo-small", "wall-poster-small"], large: ["wall-photo", "wall-poster"] };
 const SHEET_COLUMNS = 10;
-const FACES = 60;
+const PHOTOS = 60;
 
 const MAX_ROWS = 7;
 /** How far the top of a tile leans to the right, as a part of its height. */
@@ -43,7 +43,7 @@ export function startMosaic(canvas: HTMLCanvasElement) {
   let size = 0;
   let gap = 0;
   let rows = MAX_ROWS;
-  let facesPerRow = 0;
+  let photosPerRow = 0;
   let tiles: HTMLCanvasElement[][] = [];
 
   let time = 0;
@@ -57,18 +57,18 @@ export function startMosaic(canvas: HTMLCanvasElement) {
     width = canvas.width = Math.round(canvas.clientWidth * ratio);
     height = canvas.height = Math.round(canvas.clientHeight * ratio);
     gap = Math.round(GAP_PX * ratio);
-    // As many rows as fit without the same face showing twice in one row.
+    // As many rows as fit without the same photo showing twice in one row.
     for (rows = MAX_ROWS; rows > 1; rows--) {
-      facesPerRow = Math.floor(FACES / rows);
+      photosPerRow = Math.floor(PHOTOS / rows);
       const pitch = height / rows;
-      if (facesPerRow >= Math.ceil((width + pitch * 1.25) / pitch) + 1) break;
+      if (photosPerRow >= Math.ceil((width + pitch * 1.25) / pitch) + 1) break;
     }
-    facesPerRow = Math.floor(FACES / rows);
+    photosPerRow = Math.floor(PHOTOS / rows);
     size = Math.ceil(height / rows) - gap;
     if (size <= 0 || !sheets.every((sheet) => sheet.complete && sheet.naturalWidth)) return;
     // Cutting is the slow part, and dragging a window edge mostly leaves the tile size as it was.
     if (tiles[0]?.[0].height !== size) {
-      tiles = sheets.map((sheet) => Array.from({ length: FACES }, (_, face) => cutTile(sheet, face, size)));
+      tiles = sheets.map((sheet) => Array.from({ length: PHOTOS }, (_, photo) => cutTile(sheet, photo, size)));
     }
     draw();
   }
@@ -90,9 +90,9 @@ export function startMosaic(canvas: HTMLCanvasElement) {
       const { offset, first, last } = inView(row);
       for (let column = first; column <= last; column++) {
         const { poster, scale } = sideOf(row, column);
-        const face = (row % rows) * facesPerRow + (((column % facesPerRow) + facesPerRow) % facesPerRow);
+        const photo = (row % rows) * photosPerRow + (((column % photosPerRow) + photosPerRow) % photosPerRow);
         const x = column * pitch - offset + (tileWidth * (1 - scale)) / 2;
-        context.drawImage(tiles[poster ? 1 : 0][face], x, row * pitch, tileWidth * scale, size);
+        context.drawImage(tiles[poster ? 1 : 0][photo], x, row * pitch, tileWidth * scale, size);
       }
     }
   }
@@ -179,8 +179,8 @@ export function startMosaic(canvas: HTMLCanvasElement) {
   };
 }
 
-/** One face, cut to the slanted tile shape once so that every frame only has to copy it. */
-function cutTile(sheet: HTMLImageElement, face: number, size: number) {
+/** One photo, cut to the slanted tile shape once so that every frame only has to copy it. */
+function cutTile(sheet: HTMLImageElement, photo: number, size: number) {
   const tile = document.createElement("canvas");
   const width = (tile.width = Math.ceil(size * (1 + LEAN)));
   tile.height = size;
@@ -195,8 +195,8 @@ function cutTile(sheet: HTMLImageElement, face: number, size: number) {
   context.clip();
   const square = sheet.naturalWidth / SHEET_COLUMNS;
   const cropHeight = (square * size) / width;
-  const left = (face % SHEET_COLUMNS) * square;
-  const top = Math.floor(face / SHEET_COLUMNS) * square + (square - cropHeight) * 0.3;
+  const left = (photo % SHEET_COLUMNS) * square;
+  const top = Math.floor(photo / SHEET_COLUMNS) * square + (square - cropHeight) * 0.3;
   context.drawImage(sheet, left, top, square, cropHeight, 0, 0, width, size);
   return tile;
 }

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import { startMosaic } from "@/lib/mosaic";
 
-/** The moving wall of event faces. Pressing it flips every tile, in a wave from the middle. */
+/** The moving wall of event photos. Pressing it flips every tile, in a wave from the middle. */
 export function Mosaic({ className, children }: { className?: string; children: ReactNode }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const mosaic = useRef<ReturnType<typeof startMosaic>>(null);
