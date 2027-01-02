@@ -12,7 +12,7 @@ export const clients: Client[] = [
   { name: "MAZAL", logo: "/images/brands/mazal-liquid-metal.webp" },
   { name: "Chainlink", logo: "/images/brands/chainlink-logo.png", light: true },
   { name: "LBank", logo: "/images/brands/lbank-logo.png" },
-  { name: "OKX Wallet" },
+  { name: "OKX Wallet", logo: "/images/brands/okx-wallet-logo.png" },
   { name: "PizzaDAO", logo: "/images/brands/pizzadao-logo.png" },
   { name: "FundedXYZ", logo: "/images/brands/fundedxyz-logo.svg" },
   { name: "Trade Paradex", logo: "/images/brands/paradex-logo.svg" },
