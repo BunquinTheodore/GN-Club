@@ -1,0 +1,78 @@
+.crew {
+  overflow: clip;
+  background: var(--sun);
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 3vw, 50px);
+  margin-top: clamp(24px, 3.4vw, 56px);
+}
+
+.people li {
+  text-align: center;
+}
+
+.people img {
+  width: 100%;
+  aspect-ratio: 1.14;
+  object-fit: contain;
+  object-position: bottom;
+  transition: transform 0.2s;
+}
+
+.people li:nth-child(3n + 1) img {
+  transform: rotate(-3deg);
+}
+
+.people li:nth-child(3n + 2) img {
+  transform: rotate(2deg);
+}
+
+.people li:nth-child(3n) img {
+  transform: rotate(-2deg);
+}
+
+@media (hover: hover) {
+  .people li:hover img {
+    transform: rotate(0) scale(1.05);
+  }
+}
+
+.name {
+  position: relative;
+  display: inline-block;
+  margin-top: -18px;
+  padding: 12px 24px 15px;
+  background: var(--ink);
+  color: var(--paper);
+  font: italic 900 clamp(20px, 2.4vw, 52px) / 1.02 var(--face);
+  font-stretch: 118%;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+}
+
+.role {
+  margin-top: 12px;
+  font-size: clamp(17px, 1.5vw, 28px);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+@media (max-width: 760px) {
+  .people {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .people img {
+    max-width: 360px;
+    margin: auto;
+  }
+
+  .name {
+    font-size: min(26px, 7.4vw);
+  }
+}

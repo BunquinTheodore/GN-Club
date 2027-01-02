@@ -1,0 +1,50 @@
+/* Clips the ends of the slanted tape, which reach past the screen, but not its top and bottom edges. */
+.clip {
+  position: relative;
+  z-index: 5;
+  overflow-x: clip;
+}
+
+.tape {
+  overflow: hidden;
+  margin-block: -14px;
+  border-block: 5px solid var(--ink);
+  background: var(--sun);
+  white-space: nowrap;
+  transform: rotate(-1.4deg) scale(1.03);
+}
+
+.track {
+  display: inline-flex;
+  padding: 13px 0 15px;
+  animation: run 72s linear infinite;
+}
+
+.track span {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding-right: 0.5em;
+  font: italic 900 clamp(24px, 3vw, 42px) / 1 var(--face);
+  font-stretch: 125%;
+  letter-spacing: -0.04em;
+}
+
+.track img {
+  flex: none;
+  width: 1.87em;
+  max-width: none;
+  height: auto;
+}
+
+@media (hover: hover) {
+  .tape:hover .track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes run {
+  to {
+    transform: translateX(-50%);
+  }
+}

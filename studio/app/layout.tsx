@@ -1,11 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Anybody, Figtree } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { site } from "@/lib/site";
-import { Motion } from "@/components/motion";
 import "./globals.css";
 
-const display = Anybody({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display-face" });
-const body = Figtree({ subsets: ["latin"], variable: "--font-body" });
+const archivo = Archivo({ subsets: ["latin"], style: ["normal", "italic"], axes: ["wdth"], variable: "--font-archivo" });
 
 const title = "GN Club | Events that move your community";
 
@@ -18,14 +16,12 @@ export const metadata: Metadata = {
   openGraph: { title, description: site.bioShort, siteName: "GN Club", type: "website" },
 };
 
-export const viewport: Viewport = { themeColor: "#000000" };
+export const viewport: Viewport = { themeColor: "#0d110c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
-      <body className="font-sans antialiased">
-        <Motion>{children}</Motion>
-      </body>
+    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+      <body>{children}</body>
     </html>
   );
 }
