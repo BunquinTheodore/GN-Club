@@ -33,7 +33,7 @@ export function Services() {
     <section id="services" className="section bg-cyan text-black">
       <div className="wrap">
         <h2 className="t-section">what we do</h2>
-        <ul className="relative mt-10 md:mt-14 lg:min-h-[42rem]">
+        <ul className="relative mt-14 md:mt-20 lg:min-h-[42rem]">
           {services.map((service, i) => {
             const open = openIndex === i;
             return (

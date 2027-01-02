@@ -7,7 +7,7 @@ export const faq: FaqItem[] = [
   {
     question: "What kind of events does GN Club take on?",
     answer:
-      "Mostly activations, conferences, product launches, and community events for tech and Web3 brands, anywhere from a single day activation to a multi day convention presence.",
+      "Mostly activations, conferences, product launches, and community events, anywhere from a single day activation to a multi day convention presence.",
   },
   {
     question: "Do you handle everything in house, or do you subcontract?",

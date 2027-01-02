@@ -17,8 +17,8 @@ const reasons = [
     text: "Strategy, build, staffing, AV, and stream all run in house, with a single point of contact.",
   },
   {
-    title: "built for tech and web3",
-    text: "Formats shaped for communities that live online: tournaments, launches, campus tours.",
+    title: "made for your crowd",
+    text: "Formats shaped to your community: tournaments, launches, campus tours.",
   },
   {
     title: "straight answers on scope",
@@ -45,7 +45,7 @@ export function Why() {
     <section id="why" className="section overflow-clip bg-lime text-black">
       <div className="wrap">
         <h2 className="t-section">why gn club</h2>
-        <ul ref={row} aria-label="GN Club in numbers" className="mt-10 grid grid-cols-3 gap-x-4 md:mt-14 md:gap-x-6">
+        <ul ref={row} aria-label="GN Club in numbers" className="mt-14 grid grid-cols-3 gap-x-4 md:mt-20 md:gap-x-8">
           {figures.map((figure) => (
             <li key={figure.label}>
               <motion.p
@@ -58,7 +58,7 @@ export function Why() {
             </li>
           ))}
         </ul>
-        <ul className="mt-16 grid gap-x-6 gap-y-10 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+        <ul className="mt-20 grid gap-x-8 gap-y-14 sm:grid-cols-2 md:mt-32 lg:grid-cols-4">
           {reasons.map((reason) => (
             <li key={reason.title}>
               <h3 className="t-title lg:min-h-[3em]">{reason.title}</h3>

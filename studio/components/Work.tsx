@@ -22,7 +22,7 @@ export function Work() {
         <h2 className="t-section">we threw these</h2>
         <p className="t-lead mt-5">Pick any event for the story.</p>
 
-        <ul className="wall mt-10 grid grid-cols-2 gap-x-4 gap-y-8 md:mt-14 md:grid-cols-12 md:gap-x-6 md:gap-y-10">
+        <ul className="wall mt-14 grid grid-cols-2 gap-x-5 gap-y-12 md:mt-20 md:grid-cols-12 md:gap-x-8 md:gap-y-16">
           {wall.map((project) => {
             const large = isLead(project);
             return (
@@ -50,8 +50,8 @@ export function Work() {
           })}
         </ul>
 
-        <h3 className="t-title mt-16 md:mt-24">and there&rsquo;s more</h3>
-        <ul className="mt-5 grid gap-x-6 sm:grid-cols-2 lg:grid-cols-4">
+        <h3 className="t-title mt-24 md:mt-36">and there&rsquo;s more</h3>
+        <ul className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-2 lg:grid-cols-4">
           {withoutPhotos.map((project) => (
             <li key={project.slug}>
               <button

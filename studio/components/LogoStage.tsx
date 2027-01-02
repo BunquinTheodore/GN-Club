@@ -4,8 +4,8 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { Logo } from "@/components/Logo";
 
-/** The colours of the logo's frame, there and back, so the frames never jump from one end to the other. */
-const COLORS = ["#05bee6", "#39e4e5", "#8bea9a", "#caf14a", "#fcd323", "#caf14a", "#8bea9a", "#39e4e5"];
+/** The logo's frame colours and on around the wheel, ending next to where it starts so the loop never jumps. */
+const COLORS = ["#05bee6", "#39e4e5", "#8bea9a", "#caf14a", "#fcd323", "#ff7a1a", "#ff4fae", "#a83be0", "#4b22f4", "#2372ed"];
 const FRAMES = 7;
 /** Frames sent out per second: at rest, and the most a click can add. */
 const REST_SPEED = 0.35;

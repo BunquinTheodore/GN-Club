@@ -16,7 +16,7 @@ export const services: Service[] = [
       "On ground experiences built to move a crowd, from a single product reveal to a multi day convention.",
     items: [
       "Various Activations",
-      "Flagship Tech Events",
+      "Flagship Events",
       "Trading Competitions",
       "Running Events",
       "Concerts",

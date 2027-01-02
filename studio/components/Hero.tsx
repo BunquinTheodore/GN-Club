@@ -3,10 +3,10 @@ import { LogoStage } from "@/components/LogoStage";
 export function Hero() {
   return (
     <section id="top" className="flex min-h-svh flex-col pt-16">
-      <LogoStage className="min-h-44 flex-1" logoClassName="my-[min(2.5rem,5svh)] w-[min(68vw,36rem,80svh-14rem)] min-w-44" />
-      <div className="wrap py-8 md:py-10">
-        {/* Sized so the first line runs the full width of the grid. */}
-        <h1 className="display -ml-[0.03em] whitespace-nowrap text-[12.8vw] leading-[0.94] md:text-[min(7.4vw,7.75rem)]">
+      <LogoStage className="min-h-[36svh] flex-1 md:min-h-[52svh]" logoClassName="my-[min(4rem,7svh)] w-[min(68vw,36rem,80svh-14rem)] min-w-44" />
+      <div className="wrap py-8 md:py-20">
+        {/* Kept short of the full width, so the words have room around them. */}
+        <h1 className="hero-title display -ml-[0.03em] whitespace-nowrap text-[12.8vw] leading-none md:text-[min(5.8vw,6.25rem)]">
           <span className="stretch-in block">
             events that <br className="md:hidden" />
             move<span className="md:hidden"> your</span>
@@ -15,7 +15,7 @@ export function Hero() {
             <span className="hidden md:inline">your </span>community
           </span>
         </h1>
-        <div className="mt-6 flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-8">
+        <div className="mt-10 flex flex-col gap-8 md:flex-row md:items-center md:justify-between md:gap-8">
           <p className="max-w-lg text-lg font-medium leading-snug">
             One in house team plans, builds and runs your event, from the first brief to the last cable packed.
           </p>
