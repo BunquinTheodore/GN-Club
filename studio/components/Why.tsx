@@ -52,7 +52,7 @@ export function Why() {
   );
 }
 
-const STRIP_LOGOS = Array.from({ length: 12 }, (_, index) => 60 + index * 290);
+const STRIP_LOGOS = Array.from({ length: 15 }, (_, index) => index * 290 - 230);
 
 /** A band of logos from edge to edge. */
 export function LogoStrip() {

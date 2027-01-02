@@ -36,7 +36,14 @@ const nextConfig: NextConfig = {
   // The repo root also has a lockfile; this app is its own Vercel project rooted at studio/.
   turbopack: { root: __dirname },
   async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
+    // The face wall and logo are fetched as they are, not through the image service. Keep them for a day, then check
+    // again in the background, so a return visit does not wait for them.
+    const cached = [{ key: "Cache-Control", value: "public, max-age=86400, stale-while-revalidate=604800" }];
+    return [
+      { source: "/:path*", headers: securityHeaders },
+      { source: "/images/crowd/:file*", headers: cached },
+      { source: "/brand/:file*", headers: cached },
+    ];
   },
   images: {
     // Only our own /public pictures go through the image service. Picture names are plain: letters, digits, dash and

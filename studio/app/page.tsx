@@ -1,3 +1,4 @@
+import { Motion } from "@/components/Motion";
 import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
 import { Tape } from "@/components/Tape";
@@ -30,6 +31,7 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
+      <Motion />
     </>
   );
 }

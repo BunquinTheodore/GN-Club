@@ -76,3 +76,26 @@
     font-size: min(26px, 7.4vw);
   }
 }
+
+.people img {
+  animation: sway 4s ease-in-out infinite alternate;
+}
+
+.people li:nth-child(2) img {
+  animation-delay: -1.4s;
+}
+
+.people li:nth-child(3) img {
+  animation-delay: -2.7s;
+}
+
+@keyframes sway {
+  from {
+    rotate: -2.5deg;
+    translate: 0 0;
+  }
+  to {
+    rotate: 2.5deg;
+    translate: 0 -10px;
+  }
+}
