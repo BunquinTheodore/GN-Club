@@ -16,12 +16,8 @@
   gap: clamp(18px, 2.2vw, 34px);
 }
 
-/* Two large photos, two rows of three, one row of four. */
+/* Two large photos, then three rows of three. */
 .wall li {
-  grid-column: span 3;
-}
-
-.wall li:nth-child(-n + 8) {
   grid-column: span 4;
 }
 
@@ -96,6 +92,11 @@
 @media (max-width: 900px) {
   .wall li:nth-child(n) {
     grid-column: span 6;
+  }
+
+  /* Eleven photos in two columns would leave the last one alone, so it takes the full width. */
+  .wall li:last-child {
+    grid-column: 1 / -1;
   }
 }
 

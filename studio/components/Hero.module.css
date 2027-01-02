@@ -5,12 +5,10 @@
 }
 
 .art {
-  /** From the bottom edge to the top of the head next to the logo. The logo shrinks before that head covers its letters. */
-  --heads: max(16.1vw, 208px);
   position: relative;
   display: block;
   width: 100%;
-  height: clamp(420px, 68vh, 1000px);
+  height: clamp(420px, max(min(68vh, 920px), 34vw), 1300px);
   overflow: hidden;
   background: var(--ink);
   touch-action: manipulation;
@@ -39,11 +37,11 @@
 
 .logo {
   position: absolute;
-  top: 3.5%;
+  top: 5%;
   left: 51.5%;
   width: auto;
   max-width: none;
-  height: min(67%, (100% - var(--heads)) * 1.1);
+  height: min(64%, 26vw, 100% - 16.5vw);
   transform: translateX(-50%) rotate(-3deg);
   transition: transform 0.18s;
 }
@@ -62,19 +60,10 @@
   position: absolute;
   bottom: -1%;
   left: 50%;
-  width: max(100.4vw, 1290px);
+  width: max(100.4vw, 900px);
   max-width: none;
   height: auto;
   transform: translateX(-50%);
-}
-
-/* The planking man floats at the top left, above the others. */
-.plank {
-  position: absolute;
-  top: 6%;
-  left: 0.3%;
-  width: min(24.5%, 60vh);
-  height: auto;
 }
 
 .say {
@@ -125,39 +114,42 @@
 }
 
 @media (max-width: 1000px) {
+  .art {
+    height: max(56vw, 420px);
+  }
+
+  .logo {
+    height: 30vw;
+  }
+
+  /* The man on the chair is at the far left of the art, so none of it may run off the screen. */
   .crowd {
-    transform: translateX(-48.7%);
+    width: 101vw;
   }
 }
 
 @media (max-width: 700px) {
   .art {
-    height: 540px;
+    height: calc(146vw + 16px);
   }
 
   .logo {
-    top: 2.5%;
-    width: min(85vw, 383px);
+    top: 3%;
+    width: min(72vw, 420px);
     height: auto;
-  }
-
-  .crowd {
-    width: 101vw;
-    transform: translateX(-50%);
-  }
-
-  /* The logo fills the top of a phone, so he floats just under it. */
-  .plank {
-    top: 47%;
-    width: min(54%, 300px);
   }
 }
 
 /* A phone on its side: the whole scene fits under the bar. */
-@media (min-width: 701px) and (max-height: 480px) {
+@media (min-width: 701px) and (max-height: 480px), (max-width: 700px) and (orientation: landscape) {
   .art {
-    --heads: 16.2vw;
     height: max(280px, calc(100svh - var(--nav-height)));
+  }
+
+  .logo {
+    top: 5%;
+    width: auto;
+    height: 55%;
   }
 
   .crowd {
@@ -178,10 +170,6 @@
   animation:
     rise 0.9s cubic-bezier(0.2, 1.2, 0.35, 1) backwards,
     breathe 3.6s 0.9s ease-in-out infinite;
-}
-
-.plank {
-  animation: bob 5.5s ease-in-out infinite;
 }
 
 .title {

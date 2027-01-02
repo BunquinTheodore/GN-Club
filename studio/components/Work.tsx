@@ -6,6 +6,9 @@ import styles from "./Work.module.css";
 /** The paper colour of each poster on the wall. */
 const COLORS = ["lime", "pink", "cyan", "sun", "lime", "lime", "pink", "cyan", "sun", "lime", "pink", "cyan"];
 
+/** The last photo takes the full width on narrow screens. */
+const LAST = "(max-width: 900px) 92vw, 30vw";
+
 export function Work() {
   return (
     <section id="work" aria-labelledby="work-title" className={`section ${styles.work}`}>
@@ -37,7 +40,7 @@ export function Work() {
       <ul className={styles.wall}>
         {featuredEvents.map((event, index) => (
           <li key={event.title}>
-            <EventCard event={event} color={`var(--${COLORS[index % COLORS.length]})`} large={index < 2} />
+            <EventCard event={event} color={`var(--${COLORS[index % COLORS.length]})`} large={index < 2} sizes={index === featuredEvents.length - 1 ? LAST : undefined} />
           </li>
         ))}
       </ul>
