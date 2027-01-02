@@ -9,7 +9,7 @@ export type Client = {
 export const clients: Client[] = [
   { name: "GN Media", logo: "/images/brands/gn-media-logo.jpg" },
   { name: "GN Ventures", logo: "/images/brands/gn-ventures-logo.jpg" },
-  { name: "MAZAL", logo: "/images/brands/mazal-logo.jpg" },
+  { name: "MAZAL", logo: "/images/brands/mazal-liquid-metal.webp" },
   { name: "Chainlink", logo: "/images/brands/chainlink-logo.png", light: true },
   { name: "LBank" },
   { name: "OKX Wallet" },
