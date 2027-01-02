@@ -1,9 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Archivo, Bangers } from "next/font/google";
 import { site } from "@/lib/site";
 import "./globals.css";
+import "./zine.css";
 
 const archivo = Archivo({ subsets: ["latin"], style: ["normal", "italic"], axes: ["wdth"], variable: "--font-archivo" });
+const bangers = Bangers({ subsets: ["latin"], weight: "400", variable: "--font-bangers" });
 
 const title = "GN Club | Events that move your community";
 
@@ -20,7 +22,7 @@ export const viewport: Viewport = { themeColor: "#0d110c" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={archivo.variable} data-scroll-behavior="smooth">
+    <html lang="en" className={`${archivo.variable} ${bangers.variable}`} data-scroll-behavior="smooth">
       <body>{children}</body>
     </html>
   );

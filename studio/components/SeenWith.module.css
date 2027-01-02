@@ -37,6 +37,10 @@
   transform: rotate(1.2deg);
 }
 
+.wall li.light {
+  background: #fff;
+}
+
 .wall span {
   max-width: 100%;
   font-size: clamp(17px, 2vw, 34px);

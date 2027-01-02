@@ -1,3 +1,4 @@
+import { Burst } from "@/components/Burst";
 import { services } from "@/lib/services";
 import styles from "./Why.module.css";
 
@@ -30,6 +31,7 @@ const reasons = [
 export function Why() {
   return (
     <section aria-labelledby="why-title" className={`section ${styles.why}`}>
+      <Burst text="wham!" color="paper" />
       <h2 id="why-title" className="display heading">
         why gn club
       </h2>

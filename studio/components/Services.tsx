@@ -1,5 +1,6 @@
 "use client";
 
+import { Burst } from "@/components/Burst";
 import Image from "next/image";
 import type { MouseEvent } from "react";
 import { services } from "@/lib/services";
@@ -19,6 +20,7 @@ function keepInView({ currentTarget: heading }: MouseEvent<HTMLElement>) {
 export function Services() {
   return (
     <section id="services" aria-labelledby="services-title" className={`section ${styles.services}`}>
+      <Burst text="kaboom!" />
       <h2 id="services-title" className="display heading">
         what we do
       </h2>

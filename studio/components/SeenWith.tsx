@@ -9,8 +9,8 @@ export function SeenWith() {
         seen with
       </h2>
       <ul className={styles.wall}>
-        {clients.map(({ name, logo }) => (
-          <li key={name}>
+        {clients.map(({ name, logo, light }) => (
+          <li key={name} className={light ? styles.light : undefined}>
             {logo ? (
               <Image src={logo} alt={name} width={240} height={240} className={styles.logo} />
             ) : (

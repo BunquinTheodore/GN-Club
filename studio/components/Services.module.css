@@ -22,7 +22,7 @@
   padding: 14px 0 18px;
   font: italic 900 clamp(27px, 5vw, 78px) / 0.98 var(--face);
   font-stretch: 118%;
-  letter-spacing: -0.045em;
+  letter-spacing: 0.015em;
   text-transform: lowercase;
   list-style: none;
   transition: padding 0.18s;
