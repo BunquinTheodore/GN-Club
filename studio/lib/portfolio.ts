@@ -11,13 +11,13 @@ export const featuredEvents: EventPhoto[] = [
   { title: "2026 Global Pizza Party", kind: "Community and meetup", image: "pizza-party" },
   { title: "GN Club Lifestyle: Pickleball Edition", kind: "Community activation", image: "pickleball-3" },
   { title: "LBank Coffee Consensus: Aster", kind: "Community and meetup", image: "coffee-aster-table-3" },
-  { title: "CJC Race Launch", kind: "Product launch", image: "cjc-race-launch" },
+  { title: "CJC Race Launch", kind: "Product launch", image: "cjc-race-crowd" },
   { title: "LBank Coffee Consensus: Las Piñas", kind: "Community and meetup", image: "coffee-las-pinas-group" },
   { title: "OKX Trading Battlegrounds", kind: "Trading and esports", image: "okx-battlegrounds-crowd" },
   { title: "Bull vs Bear Run", kind: "Trading and esports", image: "bull-vs-bear-crew" },
   { title: "FUTURUM Georgia", kind: "Conferences and expos, abroad", image: "futurum-georgia" },
-  { title: "Global AI Show 2025", kind: "Conferences and expos, abroad", image: "global-ai-show" },
-  { title: "Web3 Amsterdam", kind: "Conferences and expos, abroad", image: "web3-amsterdam" },
+  { title: "Global AI Show 2025", kind: "Conferences and expos, abroad", image: "global-ai-show-panel" },
+  { title: "Web3 Amsterdam", kind: "Conferences and expos, abroad", image: "web3-amsterdam-panel" },
 ];
 
 export type Feature = {
