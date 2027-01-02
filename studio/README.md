@@ -40,7 +40,7 @@ The logo is the original artwork as a vector in `public/brand/`, also as a stick
 | Section | File | Content source |
 |---|---|---|
 | Top bar | `Nav` | `lib/site.ts` |
-| Moving faces, logo, sticker crowd, headline | `Hero`, `Mosaic`, `lib/mosaic.ts` | `lib/site.ts`, `public/images/crowd/` |
+| Moving event photos, logo, sticker crowd, headline | `Hero`, `Mosaic`, `lib/mosaic.ts` | `lib/site.ts`, `public/images/crowd/` |
 | Running tape | `Tape` | in the file |
 | Event wall, photo or poster | `Work`, `EventCard` | `lib/portfolio.ts`, `public/images/events/` |
 | Brands | `SeenWith` | `lib/clients.ts` |
@@ -51,7 +51,7 @@ The logo is the original artwork as a vector in `public/brand/`, also as a stick
 | Contact form | `Contact`, `ContactForm` | `lib/services.ts`, `lib/site.ts` |
 | Footer | `Footer` | `lib/site.ts` |
 
-Under `prefers-reduced-motion` the faces and the tape stand still. The faces also pause while they are off screen.
+Under `prefers-reduced-motion` the photo wall and the tape stand still. The wall also pauses while they are off screen.
 
 ## Deploy
 
