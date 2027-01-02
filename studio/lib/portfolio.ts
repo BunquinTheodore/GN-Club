@@ -12,7 +12,7 @@ export const featuredEvents: EventPhoto[] = [
   { title: "GN Club Lifestyle: Pickleball Edition", kind: "Community activation", image: "pickleball" },
   { title: "LBank Coffee Consensus: Aster", kind: "Community and meetup", image: "coffee-aster-table" },
   { title: "CJC Race Launch", kind: "Product launch", image: "cjc-race-launch" },
-  { title: "LBank Coffee Consensus: Las Piñas", kind: "Community and meetup", image: "coffee-las-pinas" },
+  { title: "LBank Coffee Consensus: Las Piñas", kind: "Community and meetup", image: "coffee-las-pinas-table" },
   { title: "OKX Trading Battlegrounds", kind: "Trading and esports", image: "okx-battlegrounds" },
   { title: "Bull vs Bear Run", kind: "Trading and esports", image: "bull-vs-bear-crew" },
   { title: "Coinfest Bali", kind: "Conferences and expos", image: "coinfest-bali" },
