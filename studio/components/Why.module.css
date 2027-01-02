@@ -19,7 +19,7 @@
 .figures b {
   display: block;
   padding: 0.06em 0 0.07em;
-  font: italic 900 clamp(100px, 32vw, 130px) / 0.76 var(--face);
+  font: italic 900 clamp(72px, 11vw, 190px) / 0.8 var(--face);
   letter-spacing: -0.08em;
 }
 
@@ -48,12 +48,6 @@
   width: 100%;
   height: clamp(60px, 9vw, 180px);
   background: var(--ink);
-}
-
-@media (min-width: 420px) {
-  .figures b {
-    font-size: clamp(130px, 31vw, 760px);
-  }
 }
 
 @media (max-width: 900px) {
