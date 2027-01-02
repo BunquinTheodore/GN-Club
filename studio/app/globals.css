@@ -6,7 +6,6 @@
   --lime: #caf14a;
   --cyan: #05bee6;
   --sun: #fcd323;
-  --pink: #ff4fae;
   --violet: #4b22f4;
 }
 
@@ -16,7 +15,6 @@
   --color-lime: var(--lime);
   --color-cyan: var(--cyan);
   --color-sun: var(--sun);
-  --color-pink: var(--pink);
   --color-violet: var(--violet);
   --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-display-face), var(--font-body), ui-sans-serif, sans-serif;
@@ -38,7 +36,7 @@ body {
 }
 
 section[id] {
-  scroll-margin-top: 72px;
+  scroll-margin-top: 64px; /* the height of the top bar */
 }
 
 section:focus {
@@ -54,76 +52,130 @@ section:focus {
 }
 
 @layer components {
-  .display {
+  /* One grid for every section: same side margins, same widest width, same space above and below. */
+  .wrap {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 105rem;
+    padding-inline: clamp(1.25rem, 3.5vw, 3.5rem);
+  }
+  .section {
+    padding-block: clamp(4.5rem, 9vw, 9rem);
+  }
+
+  /* The type scale. Nothing on the page is set outside these sizes and the body text. */
+  .display,
+  .t-section,
+  .t-title {
     font-family: var(--font-display);
     font-weight: 900;
-    line-height: 0.88;
     letter-spacing: -0.02em;
     text-transform: lowercase;
     font-stretch: 100%;
   }
+  .t-section {
+    font-size: clamp(2.75rem, 8vw, 8.5rem);
+    line-height: 0.9;
+    text-wrap: balance;
+  }
+  .t-title {
+    font-size: clamp(1.5rem, 2.6vw, 2.75rem);
+    line-height: 1;
+  }
+  .t-lead {
+    font-size: clamp(1.125rem, 1.6vw, 1.625rem);
+    font-weight: 700;
+    line-height: 1.3;
+  }
   @media (min-width: 768px) {
-    .display {
+    .display,
+    .t-section,
+    .t-title {
       font-stretch: 125%;
     }
   }
 
-  /* Chunky button with a hard shadow that presses in. */
   .btn {
     display: inline-flex;
-    min-height: 3.25rem;
+    min-height: 3.5rem;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    padding: 0.75rem 1.5rem;
-    border: 3px solid var(--black);
+    padding: 0.875rem clamp(1.125rem, 2vw, 1.75rem);
     border-radius: 14px;
+    font-size: 1.125rem;
     font-weight: 800;
     color: var(--black);
-    box-shadow: 5px 5px 0 var(--shadow, var(--black));
     transition:
-      transform 0.15s,
-      box-shadow 0.15s;
+      transform 0.25s cubic-bezier(0.2, 1.6, 0.4, 1),
+      background-color 0.15s;
   }
   .btn:hover {
-    transform: translate(-2px, -2px);
-    box-shadow: 7px 7px 0 var(--shadow, var(--black));
+    transform: scaleX(1.05);
   }
   .btn:active {
-    transform: translate(5px, 5px);
-    box-shadow: 0 0 0 var(--shadow, var(--black));
+    transform: scale(1.06, 0.92);
+  }
+
+  /* Photos on the events wall: the others sink into the violet while one is picked. */
+  .wall-photo {
+    transition:
+      opacity 0.3s,
+      transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  @media (hover: hover) {
+    .wall:has(button:hover) button:not(:hover) .wall-photo {
+      opacity: 0.25;
+    }
+    .wall button:hover .wall-photo {
+      transform: scale(1.05);
+    }
+  }
+
+  /* Services: narrow letters at rest, wide for the one on show. */
+  .service-name {
+    font-stretch: 65%;
+    letter-spacing: 0;
+    transition: font-stretch 0.45s cubic-bezier(0.2, 1.1, 0.3, 1);
+  }
+  .service-name.is-open {
+    font-stretch: 100%;
+  }
+  @media (hover: hover) {
+    .service-name:not(.is-open):hover {
+      font-stretch: 82%;
+    }
+  }
+
+  /* The figures in "why gn club" are stretched by scrolling. Without motion they are simply wide. */
+  @media (prefers-reduced-motion: reduce) {
+    .figure {
+      font-stretch: 150% !important;
+    }
+  }
+
+  /* The crew strip: the portrait under the pointer stretches, its neighbours give way. */
+  @media (min-width: 768px) {
+    .strip > li {
+      flex: 1 1 0;
+      min-width: 0;
+      transition: flex-grow 0.6s cubic-bezier(0.2, 1.1, 0.3, 1);
+    }
+    .strip > li:hover {
+      flex-grow: 1.6;
+    }
   }
 }
 
-/* One orchestrated entrance: the headline stretches open, the logo drops in. */
+/* One entrance, for the headline: it stretches open. */
 @keyframes stretch-in {
   from {
     font-stretch: 50%;
     opacity: 0;
-    transform: translateY(0.4em);
   }
 }
 .stretch-in {
-  animation: stretch-in 1s cubic-bezier(0.2, 1.3, 0.3, 1) both;
-}
-
-@keyframes drop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.4) rotate(-14deg);
-  }
-}
-.drop-in {
-  animation: drop-in 0.9s cubic-bezier(0.2, 1.5, 0.35, 1) both;
-}
-
-@keyframes frame-run {
-  to {
-    stroke-dashoffset: -1000;
-  }
-}
-.frame-run {
-  animation: frame-run 7s linear infinite;
+  animation: stretch-in 0.9s cubic-bezier(0.2, 1.2, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {

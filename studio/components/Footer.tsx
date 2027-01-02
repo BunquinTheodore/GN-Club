@@ -1,11 +1,11 @@
 import { site } from "@/lib/site";
-import { Logo } from "@/components/Logo";
+import { LogoStage } from "@/components/LogoStage";
 
 export function Footer() {
   return (
-    <footer className="bg-black px-4 pb-8 pt-16 md:px-8 md:pt-24">
-      <Logo running className="mx-auto h-auto w-full max-w-4xl" />
-      <div className="mt-12 flex flex-col gap-6 font-bold md:flex-row md:items-center md:justify-between">
+    <footer className="bg-black">
+      <LogoStage className="min-h-[70svh]" logoClassName="my-16 w-[min(72vw,44rem,70svh)] min-w-52" />
+      <div className="wrap flex flex-col gap-6 py-10 font-bold md:flex-row md:items-center md:justify-between">
         <ul className="flex flex-wrap gap-x-6 gap-y-3">
           {site.socials.map((s) => (
             <li key={s.label}>
@@ -20,7 +20,7 @@ export function Footer() {
             </a>
           </li>
         </ul>
-        <p className="text-white/60">
+        <p className="text-white/70">
           © {new Date().getFullYear()} {site.name}, Manila, Philippines
         </p>
       </div>

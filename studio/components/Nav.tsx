@@ -36,7 +36,7 @@ export function Nav() {
   return (
     <>
       <header className="fixed inset-x-0 top-0 z-40 bg-black">
-        <nav className="flex h-16 items-center justify-between px-4 md:px-8">
+        <nav className="wrap flex h-16 items-center justify-between">
           <a href="#top" onClick={close} aria-label="GN Club home">
             <Logo className="h-10 w-auto" />
           </a>
@@ -63,7 +63,7 @@ export function Nav() {
       </header>
 
       {open && (
-        <div data-lenis-prevent className="fixed inset-0 z-30 flex flex-col overflow-y-auto bg-violet px-5 pb-10 pt-24">
+        <div data-lenis-prevent className="fixed inset-0 z-30 flex flex-col overflow-y-auto bg-violet px-[clamp(1.25rem,3.5vw,3.5rem)] pb-10 pt-24">
           <nav className="my-auto flex shrink-0 flex-col gap-2">
             {site.nav.map((item, i) => (
               <a

@@ -1,55 +1,72 @@
-import Image from "next/image";
-import { getMedia } from "@/lib/media";
+"use client";
 
-/** Cards that stack on top of one another as the page scrolls. */
+import { useRef } from "react";
+import { motion, useMotionTemplate, useScroll, useTransform } from "framer-motion";
+import { services } from "@/lib/services";
+
+/** Owner-confirmed figures, plus the number of services listed on this page. */
+const figures = [
+  { value: "4", label: "years running" },
+  { value: "7", label: "countries" },
+  { value: String(services.length), label: "services, one team" },
+];
+
 const reasons = [
   {
     title: "one team, end to end",
     text: "Strategy, build, staffing, AV, and stream all run in house, with a single point of contact.",
-    image: "about.team",
-    color: "bg-sun",
   },
   {
     title: "built for tech and web3",
     text: "Formats shaped for communities that live online: tournaments, launches, campus tours.",
-    image: "bvb.4",
-    color: "bg-cyan",
   },
   {
     title: "straight answers on scope",
     text: "Transparent scoping against your brief and budget. No broker chain, no mystery costs.",
-    image: "aster.1",
-    color: "bg-lime",
   },
   {
     title: "here and abroad",
     text: "Productions delivered in the Philippines and abroad, across 7 countries.",
-    image: "w3ams.1",
-    color: "bg-white",
   },
 ];
 
+/** The narrowest and widest the heading typeface goes, in percent. */
+const NARROW = 50;
+const WIDE = 150;
+
+/** The figures stretch from the narrowest letters to the widest as they scroll into view. */
 export function Why() {
+  const row = useRef<HTMLUListElement>(null);
+  const { scrollYProgress } = useScroll({ target: row, offset: ["start end", "center center"] });
+  const width = useTransform(scrollYProgress, [0.15, 1], [NARROW, WIDE]);
+  const fontStretch = useMotionTemplate`${width}%`;
+
   return (
-    <section id="why" className="bg-black px-4 py-16 md:px-8 md:py-24">
-      <h2 className="display text-[clamp(3rem,11vw,11rem)]">why gn club</h2>
-      <ol className="mt-10 space-y-6">
-        {reasons.map((reason, i) => (
-          <li
-            key={reason.title}
-            style={{ top: `${5 + i * 1.25}rem` }}
-            className={`grid gap-5 [@media(min-height:640px)]:sticky rounded-3xl p-5 text-black md:min-h-[26rem] md:grid-cols-2 md:gap-10 md:p-8 ${reason.color}`}
-          >
-            <div className="flex flex-col justify-between gap-5">
-              <h3 className="display text-[clamp(2.2rem,5vw,5rem)]">{reason.title}</h3>
-              <p className="max-w-md text-lg font-bold leading-snug md:text-2xl">{reason.text}</p>
-            </div>
-            <div className="relative h-48 overflow-hidden rounded-2xl sm:h-72 md:h-auto">
-              <Image src={getMedia(reason.image)} alt="" fill sizes="(max-width: 768px) 100vw, 45vw" className="object-cover" />
-            </div>
-          </li>
-        ))}
-      </ol>
+    <section id="why" className="section overflow-clip bg-lime text-black">
+      <div className="wrap">
+        <h2 className="t-section">why gn club</h2>
+        <ul ref={row} aria-label="GN Club in numbers" className="mt-10 grid grid-cols-3 gap-x-4 md:mt-14 md:gap-x-6">
+          {figures.map((figure) => (
+            <li key={figure.label}>
+              <motion.p
+                style={{ fontStretch }}
+                className="figure display -ml-[0.04em] text-[clamp(4.5rem,27vw,30rem)] leading-[0.8]"
+              >
+                {figure.value}
+              </motion.p>
+              <p className="t-lead mt-3">{figure.label}</p>
+            </li>
+          ))}
+        </ul>
+        <ul className="mt-16 grid gap-x-6 gap-y-10 sm:grid-cols-2 md:mt-24 lg:grid-cols-4">
+          {reasons.map((reason) => (
+            <li key={reason.title}>
+              <h3 className="t-title lg:min-h-[3em]">{reason.title}</h3>
+              <p className="mt-3 max-w-sm text-lg font-medium leading-snug">{reason.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }

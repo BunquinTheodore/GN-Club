@@ -10,7 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { flushSync } from "react-dom";
-import { Loader2 } from "lucide-react";
+import { ChevronDown, Loader2 } from "lucide-react";
 import { contactFetch as fetch, prepareToken } from "@/lib/contactFetch"; // adds the form token
 import { services } from "@/lib/services";
 import { site } from "@/lib/site";
@@ -57,22 +57,22 @@ const never = () => () => {};
 
 export function Contact() {
   return (
-    <section id="contact" className="bg-violet px-4 py-16 md:px-8 md:py-24">
-      <h2 className="display text-[clamp(3rem,11vw,11rem)]">let&apos;s throw one</h2>
-      <div className="mt-10 grid gap-10 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
-        <div className="max-w-md">
-          <p className="text-xl font-bold leading-snug md:text-2xl">
+    <section id="contact" className="section bg-violet">
+      <div className="wrap grid gap-x-8 gap-y-10 lg:grid-cols-12">
+        <h2 className="t-section lg:col-span-12">let&rsquo;s throw one</h2>
+        <div className="flex max-w-md flex-col items-start gap-6 lg:col-span-5 lg:justify-between">
+          <p className="t-lead text-pretty">
             Tell us about the event you&apos;re planning and we&apos;ll come back with a scope, a timeline, and a team
             that runs it end to end.
           </p>
           <a
             href={`mailto:${site.contact.email}`}
-            className="mt-6 inline-block break-all text-lg font-extrabold text-lime underline underline-offset-4"
+            className="inline-block break-all text-lg font-extrabold text-lime underline underline-offset-4"
           >
             {site.contact.email}
           </a>
         </div>
-        <div className="rounded-3xl bg-black p-5 md:p-8">
+        <div className="rounded-[20px] bg-black p-5 md:p-8 lg:col-span-7">
           <ContactForm />
         </div>
       </div>
@@ -175,7 +175,7 @@ function ContactForm() {
       <form ref={formRef} onSubmit={handleSubmit} onBlur={handleBlur} onInput={handleInput} noValidate inert={sent} className={sent ? "hidden" : "space-y-4"}>
         <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="sr-only" />
         <div inert={sending} className={`space-y-4 transition-opacity duration-200 ${away ? "opacity-50" : ""}`}>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <Field name="name" label="Full name" problem={problems.name}>
               <input id="name" name="name" required maxLength={100} autoComplete="name" placeholder="Full name" aria-invalid={Boolean(problems.name)} aria-describedby={problems.name && "name-problem"} className={fieldClass} />
             </Field>
@@ -183,7 +183,7 @@ function ContactForm() {
               <input id="email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="Email" aria-invalid={Boolean(problems.email)} aria-describedby={problems.email && "email-problem"} className={fieldClass} />
             </Field>
           </div>
-          <div className="grid gap-4 sm:grid-cols-2">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
             <Field name="phone" label="Phone (optional)">
               <input id="phone" name="phone" type="tel" maxLength={40} autoComplete="tel" placeholder="Phone (optional)" className={fieldClass} />
             </Field>
@@ -192,7 +192,8 @@ function ContactForm() {
             </Field>
           </div>
           <Field name="service" label="What do you need help with?" problem={problems.service}>
-            <select id="service" name="service" required defaultValue="" aria-invalid={Boolean(problems.service)} aria-describedby={problems.service && "service-problem"} className={`${fieldClass} appearance-none invalid:text-white/60`}>
+            <div className="relative">
+              <select id="service" name="service" required defaultValue="" aria-invalid={Boolean(problems.service)} aria-describedby={problems.service && "service-problem"} className={`${fieldClass} appearance-none pr-12 invalid:text-white/60`}>
               <option value="" disabled>
                 What do you need help with?
               </option>
@@ -205,6 +206,8 @@ function ContactForm() {
                 Something else
               </option>
             </select>
+              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 size-5 -translate-y-1/2" aria-hidden />
+            </div>
           </Field>
           <Field name="message" label="Tell us about the event you're planning" problem={problems.message}>
             <textarea
@@ -224,7 +227,7 @@ function ContactForm() {
           type="submit"
           disabled={!ready}
           aria-disabled={sending}
-          className={`btn w-full bg-lime [--shadow:var(--pink)] sm:w-auto ${sending ? "cursor-progress" : ""}`}
+          className={`btn w-full bg-lime hover:bg-white ${sending ? "cursor-progress" : ""}`}
         >
           {status.step === "writing" && "Send message"}
           {away && (
@@ -242,7 +245,7 @@ function ContactForm() {
           </p>
         </noscript>
 
-        <div role="status" className="text-xs leading-relaxed text-white/50">
+        <div role="status" className="text-sm leading-relaxed text-white/70">
           {status.step === "failed" ? (
             <p className="text-white/80">
               {status.minutes
@@ -305,7 +308,7 @@ function Confirmation({ email, onAnother }: { email: string; onAnother: () => vo
   return (
     <div className="py-4">
       <div ref={panel} tabIndex={-1} role="status" className="outline-none">
-        <h3 className="display text-3xl text-white">Message sent.</h3>
+        <h3 className="t-title text-white">Message sent.</h3>
         <p className="mt-4 max-w-sm text-[15px] leading-relaxed text-white/60">
           We read every inquiry personally. Expect a reply within one business day, at{" "}
           <span className="break-words text-white">{email}</span>.
