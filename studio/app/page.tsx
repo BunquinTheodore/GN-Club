@@ -1,34 +1,29 @@
-import { SiteNav } from "@/components/SiteNav";
+import { Nav } from "@/components/Nav";
 import { Hero } from "@/components/Hero";
-import { Clients } from "@/components/Clients";
-import { Projects } from "@/components/Projects";
-import { CaseStudy } from "@/components/CaseStudy";
-import { WhyUs } from "@/components/WhyUs";
+import { Tape } from "@/components/Tape";
+import { Numbers } from "@/components/Numbers";
+import { Work } from "@/components/Work";
 import { Services } from "@/components/Services";
-import { About } from "@/components/About";
-import { Testimonials } from "@/components/Testimonials";
-import { Team } from "@/components/Team";
+import { Why } from "@/components/Why";
+import { Brands, Crew } from "@/components/Crew";
 import { Faq } from "@/components/Faq";
-import { Updates } from "@/components/Updates";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
     <>
-      <SiteNav />
+      <Nav />
       <main>
         <Hero />
-        <Clients />
-        <Projects />
-        <CaseStudy />
-        <WhyUs />
+        <Tape />
+        <Numbers />
+        <Work />
         <Services />
-        <About />
-        <Testimonials />
-        <Team />
+        <Why />
+        <Brands />
+        <Crew />
         <Faq />
-        <Updates />
         <Contact />
       </main>
       <Footer />

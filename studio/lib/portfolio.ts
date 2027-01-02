@@ -386,42 +386,6 @@ export const portfolio: Project[] = [
       { label: "Format", value: "International Conference" },
     ],
   },
-  {
-    slug: "founders-summit",
-    slot: null,
-    title: "Founders Summit",
-    tag: "Conference",
-    description: "GN Club brought founders and operators together for a day of talks and networking.",
-    results: [
-      { label: "Attendees", value: "350+" },
-      { label: "Livestream Peak Viewers", value: "2,400" },
-      { label: "Setup to Strike", value: "3 Days" },
-    ],
-  },
-  {
-    slug: "neon-rooftop-launch",
-    slot: null,
-    title: "Neon Rooftop Launch",
-    tag: "Product Launch",
-    description: "A rooftop product launch produced end to end by GN Club.",
-    results: [
-      { label: "Attendees", value: "180" },
-      { label: "Press Mentions", value: "6" },
-      { label: "Build Time", value: "36 Hrs" },
-    ],
-  },
-  {
-    slug: "regional-roadshow",
-    slot: null,
-    title: "Regional Roadshow",
-    tag: "Trade Show",
-    description: "GN Club's trade show presence on a multi city regional roadshow.",
-    results: [
-      { label: "Cities", value: "5" },
-      { label: "Total Attendees", value: "6,000+" },
-      { label: "Avg. Setup Time", value: "5 Hrs" },
-    ],
-  },
 ];
 
 /** Entries with confirmed real photography, in grid order. */

@@ -1,9 +1,7 @@
 # GN Club Studio — proposal.gnclubs.events
 
-A standalone Next.js 16 site for the **GN Club Studio** subdomain, modeled screen-by-screen on the
-[Fabrica Framer template](https://fabrica.framer.media/) but carrying **all** of GN Club's real
-content — every production, service, team member, testimonial, FAQ, stat, and photo from the main
-site's data files.
+A standalone Next.js 16 site proposing a redesign of gnclubs.events: loud, colourful and interactive,
+built around the original GN Club logo, with GN Club's own events, services, team and photos.
 
 It is a separate Vercel project (`gn-club-studio`) deployed from this `studio/` subfolder by the
 matrix in the repo's `.github/workflows/deploy.yml`. The main site (`gn-club`) is untouched.
@@ -12,8 +10,8 @@ matrix in the repo's `.github/workflows/deploy.yml`. The main site (`gn-club`) i
 
 - Next.js 16.5.3 (App Router, Turbopack), React 19.2, TypeScript
 - Tailwind CSS v4 (design tokens in `app/globals.css`)
-- framer-motion (scroll reveals, accordions, dialog), lenis (smooth scroll)
-- lucide-react icons, Inter via `next/font/google`
+- framer-motion (hero, banners, pinned event row, dialog), lenis (smooth scroll)
+- lucide-react icons, Anybody (headings) and Figtree (text) via `next/font/google`
 - Resend for the contact form (`app/api/contact/`, HMAC token + rate limits, copied from the main site)
 
 ## Run it
@@ -29,51 +27,29 @@ npm run build      # production build
 
 ## Design system
 
-| Token | Value | Use |
-|---|---|---|
-| `--paper` | `#f4f4f2` | page background |
-| `--ink` | `#0a0a0a` | dark panels, buttons, footer |
-| `--ink-soft` | `#161616` | nested dark cards |
-| `--card` | `#ffffff` | light cards |
-| `--sub` | `#7a7a76` | secondary text |
-| `--lime` | `#c6f24e` | accent (submit button, hovers) |
-| `--radius-panel` | 28px | big panels |
-| `--radius-card` | 20px | cards |
+Colours, in `app/globals.css`: black, white, lime `#caf14a`, cyan `#05bee6` and sun `#fcd323` (from
+the logo), plus pink `#ff4fae` and violet `#4b22f4`. Each section is one solid colour. `.display` is the
+wide lowercase heading style, `.btn` the chunky button.
 
-Utilities: `.grain` (film-grain overlay on dark panels), `.photo-mono` (grayscale photography,
-color returns on hover), `.gn-marquee` (client strip), `scroll-margin-top` on `section[id]` for the fixed nav.
-
-Shared primitives in `components/marks.tsx`: `SectionTag` (section label), `PlusMark`
-(bare `+` crosshairs), `PillLink` (black pill CTA), `PersonCard`. `components/motion.tsx`
-has `Reveal` (scroll-in animation) and `SmoothScroll` (Lenis with nav-offset anchor handling,
-disabled under `prefers-reduced-motion`).
+The logo is the original artwork traced to vectors (`lib/logo.ts`, `components/Logo.tsx`).
 
 ## Page structure (`app/page.tsx` order)
 
 | Section | File | Content source |
 |---|---|---|
-| Pill nav + fullscreen menu | `SiteNav` | `lib/site.ts` nav/socials |
-| Hero (wordmark, founders card) | `Hero` | `lib/team.ts`, `lib/media.ts` |
-| Client marquee | `Clients` | `lib/clients.ts` |
-| Projects grid + full index + quick-view dialog | `Projects` | `lib/portfolio.ts` (31 entries, 14 with photos) |
-| Case study + metrics + 100% ring | `CaseStudy` | `lib/media.ts` |
-| Why choose us + 4 stats | `WhyUs` | `lib/stats.ts` |
-| Services accordion (all 8) | `Services` | `lib/services.ts` |
-| How we launch + story index + showreel | `About` | `lib/timeline.ts` (years intentionally hidden) |
-| Experiences (testimonials + proof stats) | `Testimonials` | `lib/testimonials.ts`, `lib/stats.ts` |
-| The faces behind the productions | `Team` | `lib/team.ts` (5 members + CTA tile) |
-| FAQ accordion | `Faq` | `lib/faq.ts` |
-| Newest productions | `Updates` | `lib/media.ts` |
-| Let's talk + contact form | `Contact` | `lib/services.ts`, `lib/site.ts` |
+| Top bar and phone menu | `Nav` | `lib/site.ts` |
+| Logo, shuffling photos, headline | `Hero` | `lib/media.ts` |
+| Word banners | `Tape` | `lib/services.ts` |
+| Numbers | `Numbers` | owner-confirmed: 4 years, 7 countries |
+| Events (scrolls sideways on desktop) and popup | `Work`, `ProjectDialog` | `lib/portfolio.ts` |
+| Services | `Services` | `lib/services.ts` |
+| Why GN Club (stacking cards) | `Why` | in the file |
+| Brands and team | `Crew` | `lib/clients.ts`, `lib/team.ts` |
+| Questions | `Faq` | `lib/faq.ts` |
+| Contact form | `Contact` | `lib/services.ts`, `lib/site.ts` |
 | Footer | `Footer` | `lib/site.ts` |
 
-## Content rules baked in
-
-- **`slot: null`** portfolio entries render in "The full index" ruled list, never reuse photos
-  from other events. Photos map through `lib/media.ts` slots → `studio/public/images/`.
-- **No dates anywhere** (client rule): the story timeline shows `(01)`–`(05)` indexes instead of
-  the placeholder years in `lib/timeline.ts`.
-- UI copy has no em/en dashes and no decorative badge/dot styling (house rules).
+Motion is turned down under `prefers-reduced-motion`.
 
 ## Deploy
 

@@ -22,7 +22,7 @@ export const faq: FaqItem[] = [
   {
     question: "Can you support events outside the Philippines?",
     answer:
-      "Yes, we've run regional roadshows across multiple cities and support hybrid/online production for audiences anywhere.",
+      "Yes. We work in the Philippines and abroad, and support hybrid and online production for audiences anywhere.",
   },
   {
     question: "What does a typical engagement look like?",
